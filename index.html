@@ -170,7 +170,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-glow .rest{--bg:#080512}.L-glow .rest>div button,.L-glow .rest .open button{border:2px solid var(--act);background:none}.L-glow .rest .open button{border-color:var(--amber);background:var(--amber)}
 .L-fill .field{container-type:normal}.L-fill .ves{max-height:none;width:100%;min-height:150px}.L-fill .txt{padding:104px 22px 96px 8px}
 .L-fill .txt .n{font-size:min(41cqw,27cqh)}.L-fill .txt .five{font-size:min(34cqw,27cqh)}.L-fill .txt .long{font-size:min(23cqw,20cqh)}.L-fill .txt .word{font-size:min(14.4cqw,13cqh)}.L-fill .txt .h{font-size:min(8cqw,7cqh)}.L-fill #run:not([data-s=wait]) .txt .h{font-size:min(11cqw,9cqh)}
-.L-fill .rest{position:relative}.L-fill .rest::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='18' viewBox='0 0 390 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q97 -8 195 10T390 10V18H0z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='18' viewBox='0 0 390 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q97 -8 195 10T390 10V18H0z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.L-fill .rest{position:relative}.L-fill .rest::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='18' viewBox='0 0 390 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9Q97 -5 195 9T390 9V18H0z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='18' viewBox='0 0 390 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9Q97 -5 195 9T390 9V18H0z'/%3E%3C/svg%3E") 0 0/100% 100%}
 .L-new .rest b{font-size:19px}.L-new .rest small{font-size:16px}.L-new .rest button{font-size:17px}
 @media (max-width:345px){.L-new .rest b{font-size:17px}.L-new .rest small{font-size:14.5px}.L-new .rest>div button{font-size:16px}}
 
@@ -215,6 +215,18 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 
 .L-new #start h1{font-size:clamp(15px,5vw,21px);top:28px;white-space:nowrap}
 /* ---------- finish ---------- */
+.L-vial .band{justify-content:space-between;gap:10px}#bandN{font-size:.8em;font-weight:600;opacity:.92}.L-vial .in .l{display:none}.L-vial .lbl{top:17%}
+.L-new #epi .n:not(.word){line-height:.94}.L-new #epi .txt .h,.L-new #run:not([data-s=wait]) #epi .txt .h{font-size:clamp(18px,min(10cqw,13cqh),36px);line-height:1.15}.L-vial #epi .in .h,.L-vial #run:not([data-s=wait]) .in .h{font-size:clamp(17px,min(10cqw,11cqh),32px)}
+.L-vial #start .lbl #go,.L-glow #start .lbl #go{letter-spacing:-.01em}#start .band{white-space:nowrap}body{transition:background-color .35s}#epi .band{white-space:nowrap}
+.L-glow .txt{padding:10cqh 20px 0}.L-fill .txt{padding-left:16px;padding-right:16px}
+.L-cake #epi .txt .h,.L-cake #run:not([data-s=wait]) #epi .txt .h{font-size:clamp(20px,17cqh,32px)}
+/* digits never touch: the narrow label font and the round bakery font need more room than the others */
+.L-vial #epi .n i,.L-cake #epi .n i{width:calc(1ch + .025em);text-indent:0}.L-vial #epi .n i.co{width:.29em}.L-cake #epi .n i.co{width:.33em}
+/* no hard edges: the glow fades out below the epi button, and the dark field starts in the colour of the bar above it */
+.L-glow #run{background:var(--field);overflow:clip}.L-glow .field{overflow:visible}.L-glow .rest{background:none;position:relative}.L-glow .field::before{bottom:-70px;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}.L-glow #sum{--bg:#080512}
+.L-fill .field,.L-fill #start{background-image:linear-gradient(var(--bg),transparent 130px)}
+/* shorter screens: a slimmer cap leaves more room for the clock */
+@media (max-height:720px){.L-v .flip{height:22px}.L-v .crimp{height:23px}.L-v .neck{height:19px}.L-new #run #epiGo{margin-top:14px}.L-new .field{padding-bottom:20px}.L-cake #run #epiGo{margin-top:8px}}
 /* one left and right edge for everything */
 .L-new .field{padding-inline:20px}.L-new .bar p{padding-left:0}.L-new .bar .icon{margin-right:-11px}.L-new .bar #snd{margin-right:-6px}
 /* the weight button takes its colour from the theme, and is slimmer than its tap area */
@@ -272,7 +284,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
       <button class="chip num" id="wtBtn"></button>
       <button class="icon" id="snd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr" id="sndT"></span></button>
       <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
-    <div class="ves"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band">Epinephrine</div><div class="in"><p class="l"></p><p class="n num"></p><p class="h"></p></div></div></div></div></div>
+    <div class="ves"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band">Epinephrine<span id="bandN"></span></div><div class="in"><p class="l"></p><p class="n num"></p><p class="h"></p></div></div></div></div></div>
     <button id="epiGo">Epi 1 mg given</button>
   </section>
   <section class="rest" aria-label="Other medications">
@@ -496,6 +508,7 @@ function setLook(k){
   if(!all('link').some(x=>x.href===href)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}
   const c=document.documentElement.classList;[...c].filter(x=>x.startsWith('L-')).forEach(x=>c.remove(x));c.add(...LOOK[k].split(' '));
   all('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));
+  fitKey='';fitStart();edge();
 }
 const same=(e,v)=>{if(e.textContent!==v)e.textContent=v};
 /* the words and the liquid level, for whichever theme is showing */
@@ -503,8 +516,8 @@ function drawVessel(e){
   $('run').dataset.s=e.s;
   /* slices left on the plate */
   const left=e.word?'none':String(Math.max(0,6-Math.floor(e.m*360/S.set.epi+1e-6))),ck=document.querySelector('#epi .ck');if(ck.dataset.c!==left){ck.dataset.c=left;all('.sl',ck).forEach(x=>x.classList.toggle('gone',+x.dataset.i>=0&&(left==='none'||+x.dataset.i<6-left)))}
-  const st=$('epi').style;st.setProperty('--m',Math.min(5.2,Math.max(e.s==='due'?4.4:0,e.m)).toFixed(3));st.setProperty('--d',S.set.epi/60);
-  VES.l.forEach(x=>same(x,x.closest('.in')?(e.word?'':`Since dose ${e.n}`):e.l));VES.h.forEach(x=>same(x,e.h));
+  const st=$('epi').style;st.setProperty('--m',Math.min(5.2,Math.max(e.s!=='due'?0:S.set.look==='glow'?5.2:4.4,e.m)).toFixed(3));st.setProperty('--d',S.set.epi/60);
+  VES.l.forEach(x=>same(x,x.closest('.in')?(e.word?'':`Since dose ${e.n}`):e.l));VES.h.forEach(x=>same(x,e.h));set('bandN',e.word?'':`since dose ${e.n}`);
   VES.n.forEach(x=>{const cells=!e.word;if(cells?x.dataset.v!==e.big:x.dataset.v||x.textContent!==e.big){if(cells){x.dataset.v=e.big;x.innerHTML=[...e.big].map(c=>`<i${c===':'?' class="co"':''}>${c}</i>`).join('')}else{delete x.dataset.v;x.textContent=e.big}}x.className='n num'+(e.word?' word':e.big.length>5?' long':e.big.length>4?' five':'')});fitNum(e);
 }
 
@@ -512,15 +525,31 @@ function drawVessel(e){
 const SHORT={'Sodium bicarbonate':'Bicarb','Magnesium sulfate':'Magnesium','Lipid emulsion 20%':'Lipid'};
 const shortDrug=v=>{const x=parseDrug(v);return drugText({...x,n:SHORT[x.n]||x.n})};
 
-/* the clock must never be cut off, whatever font or phone: if it is wider than its space, it is made smaller */
+/* the clock is as large as its space allows, in whatever font and on whatever phone, and is never cut off */
+const fitPx=(x,room,tall,cap)=>{x.style.fontSize='100px';const g=document.createRange();g.selectNodeContents(x);x.style.fontSize=Math.floor(Math.min(cap,tall,100*room/(g.getBoundingClientRect().width||1))*2)/2+'px'};
 let fitKey='';
 function fitNum(e){
-  const key=[e.big.length,!!e.word,S.set.look,innerWidth,innerHeight].join();if(key===fitKey)return;fitKey=key;
-  VES.n.forEach(x=>{const b=x.parentNode;if(!b.clientWidth)return;x.style.fontSize='';
-    const c=getComputedStyle(b),room=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),g=document.createRange();g.selectNodeContents(x);const w=g.getBoundingClientRect().width;
-    if(w>room)x.style.fontSize=Math.floor(parseFloat(getComputedStyle(x).fontSize)*room/w*10)/10+'px'});
+  const key=[e.big.length,!!e.word,!!e.h,S.set.look,e.n].join();if(key===fitKey)return;fitKey=key;
+  /* the band shrinks before it would cut off the dose number */
+  const bd=document.querySelector('#epi .band');bd.style.fontSize='';if(bd.clientWidth)for(let i=0,z=parseFloat(getComputedStyle(bd).fontSize);i<12&&bd.scrollWidth>bd.clientWidth;i++)bd.style.fontSize=(z*=.95)+'px';
+  VES.n.forEach(x=>{const b=x.parentNode;if(!b.clientWidth)return;
+    const c=getComputedStyle(b),px=k=>parseFloat(c[k])||0,rest=[...b.children].filter(y=>y!==x&&y.textContent&&y.offsetHeight).reduce((n,y)=>n+y.offsetHeight,0);
+    fitPx(x,(b.clientWidth-px('paddingLeft')-px('paddingRight'))*(b.closest('.lbl')?.95:.9),(b.clientHeight-px('paddingTop')-px('paddingBottom')-rest-8)/(e.word?1.25:.94),e.word?60:170)});
 }
-document.fonts?.addEventListener?.('loadingdone',()=>fitKey='');
+/* the same for the start screen */
+function fitStart(){
+  const go=$('go'),L=S.set.look;if(!go.clientWidth)return;const c=getComputedStyle(go),h=go.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
+  fitPx(go,go.clientWidth*(L==='fill'?.66:L==='vial'?.74:.72),h*(L==='fill'?.4:L==='cake'?.62:.74),L==='cake'?132:150);
+  const t=document.querySelector('#start .band');if(t.clientWidth)fitPx(t,t.clientWidth*.9,t.clientHeight*.62,26);
+}
+addEventListener('resize',()=>{fitKey='';fitStart()});if(window.ResizeObserver)new ResizeObserver(()=>{fitKey=''}).observe($('epi'));
+document.fonts?.addEventListener?.('loadingdone',()=>{fitKey='';fitStart()});
+
+/* the bars around the page (Claude's, or the phone's once installed) take the colour at the top of the screen */
+const bar=document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m!==bar)m.remove()});
+let edgeKey='';
+function edge(){const L=S.set.look,run=!$('run').hidden,key=[L,run,$('sum').hidden,$('run').dataset.s].join();if(key===edgeKey)return;edgeKey=key;const c=getComputedStyle(run?$('run'):document.documentElement),v=k=>c.getPropertyValue(k).trim(),top=v(L==='fill'?'--bg':'--field'),page=L==='glow'||(L!=='fill'&&!run&&$('sum').hidden)?v('--field'):v('--bg');
+  if(bar.content!==top)bar.content=top;if(page&&document.body.dataset.c!==page){document.body.dataset.c=page;document.body.style.background=page}}
 
 /* ---------- drug status. Every clock in the app means the same thing: time since the last dose ---------- */
 function epiStatus(d,t){
@@ -630,13 +659,13 @@ function letSleep(){try{lock?.release()}catch{}vid?.pause()}
 let hasPast=false;
 function draw(){
   const d=derive(),t=now(),run=d.start!=null,off=run&&d.end!=null;
-  $('start').hidden=run;if(!run)$('pastBtn').hidden=!hasPast;$('run').hidden=!run||off;$('sum').hidden=!off;if(!run)return d;
+  if($('start').hidden!==run){$('start').hidden=run;if(!run)fitStart()}if(!run)$('pastBtn').hidden=!hasPast;$('run').hidden=!run||off;$('sum').hidden=!off;if(!run||off)edge();if(!run)return d;
   drawLog(d);if(off)return d;
   const e=epiStatus(d,t),a=aaStatus(d,t);
   sndLabel();set('total',`${S.practice?'Practice':'Code'} ${fmt(d.live+t-d.ep)}`);set('end',S.practice?'End':'End code');$('end').ariaLabel=S.practice?'End practice':'End code';
   const kg=weight();set('wtBtn',kg?`${kg} kg`:'Weight');$('wtBtn').ariaLabel=kg?`Patient weight ${kg} kg. Change`:'Enter patient weight, optional';
   $('epi').dataset.s=e.s;
-  drawVessel(e);
+  drawVessel(e);edge();
   set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=a.open?'open':'';$('aaGo').hidden=!a.btn;$('aaH').parentNode.hidden=!a.drug;$('aa2').hidden=!!a.drug;
   if(a.btn){set('aaGo',a.btn);$('aaGo').ariaLabel=a.btn==='Repeat'?'Choose lidocaine repeat dose':`${AA[a.drug].name} ${a.btn} given`}else if(!a.drug){const mg=lidoFirst(weight()).mg;set('liGo',`Lidocaine\n${mg} mg`);$('liGo').ariaLabel=`Lidocaine ${mg} mg given`}
   const o=d.other.at(-1);if(o){const[a,b]=$('otS').children;same(a,shortDrug(o.v));same(b,`, ${fmt(t-o.t)} ago`)}$('otS').hidden=!o;
