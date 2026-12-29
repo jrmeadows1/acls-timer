@@ -102,6 +102,7 @@ input,select,textarea{min-height:50px;border:1.5px solid light-dark(#b9c1d1,#465
 #oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin-top:-8px}#oList{margin-bottom:12px}#oList .ds{flex:none;min-width:86px;min-height:44px;padding:4px 14px}#oList .ds.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
 .dose{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 56px;gap:8px;margin:4px 0 12px}.dose button{padding:0;font-size:28px;min-height:60px}.dose input{font-size:32px;font-weight:700;text-align:center;min-height:60px;padding:4px}.dose select{min-height:60px;font-size:19px;font-weight:600;padding:4px 8px}
 @media(max-width:374px){.dose{grid-template-columns:44px minmax(0,1fr) 80px 44px;gap:6px}.dose select{font-size:17px;padding:4px}}
+@media (max-height:560px){#start nav button{min-height:44px}}#dInstH{outline:0}#instGo{margin-top:16px}#instS{margin:12px 0 0;padding-left:24px;display:grid;gap:10px;font-size:17px}#instS b{font-weight:700}.btn{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:999px;font-weight:650;padding:8px 18px}.L-vial .btn{border-radius:14px}.L-cake .btn{border-radius:22px}
 #tnkB button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding-inline:20px;font-size:18px}#tnkB b{font-size:20px}#tnkN{margin-bottom:12px}#tnkN.bad,#dsN{color:light-dark(#b3172c,#ff9dab);font-weight:600;margin-bottom:12px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 #log,#past{list-style:none;margin:0 0 16px}
@@ -230,7 +231,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
   <div class="bar"><button class="icon" id="setBtn0" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
   <h1>ACLS medication timer</h1>
   <div class="ves s"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band" aria-hidden="true">ACLS medication timer</div><button id="go">Start</button></div></div></div></div>
-  <nav><button class="bare" id="joinBtn">Join a code in progress</button><button class="bare" id="pastBtn" hidden>Past codes</button><button class="bare" id="pracBtn">Practice at 6× speed</button></nav>
+  <nav><button class="bare" id="joinBtn">Join a code in progress</button><button class="bare" id="pastBtn" hidden>Past codes</button><button class="bare" id="pracBtn">Practice at 6× speed</button><button class="bare" id="instBtn">Install on your phone</button></nav>
   <small>A timing aid for adult cardiac arrest. Follow your code leader and protocol.</small>
 </section>
 
@@ -314,6 +315,12 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
   <label class="up" for="addT">Time given<input type="time" id="addT"></label>
   <p id="addE" role="alert" hidden></p>
   <button class="tall main" id="addGo" style="width:100%">Add dose</button></dialog>
+
+<dialog id="dInst" aria-labelledby="dInstH"><header><h2 id="dInstH" tabindex="-1" autofocus>Install on your phone</h2><button data-x>Close</button></header>
+  <p class="note" id="instN">The installed timer gets its own icon and opens with no signal.</p>
+  <ol id="instS"></ol>
+  <button class="tall main" id="instGo" style="width:100%" hidden>Install</button>
+  <button class="bare" id="instC" style="width:100%;margin-top:6px">Copy link</button></dialog>
 
 <dialog id="dSet" aria-labelledby="dSetH"><header><h2 id="dSetH">Settings</h2><button data-x>Done</button></header>
   <div class="looks" role="group" aria-label="Theme"><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="glow"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#080512"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#0d0a1f"/><path d="M0 28q8-4 17 0t17 0v13a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="none" stroke="#e4e0f0" stroke-width="2"/></g></svg>Glowing vial</button><button data-l="fill"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#0a0514"/><path d="M-2 22q9-5 19 0t19 0v18a8 8 0 0 1-8 8H6a8 8 0 0 1-8-8z" fill="#8a3fdd"/></svg>Full-screen fill</button><button data-l="cake" class="wide"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
@@ -774,6 +781,25 @@ $('end').onclick=()=>{log({k:'end'});letSleep();scrollTo(0,0)};
 $('fresh').onclick=()=>archive()?reset():ask('Not saved',"This browser can't keep past codes. Copy the summary first, or it will be erased.",'Erase',reset);$('copy2').onclick=copy;
 function ask(h,p,yes,go){set('askH',h);set('askP',p);set('askYes',yes);$('askYes').onclick=()=>{$('dAsk').close();go()};$('dAsk').showModal()}
 $('delPast').onclick=()=>ask('Delete this code?',"This can't be undone.",'Delete',()=>{$('dLog').close();saveH(loadH().filter(x=>x.id!==S.cid));reset()});
+
+/* install: the steps for this phone, or for both kinds when it can't tell */
+const SITE='https://jrmeadows1.github.io/acls-timer/';
+function drawInst(){
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  const A='Android: in Chrome, tap ⋮, then <b>Add to Home screen</b>, then <b>Install</b>.',I='iPhone: in Safari, tap Share, then <b>Add to Home Screen</b>.',cap=x=>x[0].toUpperCase()+x.slice(1),one=x=>cap(x.slice(x.indexOf(': ')+2));
+  $('instS').innerHTML=[...(ios?[one(I)]:and?[one(A)]:[A,I]),'Open the timer from its new icon once while you still have signal.'].map(x=>`<li>${x}</li>`).join('');
+}
+$('instBtn').onclick=()=>{drawInst();$('dInst').showModal()};
+/* one-tap install where the browser offers it (Android), steps everywhere else, and nothing once it is installed */
+{
+  let ask=null;const inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const show=()=>{$('instBtn').hidden=inApp();$('instGo').hidden=!ask;$('instS').hidden=!!ask};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});
+  addEventListener('appinstalled',()=>{ask=null;show();$('dInst').close();toast('Installed. Open it from your home screen',false,12000)});
+  $('instGo').onclick=async()=>{const e=ask;if(!e)return;e.prompt();try{await e.userChoice}catch{}ask=null;show()};
+  show();if(!inApp()&&new URLSearchParams(location.search).has('install')){history.replaceState(null,'',location.pathname);drawInst();if(!load()?.ev?.length)$('dInst').showModal()}
+}
+$('instC').onclick=async()=>{$('dInst').close();try{await navigator.clipboard.writeText(SITE);toast('Link copied',false)}catch{toast(SITE.slice(8),false,15000)}};
 
 /* past codes open on the same summary page, so times, missed doses and copying all work there */
 $('pastBtn').onclick=()=>{
