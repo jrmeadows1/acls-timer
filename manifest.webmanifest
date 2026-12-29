@@ -1,6 +1,6 @@
 {
-  "name": "ACLS medication timer",
-  "short_name": "ACLS timer",
+  "name": "ACLS Medication Timer",
+  "short_name": "ACLS Timer",
   "id": "./",
   "start_url": "./",
   "scope": "./",

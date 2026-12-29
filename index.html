@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ACLS medication timer</title>
+<title>ACLS Medication Timer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#080512">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ACLS timer">
+<meta name="apple-mobile-web-app-title" content="ACLS Timer">
 <meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light dark;
@@ -40,7 +40,6 @@ button:active{filter:brightness(.92)}
 #start h1{font-size:27px;line-height:1.15;font-weight:700;margin:auto 0 26px}
 #go{width:var(--r);height:var(--r);border-radius:50%;background:#fff;color:var(--field);font-size:calc(var(--r)*.2);font-weight:750;box-shadow:0 0 0 12px rgb(255 255 255/.16)}
 #start nav{display:grid;margin:26px 0 auto}
-#start small{font-size:14px;max-width:38ch;opacity:.85}
 .icon{width:48px;padding:0;display:grid;place-items:center;background:none;color:inherit}
 .icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
@@ -176,7 +175,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-v #start .lbl{z-index:1;flex:1}.L-v #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:0;background:none;color:var(--band);font-size:min(31cqw,34cqh);letter-spacing:-.03em;line-height:1;padding:0 0 3cqh}.L-vial #start .band{font-size:min(6.9cqw,7.5cqh)}
 .L-glow #start .lbl{position:absolute;inset:0;display:flex}.L-glow #start .lbl #go{color:#fff;font-size:min(36cqw,34cqh);padding:0 0 10cqh;border-radius:inherit}
 .L-fill #start .ves{justify-content:center}.L-fill #start .tank{--m:1.7}.L-new #start .tk,.L-fill #start .liq b{display:none}.L-fill #go{color:var(--l2);position:relative;z-index:1}
-.L-new #start nav{margin:14px 0 6px;position:relative;z-index:1}.L-new #start nav button{font-size:19px;color:var(--act)}.L-new #start small{font-size:15px;position:relative;z-index:1}
+.L-new #start nav{margin:14px 0 6px;position:relative;z-index:1}.L-new #start nav button{font-size:19px;color:var(--act)}
 .L-new #sum h1{font-size:20px}.L-vial #sum{--bg:#f3eefb;background:var(--bg)}.L-vial #sum .head{background:var(--field);color:var(--ink);padding-bottom:16px}.L-vial #sumT{color:var(--band)}
 .L-vial #given{display:grid;gap:12px;margin-top:12px}.L-vial #given li{border:3px solid var(--st);border-radius:12px;overflow:hidden;padding:0 0 9px;gap:0;background:#fff;--c:#3d4a5c}.L-vial #given .d-epi{--c:#5b2f9c}.L-vial #given .d-aa{--c:#0b5a63}
 .L-vial #given b,.L-vial #given strong{background:var(--c);color:#fff;padding:8px 14px;font-size:22px;line-height:28px;align-self:stretch;margin-bottom:7px}.L-vial #given small{padding:0 14px;font-size:17px;font-weight:600;color:var(--ink)}.L-vial #given small+small{color:var(--mute)}
@@ -205,11 +204,12 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-cake .rest{position:relative}.L-cake .rest::before,.L-cake #sum .body::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 50% 12px,var(--bg) 11px,#0000 11.6px) 50% 0/22px 12px repeat-x}
 .L-cake #run #epiGo,.L-cake .main,.L-cake .tall{border-radius:22px}.L-cake #run #epiGo{border:3.5px solid var(--st);margin-top:10px}
 .L-cake #start .lbl{position:absolute;inset:0;display:flex}.L-cake #start .lbl #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:20px;background:none;color:var(--ink);font-size:min(30cqw,34cqh,130px);line-height:1;padding:calc(var(--h) + 2cqh) 0 0;align-content:center}
-.L-cake #start>nav,.L-cake #start>small{position:relative;z-index:1}
+.L-cake #start>nav{position:relative;z-index:1}
 .L-cake #sum{background:var(--bg)}.L-cake #sum .tank{display:none}.L-cake #sum .head{position:relative;color:var(--ink);padding-bottom:34px}.L-cake #sum .head::after{content:"";position:absolute;right:20px;bottom:30px;width:104px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 80 74'%3E%3Cpath d='M6 26L60 9q14 0 14 12v5z' fill='%237a5cd0' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v26H6z' fill='%23fff6dc' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='%237a5cd0'/%3E%3Cpath d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='%23c98b4b' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='%238a5423' stroke-width='3.4' stroke-linecap='round'/%3E%3Cg transform='translate(52 8)'%3E%3Ccircle r='8' fill='%235b47b8' stroke='%232b1a63' stroke-width='3'/%3E%3Cpath d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='%232b1a63'/%3E%3Cpath d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='%23b9abf2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}.L-cake #sum .body{position:relative}
 .L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:17px}.L-cake #given .d-epi strong{color:#55299a}.L-cake #given .d-aa strong{color:#9a4b00}
 @media (min-width:700px){.L-cake .rest::before,.L-cake #sum .body::before{display:none}}
 
+@media (max-width:345px){.L-new #start h1{font-size:19px}}
 /* theme picker */
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 12px}
 .looks button{display:grid;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:12px 4px 10px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px}.looks [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--act)}
@@ -229,10 +229,9 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 
 <section id="start">
   <div class="bar"><button class="icon" id="setBtn0" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
-  <h1>ACLS medication timer</h1>
-  <div class="ves s"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band" aria-hidden="true">ACLS medication timer</div><button id="go">Start</button></div></div></div></div>
+  <h1>ACLS Medication Timer</h1>
+  <div class="ves s"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band" aria-hidden="true">ACLS Medication Timer</div><button id="go">Start</button></div></div></div></div>
   <nav><button class="bare" id="joinBtn">Join a code in progress</button><button class="bare" id="pastBtn" hidden>Past codes</button><button class="bare" id="pracBtn">Practice at 6× speed</button><button class="bare" id="instBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Install on your phone</button></nav>
-  <small>A timing aid for adult cardiac arrest. Follow your code leader and protocol.</small>
 </section>
 
 <main id="run" hidden>
