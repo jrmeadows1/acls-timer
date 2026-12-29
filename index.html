@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ACLS Medication Timer</title>
+<title>Adult ACLS Medication Timer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -172,7 +172,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 
 /* start and summary in each theme */
 .L-new #start h1{position:absolute;left:22px;top:26px;margin:0;font-size:21px;font-weight:600;z-index:1}.L-vial #start h1{clip-path:inset(50%)}
-.L-v #start .lbl{z-index:1;flex:1}.L-v #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:0;background:none;color:var(--band);font-size:min(31cqw,34cqh);letter-spacing:-.03em;line-height:1;padding:0 0 3cqh}.L-vial #start .band{font-size:min(6.9cqw,7.5cqh)}
+.L-v #start .lbl{z-index:1;flex:1}.L-v #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:0;background:none;color:var(--band);font-size:min(31cqw,34cqh);letter-spacing:-.03em;line-height:1;padding:0 0 3cqh}.L-vial #start .band{font-size:min(5.6cqw,7.5cqh)}
 .L-glow #start .lbl{position:absolute;inset:0;display:flex}.L-glow #start .lbl #go{color:#fff;font-size:min(36cqw,34cqh);padding:0 0 10cqh;border-radius:inherit}
 .L-fill #start .ves{justify-content:center}.L-fill #start .tank{--m:1.7}.L-new #start .tk,.L-fill #start .liq b{display:none}.L-fill #go{color:var(--l2);position:relative;z-index:1}
 .L-new #start nav{margin:14px 0 6px;position:relative;z-index:1}.L-new #start nav button{font-size:19px;color:var(--act)}
@@ -209,7 +209,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:17px}.L-cake #given .d-epi strong{color:#55299a}.L-cake #given .d-aa strong{color:#9a4b00}
 @media (min-width:700px){.L-cake .rest::before,.L-cake #sum .body::before{display:none}}
 
-@media (max-width:345px){.L-new #start h1{font-size:19px}}
+.L-new #start h1{font-size:clamp(15px,5vw,21px);top:28px;white-space:nowrap}
 /* theme picker */
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 12px}
 .looks button{display:grid;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:12px 4px 10px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px}.looks [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--act)}
@@ -229,8 +229,8 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 
 <section id="start">
   <div class="bar"><button class="icon" id="setBtn0" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
-  <h1>ACLS Medication Timer</h1>
-  <div class="ves s"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band" aria-hidden="true">ACLS Medication Timer</div><button id="go">Start</button></div></div></div></div>
+  <h1>Adult ACLS Medication Timer</h1>
+  <div class="ves s"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band" aria-hidden="true">Adult ACLS Medication Timer</div><button id="go">Start</button></div></div></div></div>
   <nav><button class="bare" id="joinBtn">Join a code in progress</button><button class="bare" id="pastBtn" hidden>Past codes</button><button class="bare" id="pracBtn">Practice at 6× speed</button><button class="bare" id="instBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Install on your phone</button></nav>
 </section>
 
