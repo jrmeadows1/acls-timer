@@ -204,7 +204,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-cake .box{position:absolute;inset:0;z-index:2;container-type:size}.L-cake #epi .box{display:none}
 .L-cake .txt.a{inset:var(--h) 0 0;clip-path:none;padding:0;line-height:1.1;container-type:size;justify-content:center}.L-cake .txt.a .l,.L-cake .txt.a .h{text-shadow:none!important}
 .L-cake .txt .l{font-size:clamp(15px,13cqh,23px)}.L-cake .txt .n{font-weight:700;letter-spacing:0;line-height:1;font-size:min(40cqw,57cqh,150px)}.L-cake .txt .five{font-size:min(33cqw,57cqh,140px)}.L-cake .txt .long{font-size:min(24cqw,50cqh)}.L-cake .txt .word{font-size:min(14.5cqw,34cqh,64px);line-height:1.25}
-.L-cake .txt .h,.L-cake #run:not([data-s=wait]) .txt .h{font-size:clamp(18px,19cqh,34px)}.L-cake .txt .n i{display:inline-block;width:.62em;font-style:normal}.L-cake .txt .n i.co{width:.3em}
+.L-cake .txt .h,.L-cake #run:not([data-s=wait]) .txt .h{font-size:clamp(18px,19cqh,34px)}
 .L-cake .rest{position:relative}.L-cake .rest::before,.L-cake #sum .body::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 50% 12px,var(--bg) 11px,#0000 11.6px) 50% 0/22px 12px repeat-x}
 .L-cake #run #epiGo,.L-cake .main,.L-cake .tall{border-radius:22px}.L-cake #run #epiGo{border:3.5px solid var(--st);margin-top:10px}
 .L-cake #start .lbl{position:absolute;inset:0;display:flex}.L-cake #start .lbl #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:20px;background:none;color:var(--ink);font-size:min(30cqw,34cqh,130px);line-height:1;padding:calc(var(--h) + 2cqh) 0 0;align-content:center}
@@ -214,6 +214,34 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 @media (min-width:700px){.L-cake .rest::before,.L-cake #sum .body::before{display:none}}
 
 .L-new #start h1{font-size:clamp(15px,5vw,21px);top:28px;white-space:nowrap}
+/* ---------- finish ---------- */
+/* one left and right edge for everything */
+.L-new .field{padding-inline:20px}.L-new .bar p{padding-left:0}.L-new .bar .icon{margin-right:-11px}.L-new .bar #snd{margin-right:-6px}
+/* the weight button takes its colour from the theme, and is slimmer than its tap area */
+.L-new .bar .chip{--chip:#ffffff26;min-height:48px;padding:0 15px!important;border:6px solid transparent;background:var(--chip) padding-box;font-size:16px;font-weight:650;margin-right:2px}
+.L-vial .bar .chip,.L-cake .bar .chip{--chip:#ffffffc4}.L-vial #run[data-s=due] .chip,.L-cake #run[data-s=due] .chip{--chip:#ffffff8c}.L-vial #run[data-s=late] .chip,.L-cake #run[data-s=late] .chip{--chip:#ffffff33}.L-glow .bar .chip{--chip:#b98cff3d}
+/* digits in equal cells, so the clock never shivers; the colon sits level with them */
+#epi .n{white-space:nowrap}#epi .n i{display:inline-block;width:calc(1ch - .035em);text-align:center;font-style:normal;text-indent:-.015em;overflow:visible}#epi .n i.co{width:.25em;transform:translateY(-.075em)}
+/* lit vial: metal, rubber and glass with some depth */
+.L-glow .flip{background:linear-gradient(90deg,#fff6 0,#fff0 16% 72%,#0004),linear-gradient(#fff5,#fff0 38%,#0003),var(--cap)}
+.L-glow .crimp{background:repeating-linear-gradient(90deg,#0000 0 15px,#0000002b 15px 17px),linear-gradient(90deg,#77808d,#f3f5f8 20%,#b9c1cb 42%,#f7f8fa 60%,#a9b2bd 78%,#6f7885)}
+.L-glow .neck::after,.L-glow .gls .tank::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,#ffffff38 0,#ffffff0d 7%,#fff0 14% 84%,#0000002e 97%,#ffffff1f)}
+.L-glow .gls .tank::after{z-index:1;box-shadow:inset 0 -12px 16px -8px #0005,inset 0 -3px 0 #ffffff30}.L-glow .txt{z-index:2}
+.L-glow .gls::after{display:none}.L-glow .gls .tank::before{content:"";position:absolute;z-index:1;left:4.5%;top:7.5%;width:17%;height:15%;border-radius:100% 0 0 0/100% 0 0 0;border:solid #fff;border-width:5px 0 0 5px;-webkit-mask:linear-gradient(45deg,#0000 4%,#000 38% 62%,#0000 96%);mask:linear-gradient(45deg,#0000 4%,#000 38% 62%,#0000 96%);opacity:.42}
+.L-v .gls .tank{border-radius:46% 46% 26.5px 26.5px/calc(22% - 2px) calc(22% - 2px) 26.5px 26.5px}
+/* full-screen fill: no ticks, which read as a dash after the number */
+.L-fill .tk{display:none}
+.L-fill #go{font-size:calc(var(--r)*.3);letter-spacing:-.035em;background:radial-gradient(circle at 36% 26%,#fff 0 30%,#eadcff 78%,#d3b9ff);box-shadow:0 0 0 10px #ffffff1c,0 0 0 22px #ffffff0f,0 18px 70px #a35cff8c}
+/* paper label: a real red, and no seams on the summary labels */
+.L-vial #run[data-s=late]{--l1:#ee4f64}
+.L-vial #given b,.L-vial #given strong{font-size:20px}.L-vial #given strong{box-shadow:-2px 0 0 var(--c)}
+/* rows */
+.rest #aa2{padding:7px 0 11px}.L-new #given strong{font-variant-numeric:tabular-nums}
+#addBtn{display:flex;align-items:center;gap:9px}#addBtn::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor 0 0) center/100% 2.4px no-repeat,linear-gradient(currentColor 0 0) center/2.4px 100% no-repeat}
+/* motion: the colour of a new state washes in. Sheets do not move while they open, so a tap can never miss a button */
+dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdrop{background:#0000}}
+.L-new #epiGo,.L-glow .flip,.L-vial .flip,.L-vial .band{transition:background-color .35s,color .35s}.L-vial .field,.L-cake .field{transition:background-color .35s}
+
 /* theme picker */
 .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 12px}
 .looks button{display:grid;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:12px 4px 10px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px}.looks [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--act)}
@@ -477,12 +505,22 @@ function drawVessel(e){
   const left=e.word?'none':String(Math.max(0,6-Math.floor(e.m*360/S.set.epi+1e-6))),ck=document.querySelector('#epi .ck');if(ck.dataset.c!==left){ck.dataset.c=left;all('.sl',ck).forEach(x=>x.classList.toggle('gone',+x.dataset.i>=0&&(left==='none'||+x.dataset.i<6-left)))}
   const st=$('epi').style;st.setProperty('--m',Math.min(5.2,Math.max(e.s==='due'?4.4:0,e.m)).toFixed(3));st.setProperty('--d',S.set.epi/60);
   VES.l.forEach(x=>same(x,x.closest('.in')?(e.word?'':`Since dose ${e.n}`):e.l));VES.h.forEach(x=>same(x,e.h));
-  VES.n.forEach(x=>{const cells=S.set.look==='cake'&&!e.word&&x.closest('.txt');if(cells?x.dataset.v!==e.big:x.dataset.v||x.textContent!==e.big){if(cells){x.dataset.v=e.big;x.innerHTML=[...e.big].map(c=>`<i${c===':'?' class="co"':''}>${c}</i>`).join('')}else{delete x.dataset.v;x.textContent=e.big}}x.className='n num'+(e.word?' word':e.big.length>5?' long':e.big.length>4?' five':'')});
+  VES.n.forEach(x=>{const cells=!e.word;if(cells?x.dataset.v!==e.big:x.dataset.v||x.textContent!==e.big){if(cells){x.dataset.v=e.big;x.innerHTML=[...e.big].map(c=>`<i${c===':'?' class="co"':''}>${c}</i>`).join('')}else{delete x.dataset.v;x.textContent=e.big}}x.className='n num'+(e.word?' word':e.big.length>5?' long':e.big.length>4?' five':'')});fitNum(e);
 }
 
 /* the one-line status uses short names so the time always fits; the log and summary keep the full ones */
 const SHORT={'Sodium bicarbonate':'Bicarb','Magnesium sulfate':'Magnesium','Lipid emulsion 20%':'Lipid'};
 const shortDrug=v=>{const x=parseDrug(v);return drugText({...x,n:SHORT[x.n]||x.n})};
+
+/* the clock must never be cut off, whatever font or phone: if it is wider than its space, it is made smaller */
+let fitKey='';
+function fitNum(e){
+  const key=[e.big.length,!!e.word,S.set.look,innerWidth,innerHeight].join();if(key===fitKey)return;fitKey=key;
+  VES.n.forEach(x=>{const b=x.parentNode;if(!b.clientWidth)return;x.style.fontSize='';
+    const c=getComputedStyle(b),room=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),g=document.createRange();g.selectNodeContents(x);const w=g.getBoundingClientRect().width;
+    if(w>room)x.style.fontSize=Math.floor(parseFloat(getComputedStyle(x).fontSize)*room/w*10)/10+'px'});
+}
+document.fonts?.addEventListener?.('loadingdone',()=>fitKey='');
 
 /* ---------- drug status. Every clock in the app means the same thing: time since the last dose ---------- */
 function epiStatus(d,t){
