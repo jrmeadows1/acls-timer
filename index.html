@@ -49,7 +49,7 @@ button:active{filter:brightness(.92)}
 .field[data-s=due]{--field:var(--amber);--on:#10182b}
 .field[data-s=late]{--field:var(--red)}
 .bar{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
-.bar p{font-size:17px;font-weight:600;padding-left:4px}
+.bar p{font-size:23px;font-weight:700;padding-left:4px;white-space:nowrap;letter-spacing:-.01em;flex:none}@media (max-width:345px){.bar p{font-size:21px}}
 .bar .chip{margin-left:auto;min-height:44px;padding:4px 16px;background:color-mix(in srgb,currentColor 16%,transparent);color:inherit;font-size:15px}
 #epiGo{width:min(100%,360px);min-height:62px;margin-top:18px;background:#fff;color:#10182b;font-size:20px;font-weight:700}
 .field[data-s=due] #epiGo{background:#10182b;color:#fff}
@@ -58,8 +58,11 @@ button:active{filter:brightness(.92)}
 .rest>div{display:flex;align-items:center;gap:14px;min-height:68px;border-bottom:1px solid var(--line)}
 .rest>div>span{flex:1}
 .rest b{display:block;font-size:17px;font-weight:650;line-height:1.25}
-.rest small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
+.rest #otS{display:flex;white-space:nowrap}#otS span:first-child{overflow:hidden;text-overflow:ellipsis}#otS span:last-child{flex:none;white-space:pre}.rest small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
 .rest .open button{background:var(--amber);color:#10182b}
+/* a plus on every button that adds a dose, so a drug's name can't be read as already given */
+#aa2{flex:1;padding:5px 0 7px}.rest #aa2 button{white-space:pre-line;min-height:58px;padding:6px 10px;border-radius:20px;text-align:left}#aa2 button,.rest #aaGo{display:flex;align-items:center;justify-content:center;gap:9px}#aa2 button::before,#aaGo::before{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor 0 0) center/100% 2.6px no-repeat,linear-gradient(currentColor 0 0) center/2.6px 100% no-repeat}.L-vial .rest #aa2 button{border-radius:14px}
+.rest #ot #otGo{display:flex;align-items:center;gap:14px;width:100%;min-height:67px;padding:0;border:0;border-radius:0;background:none;color:inherit;text-align:left;font-weight:inherit}#otGo>span{flex:1}#otGo i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--act)}.L-glow #otGo i{background:none;box-shadow:inset 0 0 0 2px var(--act)}#otGo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .rest nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .rest>div button{padding-inline:16px;flex:none}
 @media (max-width:345px){.rest{padding-inline:14px}.rest b{font-size:16px}.rest small{font-size:14px}.rest>div{gap:8px}.rest>div button{padding-inline:12px;font-size:15px}}
@@ -91,14 +94,14 @@ dialog h2{font-size:22px;font-weight:700;line-height:1.2}dialog header button{ma
 .stack{display:grid;gap:10px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pair button:only-child,.pair button[hidden]+button{grid-column:1/-1}
-.tall{min-height:60px;font-size:18px;white-space:pre-line}
+.tall{min-height:60px;font-size:18px;white-space:pre-line}#liBtns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}#liBtns .tall{min-height:68px;padding-inline:8px}@media (max-width:345px){#liBtns .tall{font-size:15.5px;padding-inline:4px}}#wtN{min-height:2.8em;margin-top:8px}
 .note{font-size:15px;color:var(--mute)}
 input,select,textarea{min-height:50px;border:1.5px solid light-dark(#b9c1d1,#46536f);border-radius:14px;background:var(--bg);color:var(--ink);padding:8px 14px;font-size:16px;width:100%}
 .line{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;font-weight:600}
 .line>:last-child{width:178px;flex:none}
 .step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:22px;font-weight:700}.step button{padding:0;font-size:24px}
 #oList{gap:0}#oList div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
-#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin-top:-8px}#oList{margin-bottom:12px}#oList .ds{flex:none;min-width:86px;min-height:44px;padding:4px 14px}#oList .ds.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
+#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin:-8px 0 4px}#oList{margin-bottom:12px}#oList .ds{flex:none;min-width:96px;min-height:48px;padding:0 12px;border:6px solid transparent;background-clip:padding-box;margin-right:-6px}#oList .ds.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
 .dose{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 56px;gap:8px;margin:4px 0 12px}.dose button{padding:0;font-size:28px;min-height:60px}.dose input{font-size:32px;font-weight:700;text-align:center;min-height:60px;padding:4px}.dose select{min-height:60px;font-size:19px;font-weight:600;padding:4px 8px}
 @media(max-width:374px){.dose{grid-template-columns:44px minmax(0,1fr) 80px 44px;gap:6px}.dose select{font-size:17px;padding:4px}}
 @media (max-height:560px){#start nav button{min-height:44px}}#start nav #instBtn{justify-self:center;display:flex;align-items:center;gap:9px;margin:6px 0 7px;padding:6px 20px 6px 16px;min-height:44px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 60%,transparent);font-size:17px}#start nav #instBtn[hidden]{display:none}#instBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media (min-width:700px){#start nav #instBtn{margin:0;align-self:center}}@media (max-height:560px){#start nav #instBtn{margin:0 0 4px}}#dInstH{outline:0}#instGo{margin-top:16px}#instS{margin:12px 0 0;padding-left:24px;display:grid;gap:10px;font-size:17px}#instS b{font-weight:700}.btn{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:999px;font-weight:650;padding:8px 18px}.L-vial .btn{border-radius:14px}.L-cake .btn{border-radius:22px}
@@ -107,11 +110,12 @@ input,select,textarea{min-height:50px;border:1.5px solid light-dark(#b9c1d1,#465
 #log,#past{list-style:none;margin:0 0 16px}
 #past button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:12px 0}#past small{grid-column:1/-1;font-size:15px;font-weight:500;color:var(--mute)}
 #log button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-weight:600;padding:8px 0;align-items:center}
-#log .num{color:var(--mute);font-weight:500}
-details{border-top:1px solid var(--line);padding-top:6px}summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:24px;font-size:22px;font-weight:500}details[open] summary::before{content:"\2212"}
-details p{margin-bottom:10px}details a{color:var(--act)}
+#log button,#past button{position:relative;padding-right:26px}#log button::after,#past button::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#log .num{color:var(--mute);font-weight:500}#log span{text-wrap:balance}
+#dSet h3{font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:14px;margin-bottom:10px}.looks{margin-bottom:16px!important}details{border-top:1px solid var(--line);padding-top:6px}summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:24px;font-size:22px;font-weight:500}details[open] summary::before{content:"\2212"}
+details p{margin-bottom:14px}details p b{display:block;font-weight:700}details a{color:var(--act)}
 label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:light-dark(#b3172c,#ff9dab);font-weight:600;margin-bottom:12px}
-#edT{font-size:34px;font-weight:700;margin:4px 0 14px}
+#edDel.bad{color:light-dark(#b3172c,#ff9dab)}#edT{font-size:34px;font-weight:700;margin:4px 0 14px}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}.four button{padding:6px 2px}
 
 #start{--r:clamp(116px,min(76vw,100svh - 384px),340px)}
@@ -183,7 +187,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-glow #sum,.L-fill #sum{background:var(--bg)}.L-glow #sum .head,.L-fill #sum .head{position:relative;background:var(--field);--m:.6;padding-bottom:50px}.L-glow #sum .head>:not(.tank),.L-fill #sum .head>:not(.tank){position:relative}.L-glow #sum .tank .tk,.L-fill #sum .tank .tk{display:none}
 .L-glow #sum .head .num,.L-fill #sum .head .num{font-weight:600}.L-vial #sum .tank{display:none}
 .L-glow #given b,.L-fill #given b{font-size:21px}.L-glow #given strong,.L-fill #given strong{font-size:26px}.L-glow #given small,.L-fill #given small{font-size:17px}
-.L-glow #given .d-epi strong{color:#cda6ff}.L-fill #given .d-epi strong{color:#dcb0ff}.L-glow #given .d-aa strong,.L-fill #given .d-aa strong{color:#ffc84a}
+.L-glow #given .d-epi strong{color:#cda6ff}.L-fill #given .d-epi strong{color:#dcb0ff}
 
 /* cheesecake: every dose is a fresh whole cake on the bakery counter. A slice is eaten each sixth of the way to the next dose, so an empty plate means epi is due */
 :root.L-cake.L-new{color-scheme:light;--ff:Fredoka,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fffaf0;--ink:#3b1d10;--mute:#75533d;--line:#f0dfc6;--tint:#eee3fb;--act:#55299a;--st:#4a2412;--field:#bdeadd;--on:#3b1d10;--bb:#55299a;--bf:#fff;--gg:#ffffff59}
@@ -206,7 +210,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-cake #start .lbl{position:absolute;inset:0;display:flex}.L-cake #start .lbl #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:20px;background:none;color:var(--ink);font-size:min(30cqw,34cqh,130px);line-height:1;padding:calc(var(--h) + 2cqh) 0 0;align-content:center}
 .L-cake #start>nav{position:relative;z-index:1}
 .L-cake #sum{background:var(--bg)}.L-cake #sum .tank{display:none}.L-cake #sum .head{position:relative;color:var(--ink);padding-bottom:34px}.L-cake #sum .head::after{content:"";position:absolute;right:20px;bottom:30px;width:104px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 80 74'%3E%3Cpath d='M6 26L60 9q14 0 14 12v5z' fill='%237a5cd0' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v26H6z' fill='%23fff6dc' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='%237a5cd0'/%3E%3Cpath d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='%23c98b4b' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='%238a5423' stroke-width='3.4' stroke-linecap='round'/%3E%3Cg transform='translate(52 8)'%3E%3Ccircle r='8' fill='%235b47b8' stroke='%232b1a63' stroke-width='3'/%3E%3Cpath d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='%232b1a63'/%3E%3Cpath d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='%23b9abf2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}.L-cake #sum .body{position:relative}
-.L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:17px}.L-cake #given .d-epi strong{color:#55299a}.L-cake #given .d-aa strong{color:#9a4b00}
+.L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:17px}.L-cake #given .d-epi strong{color:#55299a}
 @media (min-width:700px){.L-cake .rest::before,.L-cake #sum .body::before{display:none}}
 
 .L-new #start h1{font-size:clamp(15px,5vw,21px);top:28px;white-space:nowrap}
@@ -237,16 +241,17 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 <main id="run" hidden>
   <section class="field" id="epi" data-s="wait" aria-label="Epinephrine">
     <div class="bar"><p class="num" id="total"></p>
-      <button class="chip" id="exitPrac" hidden>Exit practice</button>
-      <button class="chip" id="snd" hidden></button>
+      <button class="chip num" id="wtBtn"></button>
+      <button class="icon" id="snd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr" id="sndT"></span></button>
       <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
     <div class="ves"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band">Epinephrine</div><div class="in"><p class="l"></p><p class="n num"></p><p class="h"></p></div></div></div></div></div>
     <button id="epiGo">Epi 1 mg given</button>
   </section>
   <section class="rest" aria-label="Other medications">
-    <div id="aa"><span><b id="aaH"></b><small class="num" id="aaS"></small></span><button id="aaGo">Log</button></div>
-    <div id="ot"><span><b>Other drugs</b><small class="num" id="otS"></small></span><button id="otGo" aria-label="Log another drug">Log</button></div>
-    <nav><button class="bare" id="undo">Undo</button><button class="bare" id="logBtn">View log</button><button class="bare" id="end">Stop</button></nav>
+    <div id="aa"><span><b id="aaH"></b><small class="num" id="aaS"></small></span><button id="aaGo"></button><div class="pair" id="aa2"><button id="amGo" aria-label="Amiodarone 300 mg given">Amiodarone
+300 mg</button><button id="liGo"></button></div></div>
+    <div id="ot"><button id="otGo"><span><b>Other drugs</b><small class="num" id="otS"><span></span><span></span></small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button></div>
+    <nav><button class="bare" id="undo">Undo</button><button class="bare" id="logBtn">View log</button><button class="bare" id="end">End code</button></nav>
   </section>
 </main>
 
@@ -260,13 +265,15 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 <div id="toast" hidden><span id="toastT"></span><button id="toastL" hidden></button><button id="toastU">Undo</button><i></i></div>
 <div class="sr" id="live" aria-live="assertive"></div>
 
-<dialog id="dAA" aria-labelledby="dAAH"><header><h2 id="dAAH">Which drug?</h2><button data-x>Close</button></header>
-  <button class="tall main" id="amGo" style="width:100%">Amiodarone 300 mg</button>
-  <div class="line" style="margin-top:12px"><label for="wt">Lidocaine, weight in kg</label><input id="wt" inputmode="decimal" autocomplete="off" maxlength="5" style="width:92px;text-align:center"></div>
-  <p class="note" id="wtN" hidden></p>
-  <div class="pair" id="liBtns" style="margin-top:8px"></div></dialog>
+<dialog id="dWt" aria-labelledby="dWtH"><header><h2 id="dWtH">Patient weight</h2><button data-x>Done</button></header>
+  <div class="line"><label for="wt">Weight in kg</label><input id="wt" inputmode="decimal" autocomplete="off" maxlength="5" enterkeyhint="done" style="width:120px;text-align:center;font-size:24px;font-weight:700"></div>
+  <p class="note" id="wtN"></p></dialog>
 
-<dialog id="dOther" aria-labelledby="dOtherH"><header><h2 id="dOtherH">Which drug?</h2><button data-x>Close</button></header>
+<dialog id="dAA" aria-labelledby="dAAH"><header><h2 id="dAAH"></h2><button data-x>Close</button></header>
+  <div id="liBtns"></div>
+  <button class="bare" id="aaWt" style="width:100%;margin-top:6px"></button></dialog>
+
+<dialog id="dOther" aria-labelledby="dOtherH"><header><h2 id="dOtherH">Other drugs</h2><button data-x>Close</button></header>
   <p class="note">Tap a drug to log it, or its dose to change it.</p>
   <div class="stack" id="oList"></div>
   <div class="add"><input id="oText" autocomplete="off" maxlength="60" aria-label="Another drug and dose" placeholder="Another drug and dose"><button id="oGo">Log</button></div></dialog>
@@ -290,7 +297,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 <dialog id="dEdit" aria-labelledby="edW"><header><h2 id="edW"></h2><button data-x>Done</button></header>
   <p class="num" id="edT"></p>
   <div class="four"><button data-m="-60">−1 min</button><button data-m="-10">−10 s</button><button data-m="10">+10 s</button><button data-m="60">+1 min</button></div>
-  <div class="stack"><button id="edDose">Change dose</button><button id="edDel">Delete entry</button></div></dialog>
+  <div class="stack"><button id="edDose">Change dose</button><button id="edDel" class="bad">Delete entry</button></div></dialog>
 
 <dialog id="dJoin" aria-labelledby="dJoinH"><header><h2 id="dJoinH">Join a code in progress</h2><button data-x>Close</button></header>
   <div id="joinF"></div>
@@ -322,21 +329,22 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
   <button class="bare" id="instC" style="width:100%;margin-top:6px">Copy link</button></dialog>
 
 <dialog id="dSet" aria-labelledby="dSetH"><header><h2 id="dSetH">Settings</h2><button data-x>Done</button></header>
-  <div class="looks" role="group" aria-label="Theme"><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="glow"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#080512"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#0d0a1f"/><path d="M0 28q8-4 17 0t17 0v13a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="none" stroke="#e4e0f0" stroke-width="2"/></g></svg>Glowing vial</button><button data-l="fill"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#0a0514"/><path d="M-2 22q9-5 19 0t19 0v18a8 8 0 0 1-8 8H6a8 8 0 0 1-8-8z" fill="#8a3fdd"/></svg>Full-screen fill</button><button data-l="cake" class="wide"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
   <div class="line"><label for="sSound">Alerts</label><select id="sSound"><option value="tone">One beep</option><option value="off">Silent</option></select></div>
   <div class="line"><label for="sEpi">Epi due at</label><select id="sEpi"><option value="180">3:00</option><option value="210">3:30</option><option value="240">4:00</option></select></div>
   <button id="sTest" style="width:100%;margin:8px 0">Test sound</button>
   <p class="note" id="sNote" style="margin-bottom:12px">Alerts stop if the phone locks. The app tries to keep it awake, but set auto-lock to its longest time to be safe.</p>
+  <h3>Theme</h3>
+  <div class="looks" role="group" aria-label="Theme"><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="glow"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#080512"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#0d0a1f"/><path d="M0 28q8-4 17 0t17 0v13a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="none" stroke="#e4e0f0" stroke-width="2"/></g></svg>Glowing vial</button><button data-l="fill"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#0a0514"/><path d="M-2 22q9-5 19 0t19 0v18a8 8 0 0 1-8 8H6a8 8 0 0 1-8-8z" fill="#8a3fdd"/></svg>Full-screen fill</button><button data-l="cake" class="wide"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
   <details><summary>Other drugs list</summary><label class="sr" for="sOther">Other drugs, one per line</label><p class="note">One per line. End a line with your usual dose, like "Calcium chloride 1 g".</p><textarea id="sOther" rows="8"></textarea></details>
   <details><summary>How doses are timed</summary>
-    <p>Epinephrine: 1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you.</p>
-    <p>Amiodarone: 300 mg, then 150 mg, for VF/pVT that persists after shocks. AHA prints no time between doses, so the 3 minutes used here is from the Red Cross card.</p>
-    <p>Lidocaine: 100 mg, then 50 mg. If you enter a weight, 1 mg/kg, then 0.5 to 0.75 mg/kg. No dose is over 100 mg, and the total stops at 300 mg. The 100 and 50 mg doses and both limits are local choices, not from AHA, whose first-dose range is 1 to 1.5 mg/kg. The 5-minute repeat and 3 mg/kg total are from the Red Cross card. A dose given before you joined counts as 100 mg toward the total.</p>
-    <p>AHA lists amiodarone or lidocaine, not both. If the team switches after the first dose, log the other one from Other drugs.</p>
-    <p>Atropine: 1 mg, up to 3 mg in total, from the AHA bradycardia algorithm. It isn't part of the AHA cardiac arrest algorithm.</p>
-    <p>Tenecteplase: one dose by weight, from 30 mg under 60 kg to 50 mg at 90 kg or more. These are the STEMI doses, also used for suspected PE in cardiac arrest. Stroke doses are lower.</p>
-    <p>AHA 2025 recommends against routine calcium, bicarbonate or magnesium in cardiac arrest.</p>
-    <p>Sources: <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en">AHA arrest algorithm, 2025</a>, <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en">AHA bradycardia algorithm, 2025</a>, <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support">AHA Part 9</a>, <a href="https://guidelines.redcross.org/wp-content/uploads/2025/12/ALS-Code-Cards-ADULT-CARDIAC-ARREST-FINAL-PRINT.pdf">Red Cross card, 2025</a></p></details></dialog>
+    <p><b>Epinephrine</b>1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you.</p>
+    <p><b>Amiodarone</b>300 mg, then 150 mg, for VF/pVT that persists after shocks. AHA prints no time between doses, so the 3 minutes used here is from the Red Cross card.</p>
+    <p><b>Lidocaine</b>100 mg, then 50 mg. If you enter a weight at the top of the screen, 1 mg/kg, then 0.5 to 0.75 mg/kg. No dose is over 100 mg, and the total stops at 300 mg. The 100 and 50 mg doses and both limits are local choices, not from AHA, whose first-dose range is 1 to 1.5 mg/kg. The 5-minute repeat and 3 mg/kg total are from the Red Cross card. A dose given before you joined counts as 100 mg toward the total.</p>
+    <p><b>Switching antiarrhythmics</b>AHA lists amiodarone or lidocaine, not both. If the team switches after the first dose, log the other one from Other drugs.</p>
+    <p><b>Atropine</b>1 mg, up to 3 mg in total, from the AHA bradycardia algorithm. It isn't part of the AHA cardiac arrest algorithm.</p>
+    <p><b>Tenecteplase</b>One dose by weight, from 30 mg under 60 kg to 50 mg at 90 kg or more. These are the STEMI doses, also used for suspected PE in cardiac arrest. Stroke doses are lower.</p>
+    <p><b>Calcium, bicarbonate and magnesium</b>AHA 2025 recommends against routine calcium, bicarbonate or magnesium in cardiac arrest.</p>
+    <p><b>Sources</b><a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en">AHA arrest algorithm, 2025</a>, <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en">AHA bradycardia algorithm, 2025</a>, <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support">AHA Part 9</a>, <a href="https://guidelines.redcross.org/wp-content/uploads/2025/12/ALS-Code-Cards-ADULT-CARDIAC-ARREST-FINAL-PRINT.pdf">Red Cross card, 2025</a></p></details></dialog>
 
 <script>
 {
@@ -472,6 +480,10 @@ function drawVessel(e){
   VES.n.forEach(x=>{const cells=S.set.look==='cake'&&!e.word&&x.closest('.txt');if(cells?x.dataset.v!==e.big:x.dataset.v||x.textContent!==e.big){if(cells){x.dataset.v=e.big;x.innerHTML=[...e.big].map(c=>`<i${c===':'?' class="co"':''}>${c}</i>`).join('')}else{delete x.dataset.v;x.textContent=e.big}}x.className='n num'+(e.word?' word':e.big.length>5?' long':e.big.length>4?' five':'')});
 }
 
+/* the one-line status uses short names so the time always fits; the log and summary keep the full ones */
+const SHORT={'Sodium bicarbonate':'Bicarb','Magnesium sulfate':'Magnesium','Lipid emulsion 20%':'Lipid'};
+const shortDrug=v=>{const x=parseDrug(v);return drugText({...x,n:SHORT[x.n]||x.n})};
+
 /* ---------- drug status. Every clock in the app means the same thing: time since the last dose ---------- */
 function epiStatus(d,t){
   const last=d.epi.at(-1)?.t;
@@ -508,13 +520,13 @@ const lidoEvent=x=>({k:'aa',drug:'lido',kg:x.k,wt:weight(),...(x.mg?{lm:x.mg}:{}
 /* the row follows whichever antiarrhythmic was given last */
 function aaStatus(d,t){
   const drug=d.aa.at(-1)?.drug,o={drug,open:false,btn:'',h:'Amiodarone or lidocaine',s:''};
-  if(!drug)return{...o,btn:'Log'};
+  if(!drug)return o;
   const mine=ofDrug(d,drug),n=mine.length,am=drug==='amio',last=mine.at(-1).t,lo=AA[drug].lo,done=am?n>=2:!lidoDoses(d).length;
   const el=last==null?null:t-last,ago=el==null?'Before you joined':fmt(el)+' ago',open=!done&&(el==null||el>=lo);
   /* a lidocaine dose from before joining has no known size, so it is counted, not measured */
   o.h=am?`Amiodarone ${sum(mine,'mg')} mg${n>1?' total':''}`:mine.some(x=>x.t==null)?`Lidocaine, ${plural(n,'dose')}${done?', maximum':''}`:`Lidocaine ${allMg(mine)?mine.reduce((a,x)=>a+lidoMg(x),0)+' mg':+mine.reduce((a,x)=>a+lidoKg(x),0).toFixed(2)+' mg/kg'}${done?', maximum':n>1?' total':''}`;
   if(done)return{...o,s:ago};
-  return{...o,open,btn:am?'Log 150 mg':'Log repeat',s:open?(el==null?'If VF/pVT persists':`${ago}, if in VF/pVT`):`${ago}. Next at ${fmt(lo)}`};
+  return{...o,open,btn:am?'150 mg':(x=>x.length>1?'Repeat':`${x[0].mg} mg`)(lidoDoses(d)),s:open?(el==null?'If VF/pVT persists':`${ago}, if in VF/pVT`):`${ago}. Next at ${fmt(lo)}`};
 }
 
 /* ---------- alerts: each has a due time; the tick fires any that fell due since the last tick ---------- */
@@ -558,7 +570,7 @@ function sound(txt){
 }
 const audible=()=>!!ac&&ac.state==='running';
 /* sound is only mentioned when it isn't working */
-function sndLabel(){const off=S.set.sound==='off';$('snd').hidden=!off&&audible();set('snd',off?'Sound is off':'Tap for sound')}
+function sndLabel(){const off=S.set.sound==='off';$('snd').hidden=!off&&audible();set('sndT',off?'Sound is off':'Tap for sound')}
 
 /* ---------- screen wake lock ---------- */
 /* The hosted viewer refuses the wake lock, so a silent video plays as the fallback. iPhones only stay awake for a video that has
@@ -583,11 +595,13 @@ function draw(){
   $('start').hidden=run;if(!run)$('pastBtn').hidden=!hasPast;$('run').hidden=!run||off;$('sum').hidden=!off;if(!run)return d;
   drawLog(d);if(off)return d;
   const e=epiStatus(d,t),a=aaStatus(d,t);
-  $('exitPrac').hidden=!S.practice;sndLabel();set('total',`Code ${fmt(d.live+t-d.ep)}`);
+  sndLabel();set('total',`${S.practice?'Practice':'Code'} ${fmt(d.live+t-d.ep)}`);set('end',S.practice?'End':'End code');$('end').ariaLabel=S.practice?'End practice':'End code';
+  const kg=weight();set('wtBtn',kg?`${kg} kg`:'Weight');$('wtBtn').ariaLabel=kg?`Patient weight ${kg} kg. Change`:'Enter patient weight, optional';
   $('epi').dataset.s=e.s;
   drawVessel(e);
-  set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=a.open?'open':'';$('aaGo').hidden=!a.btn;if(a.btn){set('aaGo',a.btn);$('aaGo').ariaLabel=a.btn==='Log'?'Log amiodarone or lidocaine':a.btn}
-  const o=d.other.at(-1);set('otS',o?`${o.v}, ${fmt(t-o.t)} ago`:'');$('otS').hidden=!o;
+  set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=a.open?'open':'';$('aaGo').hidden=!a.btn;$('aaH').parentNode.hidden=!a.drug;$('aa2').hidden=!!a.drug;
+  if(a.btn){set('aaGo',a.btn);$('aaGo').ariaLabel=a.btn==='Repeat'?'Choose lidocaine repeat dose':`${AA[a.drug].name} ${a.btn} given`}else if(!a.drug){const mg=lidoFirst(weight()).mg;set('liGo',`Lidocaine\n${mg} mg`);$('liGo').ariaLabel=`Lidocaine ${mg} mg given`}
+  const o=d.other.at(-1);if(o){const[a,b]=$('otS').children;same(a,shortDrug(o.v));same(b,`, ${fmt(t-o.t)} ago`)}$('otS').hidden=!o;
   set('undo',undoName());return d;
 }
 const visible=()=>S.ev.filter(e=>!OLD.has(e.k)),newest=()=>visible().reduce((a,b)=>!a||b.id>a.id?b:a,null);
@@ -689,7 +703,7 @@ function begin(prac){
   tapAt=undoAt=0;told=false;S.ev=[];S.seq=1;S.cid=Date.now();S.past=false;S.wt='';$('wt').value='';S.practice=prac?{v0:Date.now(),r0:Date.now()}:null;rowSig='';lastTick=now()-1;keepAwake();scrollTo(0,0);
 }
 function reset(){S.ev=[];S.seq=1;S.cid=null;S.past=false;S.practice=null;S.wt='';$('wt').value='';rowSig='';lastTick=0;$('toast').hidden=true;letSleep();
-  const keep=load();if(keep?.set)S.set=keep.set;hasPast=loadH().length>0;drawChips();save();draw();scrollTo(0,0)}
+  const keep=load();if(keep?.set)S.set={...S.set,...keep.set};hasPast=loadH().length>0;drawChips();save();draw();scrollTo(0,0)}
 function text(){
   const d=derive(),D=new Date(d.start),p=n=>String(n).padStart(2,'0'),g=given(d);
   return[`${S.practice?'PRACTICE ':''}ACLS medication summary, ${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}`,
@@ -706,21 +720,27 @@ function drawEdit(){const r=rows(derive()).find(r=>r.e.id===editing);if(!r)retur
 
 $('go').onclick=()=>{begin(false);log({k:'start'})};
 $('pracBtn').onclick=()=>{begin(true);log({k:'start'})};
-$('exitPrac').onclick=reset;
 $('epiGo').onclick=()=>log({k:'epi'});
 
-/* antiarrhythmic: first dose asks which drug; the second amiodarone dose logs in one tap */
+/* patient weight: optional, entered once, sizes lidocaine and tenecteplase */
+function drawWt(){const w=weight(),typed=String(S.wt).trim();
+  set('wtN',w?`${w} kg is ${Math.round(w*2.20462)} lb. Lidocaine first dose ${lidoFirst(w).mg} mg, tenecteplase ${tnkRow(w)[1]} mg.`:typed?'Enter 30 to 300 kg.':'Optional. It sizes lidocaine and tenecteplase.')}
+const openWt=()=>{$('wt').value=S.wt||'';drawWt();$('dWt').showModal();$('wt').focus()};
+$('wtBtn').onclick=openWt;$('aaWt').onclick=()=>{$('dAA').close();openWt()};
+$('wt').oninput=e=>{S.wt=e.target.value;save();drawWt();draw()};
+$('wt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dWt').close()}};
+
+/* antiarrhythmic: every dose is one tap, like epi. Lidocaine repeats with a known weight have two sizes, so those open a sheet */
 function drawAA(){
   const d=derive(),w=weight(),again=ofDrug(d,'lido').length>0;
-  const typed=String(S.wt).trim();$('wtN').hidden=!typed;set('wtN',w?`${w} kg is ${Math.round(w*2.20462)} lb`:'Enter 30 to 300 kg');
-  $('amGo').hidden=d.aa.length>0;set('dAAH',again?'Lidocaine repeat dose':d.aa.length?'Lidocaine first dose':'Which drug?');
-  $('liBtns').replaceChildren(...lidoDoses(d).map(x=>{const b=document.createElement('button');b.className='tall'+(d.aa.length?' main':'');
-    b.textContent=x.fix?`Lidocaine ${x.mg} mg`:x.mg?`${x.mg} mg\n${x.cap?'maximum dose':x.k+' mg/kg'}`:`${x.k} mg/kg\n100 mg maximum`;
+  set('dAAH',again?'Lidocaine repeat dose':'Lidocaine first dose');set('aaWt',w?`Weight ${w} kg. Change`:'Enter weight');
+  $('liBtns').replaceChildren(...lidoDoses(d).map(x=>{const b=document.createElement('button');b.className='tall main';
+    b.textContent=x.fix?`Lidocaine ${x.mg} mg`:`Lidocaine ${x.mg} mg\n${x.cap?'maximum dose':x.k+' mg/kg'}`;
     b.onclick=()=>{$('dAA').close();log(lidoEvent(x))};return b}));
 }
-$('aaGo').onclick=()=>{if(derive().aa.at(-1)?.drug==='amio')log({k:'aa',drug:'amio',mg:150});else{drawAA();$('dAA').showModal()}};
-$('amGo').onclick=()=>{$('dAA').close();log({k:'aa',drug:'amio',mg:300})};
-$('wt').oninput=e=>{S.wt=e.target.value;save();drawAA()};
+$('aaGo').onclick=()=>{const d=derive(),x=lidoDoses(d);if(d.aa.at(-1)?.drug==='amio')log({k:'aa',drug:'amio',mg:150});else if(x.length===1)log(lidoEvent(x[0]));else{drawAA();$('dAA').showModal()}};
+$('amGo').onclick=()=>log({k:'aa',drug:'amio',mg:300});
+$('liGo').onclick=()=>log(lidoEvent(lidoFirst(weight())));
 
 /* other drugs */
 /* tapping a name logs the dose shown; tapping the dose opens it for editing. A drug with no usual dose offers the last one used in this code.
