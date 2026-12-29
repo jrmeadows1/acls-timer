@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACLS medication timer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#080512">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ACLS timer">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121826);--ink:light-dark(#10182b,#f1f4fa);--mute:light-dark(#5a657b,#a3aec4);--line:light-dark(#e6e9f0,#273149);
+--tint:light-dark(#e9effd,#22304f);--act:light-dark(#1a49c9,#a9c1ff);
+--ff:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--field:#1a49c9;--on:#fff;--amber:#ffb81c;--red:#cf1f36;
+--r:clamp(168px,min(76vw,100svh - 372px),340px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--ff);overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;padding:8px 18px;border:0;border-radius:999px;background:var(--tint);color:var(--act);font-weight:650;cursor:pointer;touch-action:manipulation;line-height:1.2}
+button:active{filter:brightness(.92)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bare{background:none;color:inherit;font-weight:600}
+.main{background:var(--act);color:light-dark(#fff,#10182b)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* start */
+#start,.field{background:var(--field);color:var(--on)}
+#start{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 20px 22px}
+#start .bar{align-self:stretch;display:flex;justify-content:flex-end}
+#start h1{font-size:27px;line-height:1.15;font-weight:700;margin:auto 0 26px}
+#go{width:var(--r);height:var(--r);border-radius:50%;background:#fff;color:var(--field);font-size:calc(var(--r)*.2);font-weight:750;box-shadow:0 0 0 12px rgb(255 255 255/.16)}
+#start nav{display:grid;margin:26px 0 auto}
+#start small{font-size:14px;max-width:38ch;opacity:.85}
+.icon{width:48px;padding:0;display:grid;place-items:center;background:none;color:inherit}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* running */
+#run{min-height:100svh;display:flex;flex-direction:column}
+.field{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 16px 26px}
+.field[data-s=due]{--field:var(--amber);--on:#10182b}
+.field[data-s=late]{--field:var(--red)}
+.bar{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.bar p{font-size:17px;font-weight:600;padding-left:4px}
+.bar .chip{margin-left:auto;min-height:44px;padding:4px 16px;background:color-mix(in srgb,currentColor 16%,transparent);color:inherit;font-size:15px}
+#epiGo{width:min(100%,360px);min-height:62px;margin-top:18px;background:#fff;color:#10182b;font-size:20px;font-weight:700}
+.field[data-s=due] #epiGo{background:#10182b;color:#fff}
+
+.rest{background:var(--bg);padding:8px 20px max(6px,env(safe-area-inset-bottom,0px))}
+.rest>div{display:flex;align-items:center;gap:14px;min-height:68px;border-bottom:1px solid var(--line)}
+.rest>div>span{flex:1}
+.rest b{display:block;font-size:17px;font-weight:650;line-height:1.25}
+.rest small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
+.rest .open button{background:var(--amber);color:#10182b}
+.rest nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rest>div button{padding-inline:16px;flex:none}
+@media (max-width:345px){.rest{padding-inline:14px}.rest b{font-size:16px}.rest small{font-size:14px}.rest>div{gap:8px}.rest>div button{padding-inline:12px;font-size:15px}}
+.rest nav button{color:var(--mute);padding:8px 4px;min-height:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* summary */
+#sum{min-height:100svh;display:flex;flex-direction:column}
+#sum .head{background:#27334f;color:#fff;padding:26px 24px 28px;display:flex;flex-direction:column;justify-content:center}
+#sum h1{font-size:19px;font-weight:650}
+#sum .head .num{font-size:clamp(64px,20vw,112px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+#sum .head p:last-child{font-size:17px;opacity:.85}
+#sum .body{flex:1;display:flex;flex-direction:column;padding:10px 24px max(6px,env(safe-area-inset-bottom,0px))}
+#given{list-style:none}#addBtn{align-self:flex-start;background:none;padding-inline:0;margin:4px 0 8px}#sum .act{margin-top:auto}
+#given li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#given b{font-size:19px;font-weight:650;line-height:1.25}#given strong{font-size:22px;font-weight:700;white-space:nowrap}
+#given small{grid-column:1/-1;font-size:15px;color:var(--mute)}
+#sum .act{position:sticky;bottom:0;background:var(--bg);padding-top:10px}
+#sum nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:4px}
+#sum nav button{color:var(--mute);padding:8px 4px;white-space:nowrap}
+
+#toast{position:fixed;inset:58px 0 auto;z-index:4;margin:auto;width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 8px 4px 20px;min-height:52px;display:flex;align-items:center;gap:8px;font-weight:600}
+#toast button{min-height:44px;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px}#toast #toastU[hidden]+i{padding-right:12px}#toast #toastL{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;white-space:nowrap;padding-inline:14px}#toastL:not([hidden])~i{display:none}
+
+/* sheets */
+dialog{border:0;padding:10px 20px 24px;margin:auto auto 0;width:100%;max-width:520px;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(10 16 32/.5)}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-bottom:6px}
+dialog h2{font-size:22px;font-weight:700;line-height:1.2}dialog header button{margin-right:-18px;background:none}
+.stack{display:grid;gap:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair button:only-child,.pair button[hidden]+button{grid-column:1/-1}
+.tall{min-height:60px;font-size:18px;white-space:pre-line}
+.note{font-size:15px;color:var(--mute)}
+input,select,textarea{min-height:50px;border:1.5px solid light-dark(#b9c1d1,#46536f);border-radius:14px;background:var(--bg);color:var(--ink);padding:8px 14px;font-size:16px;width:100%}
+.line{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;font-weight:600}
+.line>:last-child{width:178px;flex:none}
+.step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:22px;font-weight:700}.step button{padding:0;font-size:24px}
+#oList{gap:0}#oList div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin-top:-8px}#oList{margin-bottom:12px}#oList .ds{flex:none;min-width:86px;min-height:44px;padding:4px 14px}#oList .ds.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
+.dose{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 56px;gap:8px;margin:4px 0 12px}.dose button{padding:0;font-size:28px;min-height:60px}.dose input{font-size:32px;font-weight:700;text-align:center;min-height:60px;padding:4px}.dose select{min-height:60px;font-size:19px;font-weight:600;padding:4px 8px}
+@media(max-width:374px){.dose{grid-template-columns:44px minmax(0,1fr) 80px 44px;gap:6px}.dose select{font-size:17px;padding:4px}}
+#tnkB button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding-inline:20px;font-size:18px}#tnkB b{font-size:20px}#tnkN{margin-bottom:12px}#tnkN.bad,#dsN{color:light-dark(#b3172c,#ff9dab);font-weight:600;margin-bottom:12px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#log,#past{list-style:none;margin:0 0 16px}
+#past button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:12px 0}#past small{grid-column:1/-1;font-size:15px;font-weight:500;color:var(--mute)}
+#log button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-weight:600;padding:8px 0;align-items:center}
+#log .num{color:var(--mute);font-weight:500}
+details{border-top:1px solid var(--line);padding-top:6px}summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:24px;font-size:22px;font-weight:500}details[open] summary::before{content:"\2212"}
+details p{margin-bottom:10px}details a{color:var(--act)}
+label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:light-dark(#b3172c,#ff9dab);font-weight:600;margin-bottom:12px}
+#edT{font-size:34px;font-weight:700;margin:4px 0 14px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}.four button{padding:6px 2px}
+
+#start{--r:clamp(116px,min(76vw,100svh - 384px),340px)}
+/* ---------- themes ----------
+   All of them share one tank of liquid: --m is minutes since the last dose, --d the minute it is due.
+   .L-vial is the paper label, .L-glow the lit vial, .L-fill the whole screen. .L-v means either vial, .L-new every theme. */
+.flip,.crimp,.neck,.tank,.band{display:none}.L-fill .gls,.L-fill #start .lbl,.L-fill .box{display:contents}
+.L-v .box{position:absolute;inset:0;z-index:1;container-type:size}
+.L-new .ves{flex:1;display:flex;flex-direction:column;align-items:center;align-self:center;width:min(84vw,330px);min-height:186px;max-height:580px;margin:auto}
+.L-new .tank{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;container-type:size;color:#fff;pointer-events:none}
+.liq{position:absolute;inset:auto 0 0;height:calc(2% + var(--m,1.5)*18%);background:linear-gradient(var(--l1),var(--l2) 340px);transition:height .5s}
+.liq svg{position:absolute;left:0;top:-15px;width:2000px;height:16px}.liq .w1{fill:var(--l0);top:-20px;height:26px;clip-path:inset(0 0 7px);opacity:var(--w,1);animation:slosh 5s linear infinite}.liq .w2{fill:var(--l1);animation:slosh 3.4s linear infinite reverse}
+@keyframes slosh{to{transform:translateX(-200px)}}
+.liq b{position:absolute;border-radius:50%;background:var(--l0);opacity:.55;animation:rise 3s ease-in-out infinite alternate}@keyframes rise{to{transform:translateY(-16px)}}
+.haze{position:absolute;inset:0;bottom:calc(2% + var(--m,1.5)*18%);background:linear-gradient(transparent calc(100% - 130px),var(--l1));opacity:.4;transition:bottom .5s}
+.tk i{position:absolute;right:0;width:13px;height:3px;border-radius:3px 0 0 3px;background:currentColor;opacity:.5;bottom:calc(2% + var(--n)*18%)}.tk .d{--n:var(--d,3);width:20px;height:5px;opacity:1}
+.txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.15;padding:9cqh 14px 0 6px;transition:clip-path .5s}
+.txt .l{font-size:clamp(14px,min(6.4cqw,7cqh),24px)}.txt .n{font-size:min(38cqw,38cqh);line-height:1;letter-spacing:-.03em}.txt .five{font-size:min(31cqw,38cqh)}.txt .long{font-size:min(22cqw,30cqh);line-height:1.3}.txt .word{font-size:min(13.4cqw,20cqh);line-height:1.35;letter-spacing:0;white-space:nowrap}
+.txt .h{font-size:min(8.6cqw,10cqh);font-weight:700}#run:not([data-s=wait]) .txt .h{font-size:min(11.5cqw,12cqh)}
+/* where the liquid crosses the words, each half gets the colour that reads on its own background */
+.txt{transition:clip-path .5s}.txt.a{clip-path:inset(0 0 calc(2% + var(--m,1.5)*18% + 14px) 0)}#run[data-s=due] .txt.a .l,#run[data-s=due] .txt.a .h{text-shadow:0 0 3px #000,0 0 9px #000c}.txt.b{color:var(--ti);clip-path:inset(calc(98% - var(--m,1.5)*18% - 14px) 0 0 0)}
+
+.L-v .flip,.L-v .crimp,.L-v .neck{display:block;flex:none;border:3.5px solid var(--st)}
+.L-v .flip{width:43%;height:30px;border-radius:9px;background:var(--cap)}.L-v .crimp{width:49%;height:29px;margin-top:-4px;border-radius:6px;background:repeating-linear-gradient(90deg,#c9d0d9 0 20px,#a9b2be 20px 23px)}
+.L-v .neck{width:40%;height:26px;margin:-3px 0 -8px;border-width:0 3.5px;background:var(--gl);position:relative;z-index:1}
+.L-v .gls{flex:1;display:block;position:relative;width:100%;box-sizing:border-box;border:3.5px solid var(--st);border-radius:46% 46% 30px 30px/22% 22% 30px 30px;background:var(--gl)}
+.L-glow .gls::after,.L-vial .gls::after{content:"";position:absolute;left:13px;top:24%;bottom:12%;width:7px;border-radius:4px;background:#fff;opacity:.3}.L-vial .gls::after{left:auto;right:9px;opacity:.55}
+.L-glow #epi .lbl,.L-fill #epi .lbl,.L-vial .txt,.L-vial .haze,.L-vial .liq b,.L-vial .w1{display:none}
+.L-vial .tank{color:var(--st)}.L-vial .liq{background:var(--l1)}
+.L-vial .lbl{position:absolute;z-index:1;left:-1px;top:19%;bottom:8%;width:91%;display:flex;flex-direction:column;background:#fff;color:#14102a;border:3px solid var(--st);border-left:0;border-radius:0 12px 12px 0;overflow:hidden;text-align:left}
+.L-vial .band{display:flex;align-items:center;flex:none;height:clamp(26px,13cqh,50px);padding:0 4.5cqw;background:var(--band);color:#fff;font-size:clamp(15px,min(8cqw,7.5cqh),26px);font-weight:700;white-space:nowrap}
+.L-vial .in{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 4.5cqw;font-weight:600;line-height:1.15}
+.in .l{font-size:clamp(13px,min(6cqw,6cqh),20px)}.in .n{font-size:min(38cqw,37cqh);font-weight:700;line-height:1;letter-spacing:-.03em}.in .five{font-size:min(31cqw,37cqh)}.in .long{font-size:min(22cqw,26cqh);line-height:1.3}.in .word{font-size:min(13.4cqw,18cqh);line-height:1.4;letter-spacing:0;white-space:nowrap}
+.in .h{font-size:min(9cqw,9cqh);font-weight:700;color:var(--band)}#run:not([data-s=wait]) .in .h{font-size:min(12cqw,11cqh)}
+
+:root.L-vial.L-new{color-scheme:light;--ff:"Archivo Narrow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fff;--ink:#14102a;--mute:#57516c;--line:#e2ddec;--tint:#e9e2f8;--act:#4a2485;--st:#14102a;--gl:#fff;
+--field:#e9e2f8;--on:#14102a;--l1:#b08ee8;--band:#5b2f9c;--cap:#5b2f9c;--bb:#5b2f9c;--bf:#fff}
+.L-vial #run[data-s=due]{--field:#ffb81c;--l1:#ffca55;--band:#1d1408;--cap:#1d1408;--bb:#14102a}
+.L-vial #run[data-s=late]{--field:#d4142c;--on:#fff;--l1:#ff7f8e;--band:#a80f23;--cap:#a80f23;--bb:#fff;--bf:#a80f23}
+:root.L-glow.L-new,:root.L-fill.L-new{color-scheme:dark;--ff:"Saira Semi Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--on:#fff}
+:root.L-glow.L-new{--bg:#100b22;--ink:#fff;--mute:#c0b8da;--line:#2e2650;--tint:#2b2152;--act:#cda6ff;--field:#080512;--st:#e4e0f0;--gl:#0d0a1f;--l0:#dcbcff;--l1:#9a4ff5;--l2:#5319a8;--ti:#fff;--w:.6;--cap:#9a4ff5;--bb:#cda6ff;--bf:#1b0838}
+:root.L-fill.L-new{--bg:#2c1157;--ink:#fff;--mute:#d8c8f3;--line:#ffffff30;--tint:#ffffff26;--act:#fff;--field:#0a0514;--l0:#dcb0ff;--l1:#8a3fdd;--l2:#51209c;--ti:#fff;--w:.6;--bb:#fff;--bf:#51209c}
+.L-glow #run[data-s=due],.L-fill #run[data-s=due]{--l0:#ffe7a0;--l1:#ffbe2e;--l2:#f08a00;--ti:#1a0f00;--w:1;--cap:#ffbe2e;--bb:#ffbe2e;--bf:#1a0f00}
+.L-glow #run[data-s=late],.L-fill #run[data-s=late]{--l0:#ff9aa6;--l1:#dc1a38;--l2:#96091f;--ti:#fff;--cap:#dc1a38;--bb:#fff;--bf:#7a0717}
+.L-fill #run[data-s=due]{--bg:#4a2600;--mute:#ffd99a;--bb:#1a0f00;--bf:#fff}.L-fill #run[data-s=late]{--bg:#56040f;--mute:#ffc2c9}
+.L-glow .field[data-s],.L-fill .field[data-s]{--field:inherit;--on:#fff}.L-vial .field[data-s]{--field:inherit;--on:inherit}
+.L-new .field,.L-new #start{background:var(--field);color:var(--on);position:relative;overflow:hidden}
+.L-new .bar,.L-new #run #epiGo,.L-fill #start>:not(.ves):not(h1){position:relative;z-index:1}
+.L-new #run #epiGo{background:var(--bb);color:var(--bf);font-size:22px}.L-vial #run #epiGo{border-radius:14px;width:min(100%,400px)}
+.L-glow .field::before,.L-glow #start::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,var(--l1),transparent 68%);opacity:.34}.L-glow #run:not([data-s=wait]) .field::before{opacity:.6}
+.L-glow #run #epiGo,.L-glow #sum .main{box-shadow:0 0 26px var(--l1)}.L-glow .ves{z-index:1}
+.L-glow .rest{--bg:#080512}.L-glow .rest>div button,.L-glow .rest .open button{border:2px solid var(--act);background:none}.L-glow .rest .open button{border-color:var(--amber);background:var(--amber)}
+.L-fill .field{container-type:normal}.L-fill .ves{max-height:none;width:100%;min-height:150px}.L-fill .txt{padding:104px 22px 96px 8px}
+.L-fill .txt .n{font-size:min(41cqw,27cqh)}.L-fill .txt .five{font-size:min(34cqw,27cqh)}.L-fill .txt .long{font-size:min(23cqw,20cqh)}.L-fill .txt .word{font-size:min(14.4cqw,13cqh)}.L-fill .txt .h{font-size:min(8cqw,7cqh)}.L-fill #run:not([data-s=wait]) .txt .h{font-size:min(11cqw,9cqh)}
+.L-fill .rest{position:relative}.L-fill .rest::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='18' viewBox='0 0 390 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q97 -8 195 10T390 10V18H0z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='390' height='18' viewBox='0 0 390 18' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q97 -8 195 10T390 10V18H0z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.L-new .rest b{font-size:19px}.L-new .rest small{font-size:16px}.L-new .rest button{font-size:17px}
+@media (max-width:345px){.L-new .rest b{font-size:17px}.L-new .rest small{font-size:14.5px}.L-new .rest>div button{font-size:16px}}
+
+/* start and summary in each theme */
+.L-new #start h1{position:absolute;left:22px;top:26px;margin:0;font-size:21px;font-weight:600;z-index:1}.L-vial #start h1{clip-path:inset(50%)}
+.L-v #start .lbl{z-index:1;flex:1}.L-v #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:0;background:none;color:var(--band);font-size:min(31cqw,34cqh);letter-spacing:-.03em;line-height:1;padding:0 0 3cqh}.L-vial #start .band{font-size:min(6.9cqw,7.5cqh)}
+.L-glow #start .lbl{position:absolute;inset:0;display:flex}.L-glow #start .lbl #go{color:#fff;font-size:min(36cqw,34cqh);padding:0 0 10cqh;border-radius:inherit}
+.L-fill #start .ves{justify-content:center}.L-fill #start .tank{--m:1.7}.L-new #start .tk,.L-fill #start .liq b{display:none}.L-fill #go{color:var(--l2);position:relative;z-index:1}
+.L-new #start nav{margin:14px 0 6px;position:relative;z-index:1}.L-new #start nav button{font-size:19px;color:var(--act)}.L-new #start small{font-size:15px;position:relative;z-index:1}
+.L-new #sum h1{font-size:20px}.L-vial #sum{--bg:#f3eefb;background:var(--bg)}.L-vial #sum .head{background:var(--field);color:var(--ink);padding-bottom:16px}.L-vial #sumT{color:var(--band)}
+.L-vial #given{display:grid;gap:12px;margin-top:12px}.L-vial #given li{border:3px solid var(--st);border-radius:12px;overflow:hidden;padding:0 0 9px;gap:0;background:#fff;--c:#3d4a5c}.L-vial #given .d-epi{--c:#5b2f9c}.L-vial #given .d-aa{--c:#0b5a63}
+.L-vial #given b,.L-vial #given strong{background:var(--c);color:#fff;padding:8px 14px;font-size:22px;line-height:28px;align-self:stretch;margin-bottom:7px}.L-vial #given small{padding:0 14px;font-size:17px;font-weight:600;color:var(--ink)}.L-vial #given small+small{color:var(--mute)}
+.L-vial .main,.L-vial .tall{border-radius:14px}
+.L-glow #sum,.L-fill #sum{background:var(--bg)}.L-glow #sum .head,.L-fill #sum .head{position:relative;background:var(--field);--m:.6;padding-bottom:50px}.L-glow #sum .head>:not(.tank),.L-fill #sum .head>:not(.tank){position:relative}.L-glow #sum .tank .tk,.L-fill #sum .tank .tk{display:none}
+.L-glow #sum .head .num,.L-fill #sum .head .num{font-weight:600}.L-vial #sum .tank{display:none}
+.L-glow #given b,.L-fill #given b{font-size:21px}.L-glow #given strong,.L-fill #given strong{font-size:26px}.L-glow #given small,.L-fill #given small{font-size:17px}
+.L-glow #given .d-epi strong{color:#cda6ff}.L-fill #given .d-epi strong{color:#dcb0ff}.L-glow #given .d-aa strong,.L-fill #given .d-aa strong{color:#ffc84a}
+
+/* cheesecake: every dose is a fresh whole cake on the bakery counter. A slice is eaten each sixth of the way to the next dose, so an empty plate means epi is due */
+:root.L-cake.L-new{color-scheme:light;--ff:Fredoka,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fffaf0;--ink:#3b1d10;--mute:#75533d;--line:#f0dfc6;--tint:#eee3fb;--act:#55299a;--st:#4a2412;--field:#bdeadd;--on:#3b1d10;--bb:#55299a;--bf:#fff;--gg:#ffffff59}
+.L-cake #run[data-s=due]{--field:#ffb81c;--bb:#3b1d10;--bf:#ffeccb}.L-cake #run[data-s=late]{--field:#d4142c;--on:#fff;--bb:#fff;--bf:#a80f23;--gg:#ffffff24}.L-cake .field[data-s]{--field:inherit;--on:inherit}
+.L-cake .field,.L-cake #start,.L-cake #sum .head{background:repeating-linear-gradient(90deg,var(--gg) 0 20px,#fff0 20px 40px),repeating-linear-gradient(var(--gg) 0 20px,#fff0 20px 40px),var(--field)}
+.ck{display:none}.L-cake .haze,.L-cake .liq,.L-cake .tk,.L-cake .txt.b,.L-cake #epi .lbl{display:none}
+.L-cake .ves,.L-cake #start .ves{position:relative;width:100%;max-width:560px;max-height:520px;margin:0 auto;--h:46%}
+/* the counter: a white top the plate stands on, and a plain front that carries the words */
+.L-cake .ves::before{content:"";position:absolute;left:-100vw;right:-100vw;top:calc(var(--h) - 30px);bottom:-900px;border-top:3px solid var(--st);background:linear-gradient(#fff 0 25px,var(--st) 25px 28px,var(--field) 28px)}
+.L-cake .gls{flex:1;display:block;position:relative;width:100%}.L-cake .tank{overflow:visible;color:var(--on)}
+.L-cake .ck{display:block;position:absolute;left:0;right:0;top:4px;height:calc(var(--h) - 12px)}.ck svg{width:100%;height:100%;overflow:visible}
+.sl{transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .5s}.sl.gone{transform:translateY(-54px);opacity:0}.ck .cr,.ck .fk{transition:opacity .3s}.ck[data-c=none] .cr,.ck:not([data-c="0"]) .fk{opacity:0}
+.ck[data-c="6"] .all{animation:serve .45s ease-out}@keyframes serve{0%{transform:translateY(-60px)}70%{transform:translateY(3px)}}
+.L-cake .box{position:absolute;inset:0;z-index:2;container-type:size}.L-cake #epi .box{display:none}
+.L-cake .txt.a{inset:var(--h) 0 0;clip-path:none;padding:0;line-height:1.1;container-type:size;justify-content:center}.L-cake .txt.a .l,.L-cake .txt.a .h{text-shadow:none!important}
+.L-cake .txt .l{font-size:clamp(15px,13cqh,23px)}.L-cake .txt .n{font-weight:700;letter-spacing:0;line-height:1;font-size:min(40cqw,57cqh,150px)}.L-cake .txt .five{font-size:min(33cqw,57cqh,140px)}.L-cake .txt .long{font-size:min(24cqw,50cqh)}.L-cake .txt .word{font-size:min(14.5cqw,34cqh,64px);line-height:1.25}
+.L-cake .txt .h,.L-cake #run:not([data-s=wait]) .txt .h{font-size:clamp(18px,19cqh,34px)}.L-cake .txt .n i{display:inline-block;width:.62em;font-style:normal}.L-cake .txt .n i.co{width:.3em}
+.L-cake .rest{position:relative}.L-cake .rest::before,.L-cake #sum .body::before{content:"";position:absolute;left:0;right:0;top:-11px;height:12px;background:radial-gradient(circle at 50% 12px,var(--bg) 11px,#0000 11.6px) 50% 0/22px 12px repeat-x}
+.L-cake #run #epiGo,.L-cake .main,.L-cake .tall{border-radius:22px}.L-cake #run #epiGo{border:3.5px solid var(--st);margin-top:10px}
+.L-cake #start .lbl{position:absolute;inset:0;display:flex}.L-cake #start .lbl #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:20px;background:none;color:var(--ink);font-size:min(30cqw,34cqh,130px);line-height:1;padding:calc(var(--h) + 2cqh) 0 0;align-content:center}
+.L-cake #start>nav,.L-cake #start>small{position:relative;z-index:1}
+.L-cake #sum{background:var(--bg)}.L-cake #sum .tank{display:none}.L-cake #sum .head{position:relative;color:var(--ink);padding-bottom:34px}.L-cake #sum .head::after{content:"";position:absolute;right:20px;bottom:30px;width:104px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 80 74'%3E%3Cpath d='M6 26L60 9q14 0 14 12v5z' fill='%237a5cd0' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v26H6z' fill='%23fff6dc' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='%237a5cd0'/%3E%3Cpath d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='%23c98b4b' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='%238a5423' stroke-width='3.4' stroke-linecap='round'/%3E%3Cg transform='translate(52 8)'%3E%3Ccircle r='8' fill='%235b47b8' stroke='%232b1a63' stroke-width='3'/%3E%3Cpath d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='%232b1a63'/%3E%3Cpath d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='%23b9abf2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}.L-cake #sum .body{position:relative}
+.L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:17px}.L-cake #given .d-epi strong{color:#55299a}.L-cake #given .d-aa strong{color:#9a4b00}
+@media (min-width:700px){.L-cake .rest::before,.L-cake #sum .body::before{display:none}}
+
+/* theme picker */
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 12px}
+.looks button{display:grid;justify-items:center;gap:8px;text-align:center;border-radius:14px;padding:12px 4px 10px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px}.looks [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--act)}
+.looks svg{width:44px;height:58px}.looks .wide{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 14px;font-size:17px;min-height:60px}.looks .wide svg{width:52px;height:46px}
+@media (max-height:600px){.L-v .flip{display:none}}
+@media (min-width:700px){.L-new .ves{width:min(38vw,360px)}.L-fill .ves{width:100%}.L-fill .rest::before{display:none}.L-new #start .ves{width:min(56vw,340px)}.L-new #start nav{margin:10px 0 4px}}
+@media (max-height:600px){.field{padding-bottom:14px}#epiGo{min-height:52px;margin-top:8px}.rest{padding-top:2px}.rest>div{min-height:60px}.rest nav button{min-height:46px}:root{--r:clamp(140px,min(76vw,100svh - 326px),340px)}}
+@media (min-width:760px){dialog{margin:auto;border-radius:24px}}
+@media (min-width:700px){
+#start{--r:clamp(116px,min(40vw,100svh - 276px),400px)}#start nav{grid-auto-flow:column}
+#sum{flex-direction:row}#sum .head{flex:0 0 44%;padding:32px}#sum .head .num{font-size:clamp(64px,11vw,140px)}#sum .body{padding:24px 36px}#given{margin-top:auto}#sum .act{margin-block:12px auto}
+#run{flex-direction:row}.field{padding:12px 28px 28px;min-height:100svh}.rest{width:min(400px,44%);display:flex;flex-direction:column;justify-content:center;padding:12px 32px}.rest>div{min-height:min(92px,20svh)}.rest nav{margin-top:min(14px,2svh)}
+:root{--r:clamp(150px,min(40vw,100svh - 200px),440px)}}
+</style>
+</head>
+<body>
+
+<section id="start">
+  <div class="bar"><button class="icon" id="setBtn0" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
+  <h1>ACLS medication timer</h1>
+  <div class="ves s"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band" aria-hidden="true">ACLS medication timer</div><button id="go">Start</button></div></div></div></div>
+  <nav><button class="bare" id="joinBtn">Join a code in progress</button><button class="bare" id="pastBtn" hidden>Past codes</button><button class="bare" id="pracBtn">Practice at 6× speed</button></nav>
+  <small>A timing aid for adult cardiac arrest. Follow your code leader and protocol.</small>
+</section>
+
+<main id="run" hidden>
+  <section class="field" id="epi" data-s="wait" aria-label="Epinephrine">
+    <div class="bar"><p class="num" id="total"></p>
+      <button class="chip" id="exitPrac" hidden>Exit practice</button>
+      <button class="chip" id="snd" hidden></button>
+      <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
+    <div class="ves"><i class="flip"></i><i class="crimp"></i><i class="neck"></i><div class="gls"><div class="tank"></div><div class="box"><div class="lbl"><div class="band">Epinephrine</div><div class="in"><p class="l"></p><p class="n num"></p><p class="h"></p></div></div></div></div></div>
+    <button id="epiGo">Epi 1 mg given</button>
+  </section>
+  <section class="rest" aria-label="Other medications">
+    <div id="aa"><span><b id="aaH"></b><small class="num" id="aaS"></small></span><button id="aaGo">Log</button></div>
+    <div id="ot"><span><b>Other drugs</b><small class="num" id="otS"></small></span><button id="otGo" aria-label="Log another drug">Log</button></div>
+    <nav><button class="bare" id="undo">Undo</button><button class="bare" id="logBtn">View log</button><button class="bare" id="end">Stop</button></nav>
+  </section>
+</main>
+
+<main id="sum" hidden>
+  <div class="head"><div class="tank"></div><h1 id="sumH">Code summary</h1><p class="num" id="sumT"></p><p class="num" style="font:inherit" id="sumW"></p></div>
+  <div class="body"><ul id="given"></ul><button id="addBtn">Add a missed dose</button>
+    <div class="act"><div class="pair"><button class="tall" id="save2" hidden>Save file</button><button class="tall main" id="copy2">Copy summary</button></div>
+    <nav><button class="bare" id="resume">Resume</button><button class="bare" id="logBtn2">View log</button><button class="bare" id="fresh">Done</button></nav></div></div>
+</main>
+
+<div id="toast" hidden><span id="toastT"></span><button id="toastL" hidden></button><button id="toastU">Undo</button><i></i></div>
+<div class="sr" id="live" aria-live="assertive"></div>
+
+<dialog id="dAA" aria-labelledby="dAAH"><header><h2 id="dAAH">Which drug?</h2><button data-x>Close</button></header>
+  <button class="tall main" id="amGo" style="width:100%">Amiodarone 300 mg</button>
+  <div class="line" style="margin-top:12px"><label for="wt">Lidocaine, weight in kg</label><input id="wt" inputmode="decimal" autocomplete="off" maxlength="5" style="width:92px;text-align:center"></div>
+  <p class="note" id="wtN" hidden></p>
+  <div class="pair" id="liBtns" style="margin-top:8px"></div></dialog>
+
+<dialog id="dOther" aria-labelledby="dOtherH"><header><h2 id="dOtherH">Which drug?</h2><button data-x>Close</button></header>
+  <p class="note">Tap a drug to log it, or its dose to change it.</p>
+  <div class="stack" id="oList"></div>
+  <div class="add"><input id="oText" autocomplete="off" maxlength="60" aria-label="Another drug and dose" placeholder="Another drug and dose"><button id="oGo">Log</button></div></dialog>
+
+<dialog id="dDose" aria-labelledby="dsH"><header><h2 id="dsH"></h2><button data-x>Close</button></header>
+  <div class="dose"><button id="dsM" aria-label="Lower the dose">−</button><input id="dsQ" aria-label="Dose" inputmode="decimal" autocomplete="off" maxlength="7"><select id="dsU" aria-label="Unit"><option>g</option><option>mg</option><option>mcg</option><option>mEq</option><option>mL</option><option>units</option></select><button id="dsP" aria-label="Raise the dose">+</button></div>
+  <p id="dsN" hidden></p>
+  <button class="tall main" id="dsGo" style="width:100%"></button></dialog>
+
+<dialog id="dTnk" aria-labelledby="tnkH"><header><h2 id="tnkH">Tenecteplase</h2><button data-x>Close</button></header>
+  <p class="note" id="tnkN"></p>
+  <div class="stack" id="tnkB"></div>
+  <button class="bare" id="tnkO" style="width:100%;margin-top:6px">Another dose</button></dialog>
+
+<dialog id="dLog" aria-labelledby="dLogH"><header><h2 id="dLogH">Medication log</h2><button data-x>Close</button></header>
+  <ol id="log"></ol>
+  <div class="pair"><button id="save" hidden>Save file</button><button class="main" id="copy">Copy log</button></div>
+  <p class="note" style="margin-top:12px">Tap an entry to fix its time or delete it. Don't add patient identifiers.</p>
+  <button class="bare" id="delPast" hidden style="width:100%;margin-top:6px;color:light-dark(#b3172c,#ff9dab)">Delete this code</button></dialog>
+
+<dialog id="dEdit" aria-labelledby="edW"><header><h2 id="edW"></h2><button data-x>Done</button></header>
+  <p class="num" id="edT"></p>
+  <div class="four"><button data-m="-60">−1 min</button><button data-m="-10">−10 s</button><button data-m="10">+10 s</button><button data-m="60">+1 min</button></div>
+  <div class="stack"><button id="edDose">Change dose</button><button id="edDel">Delete entry</button></div></dialog>
+
+<dialog id="dJoin" aria-labelledby="dJoinH"><header><h2 id="dJoinH">Join a code in progress</h2><button data-x>Close</button></header>
+  <div id="joinF"></div>
+  <label class="up" for="jAA" style="margin:10px 0 18px">Antiarrhythmic so far
+    <select id="jAA"><option value="">None</option><option value="amio1">Amiodarone 300 mg</option><option value="amio2">Amiodarone 300 and 150 mg</option><option value="lido1">Lidocaine, 1 dose</option></select></label>
+  <button class="tall main" id="joinGo" style="width:100%">Join</button></dialog>
+
+<dialog id="dAsk" aria-labelledby="askH"><header><h2 id="askH"></h2></header>
+  <p style="margin-bottom:16px" id="askP"></p>
+  <div class="pair"><button data-x>Cancel</button><button class="main" id="askYes"></button></div></dialog>
+
+<dialog id="dPast" aria-labelledby="dPastH"><header><h2 id="dPastH">Past codes</h2><button data-x>Close</button></header>
+  <ol id="past"></ol>
+  <p class="note">The last 30 codes are kept in this browser only, and the phone may clear them. Copy any you need to keep.</p></dialog>
+
+<dialog id="dAdd" aria-labelledby="dAddH"><header><h2 id="dAddH">Add a missed dose</h2><button data-x>Close</button></header>
+  <label class="up" for="addD">Drug<select id="addD"></select></label>
+  <label class="up" for="addX" id="addXL" hidden>Drug and dose<input id="addX" autocomplete="off" maxlength="60"></label>
+  <label class="up" for="addQ" id="addQL" hidden>Dose<span class="add" style="grid-template-columns:minmax(0,1fr) 96px"><input id="addQ" inputmode="decimal" autocomplete="off" maxlength="7"><select id="addU" aria-label="Unit"><option>g</option><option>mg</option><option>mcg</option><option>mEq</option><option>mL</option><option>units</option></select></span></label>
+  <p class="note" id="addK" hidden style="margin:-6px 0 14px">Under 60 kg: 30 mg. Under 70: 35 mg. Under 80: 40 mg. Under 90: 45 mg. 90 or more: 50 mg.</p>
+  <label class="up" for="addT">Time given<input type="time" id="addT"></label>
+  <p id="addE" role="alert" hidden></p>
+  <button class="tall main" id="addGo" style="width:100%">Add dose</button></dialog>
+
+<dialog id="dSet" aria-labelledby="dSetH"><header><h2 id="dSetH">Settings</h2><button data-x>Done</button></header>
+  <div class="looks" role="group" aria-label="Theme"><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="glow"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#080512"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#0d0a1f"/><path d="M0 28q8-4 17 0t17 0v13a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="none" stroke="#e4e0f0" stroke-width="2"/></g></svg>Glowing vial</button><button data-l="fill"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#0a0514"/><path d="M-2 22q9-5 19 0t19 0v18a8 8 0 0 1-8 8H6a8 8 0 0 1-8-8z" fill="#8a3fdd"/></svg>Full-screen fill</button><button data-l="cake" class="wide"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
+  <div class="line"><label for="sSound">Alerts</label><select id="sSound"><option value="tone">One beep</option><option value="off">Silent</option></select></div>
+  <div class="line"><label for="sEpi">Epi due at</label><select id="sEpi"><option value="180">3:00</option><option value="210">3:30</option><option value="240">4:00</option></select></div>
+  <button id="sTest" style="width:100%;margin:8px 0">Test sound</button>
+  <p class="note" id="sNote" style="margin-bottom:12px">Alerts stop if the phone locks. The app tries to keep it awake, but set auto-lock to its longest time to be safe.</p>
+  <details><summary>Other drugs list</summary><label class="sr" for="sOther">Other drugs, one per line</label><p class="note">One per line. End a line with your usual dose, like "Calcium chloride 1 g".</p><textarea id="sOther" rows="8"></textarea></details>
+  <details><summary>How doses are timed</summary>
+    <p>Epinephrine: 1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you.</p>
+    <p>Amiodarone: 300 mg, then 150 mg, for VF/pVT that persists after shocks. AHA prints no time between doses, so the 3 minutes used here is from the Red Cross card.</p>
+    <p>Lidocaine: 100 mg, then 50 mg. If you enter a weight, 1 mg/kg, then 0.5 to 0.75 mg/kg. No dose is over 100 mg, and the total stops at 300 mg. The 100 and 50 mg doses and both limits are local choices, not from AHA, whose first-dose range is 1 to 1.5 mg/kg. The 5-minute repeat and 3 mg/kg total are from the Red Cross card. A dose given before you joined counts as 100 mg toward the total.</p>
+    <p>AHA lists amiodarone or lidocaine, not both. If the team switches after the first dose, log the other one from Other drugs.</p>
+    <p>Atropine: 1 mg, up to 3 mg in total, from the AHA bradycardia algorithm. It isn't part of the AHA cardiac arrest algorithm.</p>
+    <p>Tenecteplase: one dose by weight, from 30 mg under 60 kg to 50 mg at 90 kg or more. These are the STEMI doses, also used for suspected PE in cardiac arrest. Stroke doses are lower.</p>
+    <p>AHA 2025 recommends against routine calcium, bicarbonate or magnesium in cardiac arrest.</p>
+    <p>Sources: <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en">AHA arrest algorithm, 2025</a>, <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en">AHA bradycardia algorithm, 2025</a>, <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support">AHA Part 9</a>, <a href="https://guidelines.redcross.org/wp-content/uploads/2025/12/ALS-Code-Cards-ADULT-CARDIAC-ARREST-FINAL-PRINT.pdf">Red Cross card, 2025</a></p></details></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), all=(q,r=document)=>[...r.querySelectorAll(q)];
+const KEY='acls-code-timer-v1', SPEED=6, MIN=6e4, SEC=1e3;
+/* always alphabetical, including drugs added in Settings */
+const abc=a=>a.sort((x,y)=>x.localeCompare(y,'en',{sensitivity:'base',numeric:true}));
+const DEF=abc(['Atropine 1 mg','Calcium chloride 1 g','Calcium gluconate 1 g','Dextrose 50% 25 g','Lipid emulsion 20%','Magnesium sulfate 2 g','Naloxone 0.4 mg','Sodium bicarbonate 50 mEq','Tenecteplase']);
+/* a drug line is a name, with the usual dose at the end if there is one: "Dextrose 50% 25 g" */
+const UNIT={'Sodium bicarbonate':'mEq','Naloxone':'mg','Tenecteplase':'mg','Lipid emulsion 20%':'mL'},STEP={g:1,mg:1,mcg:50,mEq:50,mL:50,units:1};
+const parseDrug=v=>{const m=/^(.*\S)\s+(\d*\.?\d+)\s*(g|mg|mcg|meq|ml|units?)$/i.exec(String(v).trim());if(!m||!(+m[2]>0))return{n:String(v).trim(),q:null,u:null};
+  return{n:m[1],q:+m[2],u:{g:'g',mg:'mg',mcg:'mcg',meq:'mEq',ml:'mL',unit:'units',units:'units'}[m[3].toLowerCase()]}};
+const doseText=x=>x.q?`${+(+x.q).toFixed(3)} ${x.u}`:'',drugText=x=>x.q?`${x.n} ${doseText(x)}`:x.n;
+/* drugs with a total limit. The usual one-tap dose stops there; a dose that was really given can still be recorded, with a warning */
+const MAXMG={atropine:3,tenecteplase:50},toMg=x=>x.q?x.q*({g:1000,mg:1,mcg:.001}[x.u]||0):0;
+const capOf=(n,skip)=>{const max=MAXMG[n.toLowerCase()];return max?{max,had:derive().other.filter(e=>e.id!==skip).map(e=>parseDrug(e.v)).filter(x=>x.n.toLowerCase()===n.toLowerCase()).reduce((a,x)=>a+toMg(x),0)}:null};
+/* tenecteplase: one dose, by weight. Each row is [below this many kg, mg, words] */
+const TNK=[[60,30,'Under 60 kg'],[70,35,'60 to under 70 kg'],[80,40,'70 to under 80 kg'],[90,45,'80 to under 90 kg'],[Infinity,50,'90 kg or more']];
+const isTnk=n=>/^tenecteplase$/i.test(n),tnkRow=w=>w?TNK.find(r=>w<r[0]):null;
+const tnkEvent=r=>({k:'other',v:`Tenecteplase ${r[1]} mg`,kgs:r[2]});
+const otherEvent=x=>({k:'other',v:drugText(x)});
+const OLD=new Set(['rhythm','shock','cpr','cause']);
+const AA={amio:{name:'Amiodarone',lo:3*MIN,hi:5*MIN},lido:{name:'Lidocaine',lo:5*MIN,hi:10*MIN}};
+let S={ev:[],seq:1,cid:null,past:false,wt:'',practice:null,set:{sound:'tone',epi:180,look:'glow',list2:1,list3:1,list4:1,list5:1,others:DEF.slice()}};
+let editing=null,lastTick=0,toastTimer=0,rowSig='';
+
+/* ---------- time ---------- */
+const now=()=>S.practice?S.practice.v0+(Date.now()-S.practice.r0)*SPEED:Date.now();
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const clock=t=>{const d=new Date(t);return[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')};
+const set=(id,v)=>{const e=$(id);if(e.textContent!==v)e.textContent=v};
+
+/* ---------- storage ---------- */
+const save=()=>{if(S.practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(S.past)archive()};
+/* lists saved before Dec 29, 2026 get the two renamed drugs once; anything the user typed, and every past log, is left alone */
+const RENAME={Dextrose:'Dextrose 50%',Alteplase:'Tenecteplase'},USUAL={'Calcium chloride':'1 g','Calcium gluconate':'1 g','Magnesium sulfate':'2 g','Dextrose 50%':'25 g'};
+const newList=k=>{if(k?.set&&!k.set.list2){if(Array.isArray(k.set.others))k.set.others=[...new Set(k.set.others.map(v=>RENAME[v]||v))];k.set.list2=1}
+  if(k?.set&&!k.set.list3){if(Array.isArray(k.set.others))k.set.others=[...new Set(k.set.others.map(v=>USUAL[v]?`${v} ${USUAL[v]}`:v))];k.set.list3=1}
+  if(k?.set&&!k.set.list4){const add={'Sodium bicarbonate':'50 mEq',Naloxone:'0.4 mg'};if(Array.isArray(k.set.others))k.set.others=[...new Set(k.set.others.map(v=>add[v]?`${v} ${add[v]}`:v))];k.set.list4=1}
+  if(k?.set&&!k.set.list5){const o=k.set.others;if(Array.isArray(o)&&!o.some(v=>/^atropine\b/i.test(v))){const i=o.findIndex(v=>/^naloxone\b/i.test(v));o.splice(i<0?o.length:i,0,'Atropine 1 mg')}k.set.list5=1}
+  if(Array.isArray(k?.set?.others))abc(k.set.others);if(k?.set?.sound==='voice')k.set.sound='tone';return k};
+const load=()=>{try{return newList(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
+/* past codes: newest first, 30 at most. Each keeps its own id, so editing or resuming one replaces it */
+const HKEY='acls-code-history-v1',HOUR=60*MIN;
+const loadH=()=>{try{const h=JSON.parse(localStorage.getItem(HKEY));return Array.isArray(h)?h.filter(x=>x&&Array.isArray(x.ev)):[]}catch{return[]}};
+const saveH=h=>{try{localStorage.setItem(HKEY,JSON.stringify(h));return true}catch{return false}};
+/* true when it is safe to clear the current code: saved, or nothing worth saving */
+function archive(){
+  if(S.practice||!S.ev.length)return true;
+  const d=derive(),id=S.cid||d.start,rest=loadH().filter(x=>x.id!==id);
+  if(!given(d).length)return S.past?saveH(rest):true;
+  return saveH([{id,ev:S.ev,seq:S.seq,wt:S.wt},...rest].sort((a,b)=>b.id-a.id).slice(0,30));
+}
+/* a code nobody touched for an hour is put away, so Start is always one tap */
+function tidy(boot){
+  if(S.practice||!S.ev.length||(S.past&&!boot))return;
+  const d=derive();if(d.start==null)return;
+  if(!S.past){
+    const last=d.ev.at(-1).t;if(now()-last<HOUR)return;
+    if(d.end==null)S.ev.push({id:S.seq++,k:'end',t:last,auto:1});
+  }
+  const had=given(d).length,past=S.past;if(archive()){reset();if(had&&!past)toast('Last code saved in Past codes',false,8000)}
+}
+
+/* ---------- everything on screen is worked out from the event list, so undo and edits always stay consistent ---------- */
+function derive(){
+  /* logs saved by the first version also hold rhythm, shock and cause entries: they are skipped, never deleted */
+  const d={start:null,ep:null,end:null,live:0,gaps:[],outcome:'',epi:[],epiPrior:0,aa:[],other:[]};
+  const ev=S.ev.filter(e=>!OLD.has(e.k)).sort((a,b)=>a.t-b.t||a.id-b.id);
+  for(const e of ev){
+    if(e.k==='start')d.start=d.ep=e.t;
+    else if(e.k==='prior'){
+      d.epiPrior=e.epis;
+      if(e.aa==='amio1'||e.aa==='amio2')d.aa.push({drug:'amio',mg:300,t:null});
+      if(e.aa==='amio2')d.aa.push({drug:'amio',mg:150,t:null});
+      if(e.aa==='lido1')d.aa.push({drug:'lido',kg:1.5,t:null});
+    }
+    else if(e.k==='epi')d.epi.push(e);
+    else if(e.k==='aa')d.aa.push(e);
+    else if(e.k==='other')d.other.push(e);
+    else if(e.k==='end'||e.k==='rosc'){if(d.end==null)d.live+=e.t-d.ep;d.end=e.t;d.outcome=e.v||''}
+    else if(e.k==='resume'||e.k==='rearrest'){if(d.end!=null)d.gaps.push([d.end,e.t]);d.end=null;d.ep=e.t}
+  }
+  d.ev=ev;return d;
+}
+
+const weight=()=>{const w=parseFloat(String(S.wt).replace(',','.'));return w>=30&&w<=300?w:null};
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+
+/* ---------- themes ---------- */
+{
+  const w=c=>`<svg class="${c}" viewBox="0 0 2000 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8${'q50 -12 100 0t100 0'.repeat(10)}V16H0z"/></svg>`;
+  const bub=[[12,18,9],[24,42,5],[38,12,7],[55,34,10],[67,16,5],[81,46,8],[90,24,6]].map(([x,y,z],i)=>`<b style="left:${x}%;bottom:${y*.55}%;width:${z}px;height:${z}px;animation-duration:${2.3+i*.4}s"></b>`).join('');
+  const txt=c=>`<div class="txt ${c}"${c==='b'?' aria-hidden="true"':''}><p class="l"></p><p class="n num"></p><p class="h"></p></div>`;
+  all('.tank').forEach(t=>{t.innerHTML=`<div class="haze"></div><div class="liq">${w('w1')}${w('w2')}${bub}</div><div class="tk">${[1,2,3,4,5].map(n=>`<i style="--n:${n}"></i>`).join('')}<i class="d"></i></div>`+(t.closest('#epi')?txt('a')+txt('b'):'')+(t.closest('.head')?'':'<div class="ck"></div>')});
+}
+const cake=()=>{
+  const B='#4a2412',T=Math.PI/180,X=170,Y=60,R=124,K=.37,H=42,f=v=>v.toFixed(1),pt=(a,q,z)=>[X+R*q*Math.cos(a*T),Y+R*q*K*Math.sin(a*T)+z],path=(p,c,s=2.4)=>`<path d="M${p.map(v=>v.map(f).join(' ')).join('L')}Z" fill="${c}" ${s?`stroke="${B}" stroke-width="${s}" stroke-linejoin="round"`:''}/>`;
+  const arc=(a,b,q,z)=>Array.from({length:13},(_,i)=>pt(a+(b-a)*i/12,q,z));
+  const berry=(x,y,r)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#5b47b8" stroke="#2b1a63" stroke-width="2"/><path d="M${f(x-r*.5)} ${f(y-r*.1)}a${r*.55} ${r*.55} 0 0 1 ${r*.5}-${r*.5}" fill="none" stroke="#b9abf2" stroke-width="1.8" stroke-linecap="round"/>`;
+  const slice=i=>{
+    const a=i*60,b=a+60,m=a+30,wall=(z0,z1,c)=>path([...arc(a,b,1,z0),...arc(b,a,1,z1)],c),face=(g,z0,z1,c)=>path([pt(g,0,z0),pt(g,1,z0),pt(g,1,z1),pt(g,0,z1)],c),cut=g=>face(g,0,H,'#fff4d2')+face(g,0,7,'#6748bd')+face(g,H*.7,H,'#c98b4b');
+    let o='';if(Math.cos(a*T)<-.01)o+=cut(a);if(Math.cos(b*T)>.01)o+=cut(b);
+    if(Math.sin(m*T)>0){o+=wall(0,H,'#f6d893')+wall(H*.7,H,'#c98b4b');
+      const dr=Array.from({length:49},(_,k)=>{const g=a+60*k/48,w=Math.sin(k/48*Math.PI*6+i*1.7);return pt(g,1,8+Math.max(0,w)**.6*(9+4*Math.sin(i*2+k*.13)))});o+=path([...arc(a,b,1,0),...dr.reverse()],'#6748bd',2)}
+    o+=path([pt(a,0,0),...arc(a,b,1,0)],'#7d5fd3');
+    o+=`<path d="M${arc(a+7,b-7,.93,0).map(v=>v.map(f).join(' ')).join('L')}" fill="none" stroke="#a892ec" stroke-width="3" stroke-linecap="round"/>`;
+    const [x,y]=pt(m,.66,0);o+=`<path d="M${f(x-17)} ${f(y+3)}c-3-7 3-11 7-10c1-7 9-10 13-6c7-3 12 2 11 7c6 1 6 8 1 10c-8 5-26 5-32-1z" fill="#fff" stroke="${B}" stroke-width="2.2" stroke-linejoin="round"/>`+berry(x-3,y-13,6.5)+berry(x+7,y-10,5.5);
+    return`<g class="sl" data-i="${i}"><g transform="translate(${f(6*Math.cos(m*T))} ${f(6*K*Math.sin(m*T))})">${o}</g></g>`};
+  const P=Y+H,crumb=[[-92,6,3],[-70,20,2.2],[-48,-16,2.6],[-30,14,3.2],[-8,26,2.2],[6,-22,2.4],[22,8,3],[44,24,2.6],[58,-10,3.2],[84,12,2.4],[98,-4,2]].map(([x,y,r])=>`<circle cx="${X+x}" cy="${P+y}" r="${r}" fill="#b97a3c" stroke="#7d4a1c" stroke-width="1"/>`).join('');
+  return`<svg viewBox="0 -6 340 166" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="170" cy="${P+7}" rx="163" ry="50" fill="#0002"/><ellipse cx="170" cy="${P}" rx="161" ry="51" fill="#fff" stroke="${B}" stroke-width="3"/><ellipse cx="170" cy="${P-1}" rx="133" ry="40" fill="#f6f1ff" stroke="#cbb9ee" stroke-width="3"/><g class="cr"><path d="M96 ${P+8}q22-9 40 1q-16 10-40-1zM196 ${P-14}q20-6 34 2q-18 7-34-2z" fill="#a48be6"/>${crumb}</g><g class="fk" transform="translate(174 ${P+1}) scale(1 .5) rotate(-22)"><path d="M-98-8Q-108-8-108 0T-98 8L4 5C20 6 22 21 40 21H84a4 4 0 0 0 0-8H54V8H86a4 4 0 0 0 0-8H54V-5H86a4 4 0 0 0 0-8H54h30a4 4 0 0 0 0-8H40C22-21 20-6 4-5z" fill="#e9edf2" stroke="${B}" stroke-width="4" stroke-linejoin="round"/></g><g class="all">${[4,3,5,0,2,1].map(slice).join('')}</g></svg>`;
+};
+const LOOK={vial:'L-vial L-v L-new',glow:'L-glow L-v L-new',fill:'L-fill L-new',cake:'L-cake L-new'},VES={};
+['l','n','h'].forEach(k=>VES[k]=all('#epi .ves .'+k));
+all('.ck').forEach(x=>x.innerHTML=cake());
+/* the font is added after the page is up, so a slow network can't delay the Start button. Until it arrives, the phone's own font is used */
+const FONT={vial:'Archivo+Narrow:wght@500..700',glow:'Saira+Semi+Condensed:wght@500;600;700',fill:'Saira+Semi+Condensed:wght@500;600;700',cake:'Fredoka:wght@500..700'};
+function setLook(k){
+  k=LOOK[k]?k:'glow';
+  const href=`https://fonts.googleapis.com/css2?family=${FONT[k]}&display=swap`;
+  if(!all('link').some(x=>x.href===href)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}
+  const c=document.documentElement.classList;[...c].filter(x=>x.startsWith('L-')).forEach(x=>c.remove(x));c.add(...LOOK[k].split(' '));
+  all('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));
+}
+const same=(e,v)=>{if(e.textContent!==v)e.textContent=v};
+/* the words and the liquid level, for whichever theme is showing */
+function drawVessel(e){
+  $('run').dataset.s=e.s;
+  /* slices left on the plate */
+  const left=e.word?'none':String(Math.max(0,6-Math.floor(e.m*360/S.set.epi+1e-6))),ck=document.querySelector('#epi .ck');if(ck.dataset.c!==left){ck.dataset.c=left;all('.sl',ck).forEach(x=>x.classList.toggle('gone',+x.dataset.i>=0&&(left==='none'||+x.dataset.i<6-left)))}
+  const st=$('epi').style;st.setProperty('--m',Math.min(5.2,Math.max(e.s==='due'?4.4:0,e.m)).toFixed(3));st.setProperty('--d',S.set.epi/60);
+  VES.l.forEach(x=>same(x,x.closest('.in')?(e.word?'':`Since dose ${e.n}`):e.l));VES.h.forEach(x=>same(x,e.h));
+  VES.n.forEach(x=>{const cells=S.set.look==='cake'&&!e.word&&x.closest('.txt');if(cells?x.dataset.v!==e.big:x.dataset.v||x.textContent!==e.big){if(cells){x.dataset.v=e.big;x.innerHTML=[...e.big].map(c=>`<i${c===':'?' class="co"':''}>${c}</i>`).join('')}else{delete x.dataset.v;x.textContent=e.big}}x.className='n num'+(e.word?' word':e.big.length>5?' long':e.big.length>4?' five':'')});
+}
+
+/* ---------- drug status. Every clock in the app means the same thing: time since the last dose ---------- */
+function epiStatus(d,t){
+  const last=d.epi.at(-1)?.t;
+  if(last==null){const late=t-d.ep>=3*MIN;return{s:late?'due':'wait',l:'Epinephrine',big:'No dose yet',word:1,h:late?`${Math.floor((t-d.ep)/MIN)} minutes in`:'',m:(t-d.ep)/MIN}}
+  const n=d.epiPrior+d.epi.length,el=t-last,due=S.set.epi*SEC,o={l:`Since epi dose ${n}`,n,big:fmt(el),m:el/MIN};
+  if(el<due-MIN)return{...o,s:'wait',h:`Next at ${fmt(due)}`};
+  if(el<due)return{...o,s:'wait',h:'Draw up next'};
+  if(el<5*MIN||last<d.ep)return{...o,s:'due',h:'Give now'};
+  return{...o,s:'late',h:'Overdue'};
+}
+const ofDrug=(d,k)=>d.aa.filter(x=>x.drug===k),sum=(a,k)=>a.reduce((n,x)=>n+(x[k]||0),0);
+const LCAP=100,LTOT=300;
+/* what was actually given: mg when the weight was known (older logs hold only mg/kg and weight) */
+const lidoMg=x=>x.lm??(x.wt?Math.round(x.wt*x.kg):null),lidoKg=(x,w)=>x.fix?x.lm/(w||LCAP):x.cap&&x.lm&&x.wt?x.lm/x.wt:x.kg||0,allMg=a=>a.every(x=>x.t!=null&&lidoMg(x));
+const lidoSize=(k,w)=>({k,mg:w?Math.min(LCAP,Math.round(w*k)):null,cap:!!w&&w*k>LCAP});
+const lidoPick=(k,w)=>w?lidoSize(k,w):{k,mg:LCAP*k,cap:false,fix:1},lidoFirst=w=>lidoPick(1,w);
+/* first dose 100 mg, or 1 mg/kg with a weight, then 50 mg, or 0.5 to 0.75 mg/kg with a weight: each at most 100 mg, and at most 300 mg and 3 mg/kg in all.
+   mg/kg is added up as ordered, so rounding to whole mg never blocks a dose; capped doses count as what was given.
+   A dose logged without a weight has no known mg. It is worked out if a weight is entered later, and otherwise counted as the full 100 mg. */
+const lidoDoses=d=>{const l=ofDrug(d,'lido'),w=weight(),had=l.reduce((n,x)=>n+lidoKg(x,w),0);
+  const left=LTOT-l.reduce((n,x)=>n+(lidoMg(x)??(!w?LCAP:x.t==null?w*x.kg:Math.min(LCAP,w*x.kg))),0);
+  const o=(l.length?(w?[.5,.75]:[.5]).map(k=>lidoPick(k,w)):[lidoFirst(w)]).map(x=>x.mg>left&&x.mg-left<=2?{...x,mg:Math.floor(left)}:x)
+    .filter(x=>had+(x.cap?x.mg/w:x.k)<=3.0001&&(x.mg??LCAP)<=left);
+  return o.filter((x,i)=>!x.mg||o.findIndex(y=>y.mg===x.mg)===i)};
+/* a typed drug is matched to the drugs the app times, so "epi 1 mg" restarts the epi clock. Other epi doses (push-dose, IM) stay in Other drugs */
+function typedEvent(v){
+  const x=parseDrug(v),n=x.n.toLowerCase(),mg=x.u==='mg'?x.q:x.u==='g'?x.q*1000:null;
+  if(/^(epi|epinephrine|adrenaline)$/.test(n)&&(mg===1||!x.q))return{k:'epi'};
+  if(/^(amio|amiodarone)$/.test(n)&&(mg===300||mg===150))return{k:'aa',drug:'amio',mg};
+  if(/^(lido|lidocaine)$/.test(n)&&mg)return{k:'aa',drug:'lido',kg:1,wt:weight(),lm:mg,fix:1};
+  return otherEvent({...x,n:S.set.others.map(o=>parseDrug(o).n).find(o=>o.toLowerCase()===n)||x.n});
+}
+const lidoEvent=x=>({k:'aa',drug:'lido',kg:x.k,wt:weight(),...(x.mg?{lm:x.mg}:{}),...(x.cap?{cap:1}:{}),...(x.fix?{fix:1}:{})});
+/* the row follows whichever antiarrhythmic was given last */
+function aaStatus(d,t){
+  const drug=d.aa.at(-1)?.drug,o={drug,open:false,btn:'',h:'Amiodarone or lidocaine',s:''};
+  if(!drug)return{...o,btn:'Log'};
+  const mine=ofDrug(d,drug),n=mine.length,am=drug==='amio',last=mine.at(-1).t,lo=AA[drug].lo,done=am?n>=2:!lidoDoses(d).length;
+  const el=last==null?null:t-last,ago=el==null?'Before you joined':fmt(el)+' ago',open=!done&&(el==null||el>=lo);
+  /* a lidocaine dose from before joining has no known size, so it is counted, not measured */
+  o.h=am?`Amiodarone ${sum(mine,'mg')} mg${n>1?' total':''}`:mine.some(x=>x.t==null)?`Lidocaine, ${plural(n,'dose')}${done?', maximum':''}`:`Lidocaine ${allMg(mine)?mine.reduce((a,x)=>a+lidoMg(x),0)+' mg':+mine.reduce((a,x)=>a+lidoKg(x),0).toFixed(2)+' mg/kg'}${done?', maximum':n>1?' total':''}`;
+  if(done)return{...o,s:ago};
+  return{...o,open,btn:am?'Log 150 mg':'Log repeat',s:open?(el==null?'If VF/pVT persists':`${ago}, if in VF/pVT`):`${ago}. Next at ${fmt(lo)}`};
+}
+
+/* ---------- alerts: each has a due time; the tick fires any that fell due since the last tick ---------- */
+function alerts(d){
+  const a=[],add=(t,p,say)=>a.push({t,p,say});
+  if(d.start==null||d.end!=null)return a;
+  const last=d.epi.at(-1)?.t;
+  if(last==null)for(let i=0;i<6;i++)add(d.ep+(3+i*2)*MIN,4,'No epi logged yet.');
+  else if(last>=d.ep){
+    add(last+S.set.epi*SEC,4,'Epi due. 1 milligram.');
+    for(let i=0;i<15;i++)add(last+(5+i)*MIN,5,'Epi overdue.');
+  }else for(let i=0;i<8;i++)add(Math.max(d.ep,last+S.set.epi*SEC)+i*2*MIN,4,'Epi due. 1 milligram.');
+  const x=d.aa.at(-1);
+  if(x?.t!=null&&aaStatus(d,now()).btn){
+    const am=x.drug==='amio';
+    add(x.t+AA[x.drug].lo,3,am?'Second amiodarone dose, 150 milligrams, if VF persists.':'Repeat lidocaine, if VF persists.');
+  }
+  return a;
+}
+
+/* ---------- sound ---------- */
+let ac=null;
+function wakeAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().then(sndLabel,()=>{})}catch{}
+}
+/* every alert is the same single beep, so it can't be mistaken for a monitor or pump alarm pattern. What is due shows on the screen */
+let beepAt=0;
+function beep(){
+  /* two drugs due within 4 seconds share one beep, so it never sounds like a pattern */
+  const real=Date.now();if(!audible()||(real-beepAt>=0&&real-beepAt<4000))return;beepAt=real;
+  const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+.02;
+  o.type='triangle';o.frequency.value=880;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.8,s+.015);g.gain.setValueAtTime(.8,s+.3);g.gain.linearRampToValueAtTime(0,s+.36);
+  o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.38);
+}
+function sound(txt){
+  /* the words are only for screen readers */
+  set('live','');set('live',txt);
+  if(S.set.sound==='off')return;
+  beep();try{navigator.vibrate?.(300)}catch{}
+}
+const audible=()=>!!ac&&ac.state==='running';
+/* sound is only mentioned when it isn't working */
+function sndLabel(){const off=S.set.sound==='off';$('snd').hidden=!off&&audible();set('snd',off?'Sound is off':'Tap for sound')}
+
+/* ---------- screen wake lock ---------- */
+/* The hosted viewer refuses the wake lock, so a silent video plays as the fallback. iPhones only stay awake for a video that has
+   an audio track, is not muted and does not use the loop attribute, so it is rewound by hand. It starts inside the tap, as phones require. */
+const AWAKE='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAe7bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAJxAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAvh0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAJxAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAACcQAAAAAAABAAAAAAJwbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAACgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAACG21pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAdtzdGJsAAAAt3N0c2QAAAAAAAAAAQAAAKdhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAEAAQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALWF2Y0MBQsAe/+EAFmdCwB7aEJsBEAAAAwAQAAADAEDxYuoBAARozjyAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAAAuwAAALsAAAAGHN0dHMAAAAAAAAAAQAAABQAACAAAAAAJHN0c3MAAAAAAAAABQAAAAEAAAAFAAAACQAAAA0AAAARAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAABAAAAAQAAAGRzdHN6AAAAAAAAAAAAAAAUAAACmQAAAAoAAAAKAAAACgAAAB4AAAAKAAAACgAAAAoAAAAeAAAACgAAAAoAAAAKAAAAHgAAAAoAAAAKAAAACgAAAB4AAAAKAAAACgAAAAoAAABgc3RjbwAAAAAAAAAUAAAIAAAACqkAAArDAAAK3QAACvcAAAslAAALPwAAC1kAAAtzAAALoQAAC7sAAAvRAAAL6wAADBkAAAwzAAAMTQAADGcAAAyVAAAMrwAADMkAAAPtdHJhawAAAFx0a2hkAAAAAwAAAAAAAAAAAAAAAgAAAAAAACcQAAAAAAAAAAAAAAABAQAAAAABAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAJGVkdHMAAAAcZWxzdAAAAAAAAAABAAAnEAAABAAAAQAAAAADZW1kaWEAAAAgbWRoZAAAAAAAAAAAAAAAAAAAH0AAATyAVcQAAAAAAC1oZGxyAAAAAAAAAABzb3VuAAAAAAAAAAAAAAAAU291bmRIYW5kbGVyAAAAAxBtaW5mAAAAEHNtaGQAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAtRzdGJsAAAAfnN0c2QAAAAAAAAAAQAAAG5tcDRhAAAAAAAAAAEAAAAAAAAAAAABABAAAAAAH0AAAAAAADZlc2RzAAAAAAOAgIAlAAIABICAgBdAFQAAAAAAH0AAAAEKBYCAgAUViFblAAaAgIABAgAAABRidHJ0AAAAAAAAH0AAAAEKAAAAIHN0dHMAAAAAAAAAAgAAAE8AAAQAAAAAAQAAAIAAAABAc3RzYwAAAAAAAAAEAAAAAQAAAAEAAAABAAAAAgAAAAQAAAABAAAADAAAAAMAAAABAAAADQAAAAQAAAABAAABVHN0c3oAAAAAAAAAAAAAAFAAAAAVAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAGRzdGNvAAAAAAAAABUAAAfrAAAKmQAACrMAAArNAAAK5wAACxUAAAsvAAALSQAAC2MAAAuRAAALqwAAC8UAAAvbAAAMCQAADCMAAAw9AAAMVwAADIUAAAyfAAAMuQAADNMAAAAac2dwZAEAAAByb2xsAAAAAgAAAAH//wAAABxzYmdwAAAAAHJvbGwAAAABAAAAUAAAAAEAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYwLjE2LjEwMQAAAAhmcmVlAAAFAG1kYXTeAgBMYXZjNjAuMzEuMTAyAAIwQA4AAAJ3BgX//3PcRem95tlIt5Ys2CDZI+7veDI2NCAtIGNvcmUgMTY0IHIzMTA4IDMxZTE5ZjkgLSBILjI2NC9NUEVHLTQgQVZDIGNvZGVjIC0gQ29weWxlZnQgMjAwMy0yMDIzIC0gaHR0cDovL3d3dy52aWRlb2xhbi5vcmcveDI2NC5odG1sIC0gb3B0aW9uczogY2FiYWM9MCByZWY9MSBkZWJsb2NrPTE6MDowIGFuYWx5c2U9MHgxOjB4MSBtZT1oZXggc3VibWU9MiBwc3k9MSBwc3lfcmQ9MS4wMDowLjAwIG1peGVkX3JlZj0wIG1lX3JhbmdlPTE2IGNocm9tYV9tZT0xIHRyZWxsaXM9MCA4eDhkY3Q9MCBjcW09MCBkZWFkem9uZT0yMSwxMSBmYXN0X3Bza2lwPTEgY2hyb21hX3FwX29mZnNldD0wIHRocmVhZHM9MiBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgc3RpdGNoYWJsZT0xIGNvbnN0cmFpbmVkX2ludHJhPTAgYmZyYW1lcz0wIHdlaWdodHA9MCBrZXlpbnQ9NCBrZXlpbnRfbWluPTEgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00IHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAABpliIQGP///D0UAAULfJycnXXXXXXXXXXXXgAEYIAcBGCAHARggBwEYIAcAAAAGQZogF/CMARggBwEYIAcBGCAHARggBwAAAAZBmkAX8IwBGCAHARggBwEYIAcBGCAHAAAABkGaYBfwjAEYIAcBGCAHARggBwEYIAcAAAAaZYiCAa///8PRQABV58nJyddddddddddddeABGCAHARggBwEYIAcBGCAHAAAABkGaIBfwjAEYIAcBGCAHARggBwEYIAcAAAAGQZpAF/CMARggBwEYIAcBGCAHARggBwAAAAZBmmAX8IwBGCAHARggBwEYIAcBGCAHAAAAGmWIhAa///8PRQABV58nJyddddddddddddeAARggBwEYIAcBGCAHARggBwAAAAZBmiAX8IwBGCAHARggBwEYIAcBGCAHAAAABkGaQBfwjAEYIAcBGCAHARggBwAAAAZBmmAX8IwBGCAHARggBwEYIAcBGCAHAAAAGmWIggGv///D0UAAVefJycnXXXXXXXXXXXXgARggBwEYIAcBGCAHARggBwAAAAZBmiAX8IwBGCAHARggBwEYIAcBGCAHAAAABkGaQBfwjAEYIAcBGCAHARggBwEYIAcAAAAGQZpgF/CMARggBwEYIAcBGCAHARggBwAAABpliIQGv///D0UAAVefJycnXXXXXXXXXXXXgAEYIAcBGCAHARggBwEYIAcAAAAGQZogF/CMARggBwEYIAcBGCAHARggBwAAAAZBmkAX8IwBGCAHARggBwEYIAcBGCAHAAAABkGaYBXwjAEYIAcBGCAHARggBwEYIAc=';
+let lock=null,told=false,vid=null;
+function awakeVideo(){
+  if(!vid){vid=document.createElement('video');vid.setAttribute('playsinline','');vid.src=AWAKE;vid.addEventListener('timeupdate',()=>{if(vid.currentTime>7)vid.currentTime=.1});vid.addEventListener('ended',()=>vid.play().catch(()=>{}))}
+  vid.play().catch(()=>{});
+}
+async function keepAwake(){
+  awakeVideo();
+  try{lock=await navigator.wakeLock.request('screen');vid.pause()}
+  catch{if(!told&&!document.hidden){told=true;toast('Keep the screen on, or alerts stop',false,9000)}}
+}
+function letSleep(){try{lock?.release()}catch{}vid?.pause()}
+
+/* ---------- drawing ---------- */
+let hasPast=false;
+function draw(){
+  const d=derive(),t=now(),run=d.start!=null,off=run&&d.end!=null;
+  $('start').hidden=run;if(!run)$('pastBtn').hidden=!hasPast;$('run').hidden=!run||off;$('sum').hidden=!off;if(!run)return d;
+  drawLog(d);if(off)return d;
+  const e=epiStatus(d,t),a=aaStatus(d,t);
+  $('exitPrac').hidden=!S.practice;sndLabel();set('total',`Code ${fmt(d.live+t-d.ep)}`);
+  $('epi').dataset.s=e.s;
+  drawVessel(e);
+  set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=a.open?'open':'';$('aaGo').hidden=!a.btn;if(a.btn){set('aaGo',a.btn);$('aaGo').ariaLabel=a.btn==='Log'?'Log amiodarone or lidocaine':a.btn}
+  const o=d.other.at(-1);set('otS',o?`${o.v}, ${fmt(t-o.t)} ago`:'');$('otS').hidden=!o;
+  set('undo',undoName());return d;
+}
+const visible=()=>S.ev.filter(e=>!OLD.has(e.k)),newest=()=>visible().reduce((a,b)=>!a||b.id>a.id?b:a,null);
+function undoName(){
+  const e=newest();if(!e||e.k==='start'||e.join)return'Start over';
+  return({epi:'Undo epi',aa:e.mg?'Undo amio':'Undo lido'}[e.k]||'Undo last');
+}
+const label=(e,c)=>({start:'Code started',prior:`Before I joined: ${plural((e.epis||0)+(c.est||0),'epi dose')}${e.aa?', '+{amio1:'amiodarone 300 mg',amio2:'amiodarone 300 and 150 mg',lido1:'lidocaine ×1'}[e.aa]:''}`,
+  epi:`Epinephrine 1 mg, dose ${c.epi}${e.est?' (estimated time)':''}`,
+  aa:e.mg?`Amiodarone ${e.mg} mg`:`Lidocaine ${e.fix?e.lm+' mg':lidoMg(e)?lidoMg(e)+' mg ('+(e.cap?'100 mg cap':e.kg+' mg/kg')+', '+e.wt+' kg)':e.kg+' mg/kg'}`,
+  other:e.v+(e.kgs?`, ${e.kgs[0].toLowerCase()+e.kgs.slice(1)}`:''),rosc:'Timers stopped (ROSC)',rearrest:'Timers resumed',resume:'Timers resumed',end:e.auto?'Never stopped, closed at last entry':`Timers stopped${e.v?': '+e.v:''}`})[e.k]||e.k;
+function rows(d){
+  let epi=d.ev.find(e=>e.k==='prior')?.epis||0;const est=d.ev.filter(e=>e.est).length;
+  return d.ev.map(e=>{if(e.k==='epi')epi++;return{e,at:clock(e.t),el:d.start!=null?(e.t<d.start?'-':'')+fmt(Math.abs(e.t-d.start)):'',tx:label(e,{epi,est})+(e.man?' (added later)':'')}});
+}
+const hm=t=>clock(t).slice(0,5);
+const day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const span=d=>`${hm(d.start)} to ${hm(d.end)}${d.gaps.length?`, stopped ${d.gaps.map(([a,b])=>`${hm(a)} to ${hm(b)}`).join(' and ')}`:''}`;
+function given(d){
+  const out=[],n=d.epiPrior+d.epi.length,iv=d.epi.slice(1).map((e,i)=>[d.epi[i].t,e.t]).filter(([a,b])=>!d.gaps.some(([x])=>x>=a&&x<=b)).map(([a,b])=>b-a);
+  if(n){
+    const at=[d.epiPrior?`${plural(d.epiPrior,'dose')} before you joined`:'',d.epi.map(e=>(e.est?'about ':'')+hm(e.t)).join(', ')].filter(Boolean).join(', ');
+    const more=[d.epiPrior||d.epi[0]?.est?'':`first at ${fmt(d.epi[0].t-d.start)}`,iv.length?`average ${fmt(iv.reduce((a,b)=>a+b)/iv.length)} apart`:''].filter(Boolean).join(', ');
+    out.push({d:'epi',name:'Epinephrine',total:`${n} mg`,at,more:more&&more[0].toUpperCase()+more.slice(1)});
+  }
+  [...new Set(d.aa.map(x=>x.drug))].forEach(k=>{
+    const a=ofDrug(d,k),am=k==='amio',sz=x=>am?`${x.mg} mg`:x.t==null?'1 dose':lidoMg(x)?`${lidoMg(x)} mg`:`${x.kg} mg/kg`;
+    const total=am?`${sum(a,'mg')} mg`:a.some(x=>x.t==null)?plural(a.length,'dose'):allMg(a)?`${a.reduce((n,x)=>n+lidoMg(x),0)} mg`:`${+a.reduce((n,x)=>n+lidoKg(x),0).toFixed(2)} mg/kg`;
+    out.push({d:'aa',name:AA[k].name,total,at:a.map(x=>`${sz(x)} ${x.t==null?'before you joined':'at '+hm(x.t)}`).join(', ')});
+  });
+  const m=new Map();d.other.forEach(o=>{const x=parseDrug(o.v);m.set(x.n,[...(m.get(x.n)||[]),{...x,t:o.t}])});
+  m.forEach((a,n)=>{const all=a.every(x=>x.q&&x.u===a[0].u);out.push({name:n,total:all?doseText({q:sum(a,'q'),u:a[0].u}):plural(a.length,'dose'),at:a.map(x=>x.q?`${doseText(x)} at ${hm(x.t)}`:hm(x.t)).join(', ')})});
+  return out;
+}
+function drawLog(d){
+  const sig=JSON.stringify(S.ev);if(sig===rowSig)return;rowSig=sig;
+  if(d.end!=null){
+    set('sumH',S.practice?'Practice summary':'Code summary');set('sumT',fmt(d.live));set('sumW',`${day(d.start)}, ${span(d)}${S.ev.some(e=>e.k==='end'&&e.auto)?'. Never stopped, so this ends at the last entry':''}`);$('resume').hidden=now()-d.end>6*HOUR;$('delPast').hidden=!S.past;
+    const g=given(d);
+    $('given').replaceChildren(...(g.length?g:[{name:'No medications logged',total:'',at:''}]).map(x=>{const li=document.createElement('li');li.className='d-'+(x.d||'o');
+      [['b',x.name],['strong',x.total],['small',x.at],['small',x.more]].forEach(([k,v])=>{if(v){const c=document.createElement(k);c.className='num';c.textContent=v;li.append(c)}});return li}));
+  }
+  $('log').replaceChildren(...rows(d).reverse().map(r=>{const li=document.createElement('li'),b=document.createElement('button');
+    [['num',r.at],['',r.tx]].forEach(([c,x])=>{const s=document.createElement('span');s.className=c;s.textContent=x;b.append(s)});
+    b.onclick=()=>openEdit(r.e.id);li.append(b);return li}));
+}
+function tick(){
+  const d=draw(),t=now();
+  if(d.start!=null&&lastTick){
+    const hit=alerts(d).filter(a=>a.t>lastTick&&a.t<=t).sort((a,b)=>b.p-a.p||b.t-a.t);
+    if(hit.length)sound([...new Set(hit.slice(0,2).map(h=>h.say))].join(' '));
+  }
+  lastTick=t;
+}
+
+/* ---------- actions ---------- */
+let tapAt=0,tapKey='';
+function log(e){
+  /* a double tap on the same button counts once; quick taps on different buttons all count */
+  const real=Date.now(),key=e.k+(e.v||e.drug||''),gap=real-tapAt;
+  if(gap>=0&&gap<2000&&key===tapKey)return;
+  tapAt=real;tapKey=key;
+  const d=derive(),t=now(),atr=x=>/^atropine$/i.test(parseDrug(x.v).n),prev=e.k==='epi'?d.epi.at(-1)?.t:e.k==='aa'?ofDrug(d,e.drug).at(-1)?.t:e.k==='other'&&atr(e)?d.other.filter(atr).at(-1)?.t:null,lo=e.k==='aa'?AA[e.drug].lo:3*MIN;
+  const put={id:S.seq++,t,...e};S.ev.push(put);save();$('toast').hidden=true;tick();
+  const cap=e.k==='other'&&capOf(parseDrug(e.v).n);
+  if(cap&&cap.had>cap.max)toast(`${parseDrug(e.v).n} is now ${+cap.had.toFixed(2)} mg. Maximum is ${cap.max} mg`,true,20000);
+  else if(prev!=null&&t-prev<lo)toast(`Early: ${fmt(t-prev)} after last dose`,true,20000);
+  else if(e.k==='aa'&&d.aa.some(x=>x.drug!==e.drug))toast(`${AA[e.drug==='amio'?'lido':'amio'].name} was also given`,true,20000);
+  else if(['epi','aa','other'].includes(e.k))offerLate(put);
+}
+/* after each dose, one tap moves it a minute back, for a dose logged late. Never past the start of the code or the dose before it */
+let late=null;
+function offerLate(e){
+  if(e)late={id:e.id,t:e.t,n:0};
+  const x=S.ev.find(y=>y.id===late.id);if(!x)return;
+  const d=derive(),key=x=>x.k+(x.drug||(x.k==='other'?parseDrug(x.v).n:'')),floor=Math.max(d.ep,...d.ev.filter(y=>y!==x&&key(y)===key(x)).map(y=>y.t));
+  const nm=x.k==='epi'?'Epi':x.k==='aa'?AA[x.drug].name:parseDrug(x.v).n;
+  toast(late.n?`${nm}, ${late.n} min ago`:`${nm} logged`,false,8000);
+  if(late.n<5&&late.t-(late.n+1)*MIN>=floor){set('toastL','−1 min');$('toastL').ariaLabel=`Change to ${late.n+1} min ago`;$('toastL').hidden=false}
+}
+$('toastL').onclick=()=>{
+  const x=S.ev.find(y=>y.id===late?.id);if(!x)return;const was=now()-x.t,due=S.set.epi*SEC;
+  late.n++;x.t=late.t-late.n*MIN;save();tick();offerLate();
+  if(x.k==='epi'&&was<due&&now()-x.t>=due)sound('Epi due. 1 milligram.');
+};
+function toast(txt,undo,ms=5000){set('toastT',txt);$('toastL').hidden=true;$('toastU').hidden=!undo;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,ms)}
+let undoAt=0;
+function undo(){
+  /* a double tap removes one entry, never two, and never runs on into erasing the code */
+  const real=Date.now();if(real-undoAt>=0&&real-undoAt<1200)return;undoAt=real;
+  const last=newest();if(!last)return;
+  if(last.k==='start'&&!last.join){if(S.practice||now()-last.t<10*SEC)reset();else ask('Start over?','This erases the code and its start time.','Erase',reset);return}
+  if(last.join){ask('Start over?','This erases the code you joined.','Erase',reset);return}
+  const tx=rows(derive()).find(r=>r.e.id===last.id).tx;
+  S.ev=S.ev.filter(e=>e!==last);tapKey='';save();tick();toast('Removed: '+tx,false);
+}
+function begin(prac){
+  wakeAudio();
+  tapAt=undoAt=0;told=false;S.ev=[];S.seq=1;S.cid=Date.now();S.past=false;S.wt='';$('wt').value='';S.practice=prac?{v0:Date.now(),r0:Date.now()}:null;rowSig='';lastTick=now()-1;keepAwake();scrollTo(0,0);
+}
+function reset(){S.ev=[];S.seq=1;S.cid=null;S.past=false;S.practice=null;S.wt='';$('wt').value='';rowSig='';lastTick=0;$('toast').hidden=true;letSleep();
+  const keep=load();if(keep?.set)S.set=keep.set;hasPast=loadH().length>0;drawChips();save();draw();scrollTo(0,0)}
+function text(){
+  const d=derive(),D=new Date(d.start),p=n=>String(n).padStart(2,'0'),g=given(d);
+  return[`${S.practice?'PRACTICE ':''}ACLS medication summary, ${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}`,
+    `Code time ${fmt(d.live+(d.end!=null?0:now()-d.ep))}, ${d.end!=null?span(d):`started ${hm(d.start)}, still running`}`,'',
+    ...(g.length?g.flatMap(x=>[`${x.name}: ${x.total} (${x.at})`,...(x.more?[`  ${x.more}`]:[])]):['No medications logged']),'',
+    'Clock     Elapsed    Event',...rows(d).map(r=>`${r.at}  ${r.el.padEnd(9)}  ${r.tx}`)].join('\n');
+}
+async function copy(){
+  try{await navigator.clipboard.writeText(text());toast('Copied',false)}
+  catch{const a=document.createElement('textarea');a.value=text();document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?'Copied':'Copying was blocked on this device',false)}
+}
+function openEdit(id){editing=id;drawEdit();$('dEdit').showModal()}
+function drawEdit(){const r=rows(derive()).find(r=>r.e.id===editing);if(!r)return;set('edW',r.tx);set('edT',r.at);$('edDose').hidden=r.e.k!=='other';$('edDel').hidden=['start','end','resume','rosc','rearrest'].includes(r.e.k)}
+
+$('go').onclick=()=>{begin(false);log({k:'start'})};
+$('pracBtn').onclick=()=>{begin(true);log({k:'start'})};
+$('exitPrac').onclick=reset;
+$('epiGo').onclick=()=>log({k:'epi'});
+
+/* antiarrhythmic: first dose asks which drug; the second amiodarone dose logs in one tap */
+function drawAA(){
+  const d=derive(),w=weight(),again=ofDrug(d,'lido').length>0;
+  const typed=String(S.wt).trim();$('wtN').hidden=!typed;set('wtN',w?`${w} kg is ${Math.round(w*2.20462)} lb`:'Enter 30 to 300 kg');
+  $('amGo').hidden=d.aa.length>0;set('dAAH',again?'Lidocaine repeat dose':d.aa.length?'Lidocaine first dose':'Which drug?');
+  $('liBtns').replaceChildren(...lidoDoses(d).map(x=>{const b=document.createElement('button');b.className='tall'+(d.aa.length?' main':'');
+    b.textContent=x.fix?`Lidocaine ${x.mg} mg`:x.mg?`${x.mg} mg\n${x.cap?'maximum dose':x.k+' mg/kg'}`:`${x.k} mg/kg\n100 mg maximum`;
+    b.onclick=()=>{$('dAA').close();log(lidoEvent(x))};return b}));
+}
+$('aaGo').onclick=()=>{if(derive().aa.at(-1)?.drug==='amio')log({k:'aa',drug:'amio',mg:150});else{drawAA();$('dAA').showModal()}};
+$('amGo').onclick=()=>{$('dAA').close();log({k:'aa',drug:'amio',mg:300})};
+$('wt').oninput=e=>{S.wt=e.target.value;save();drawAA()};
+
+/* other drugs */
+/* tapping a name logs the dose shown; tapping the dose opens it for editing. A drug with no usual dose offers the last one used in this code.
+   Once one antiarrhythmic is in use, the other one is offered at the end of this list, so the usual drugs never move */
+function drawChips(){
+  const d=derive(),cur=d.aa.at(-1)?.drug,am=ofDrug(d,'amio').length;
+  const o=S.set.others.map(v=>{let x=parseDrug(v);
+    if(isTnk(x.n)&&!x.q){const row=tnkRow(weight()),had=d.other.some(e=>isTnk(parseDrug(e.v).n));return[x.n,had?'Given':row?`${row[1]} mg`:'By weight',had||!row?openTnk:()=>log(tnkEvent(row)),openTnk]}
+    if(!x.q){const last=d.other.map(e=>parseDrug(e.v)).filter(y=>y.n===x.n&&y.q).at(-1);x={...x,q:last?.q||null,u:last?.u||UNIT[x.n]||'mg'}}
+    const cap=capOf(x.n),left=cap?cap.max-cap.had:null;
+    if(cap&&left<=1e-6){const go=()=>openDose({n:x.n,q:null,u:'mg'});return[x.n,`Max ${cap.max} mg`,go,go]}
+    if(cap&&toMg(x)>left)x={...x,q:left,u:'mg'};
+    return[x.n,doseText(x),()=>x.q?log(otherEvent(x)):openDose(x),()=>openDose(x)]});
+  if(cur==='amio'&&lidoDoses(d).length){const first=!ofDrug(d,'lido').length,x=lidoDoses(d)[0],one=first||x.fix,sheet=()=>{drawAA();$('dAA').showModal()};o.push(['Lidocaine',one?`${x.mg} mg`:'',one?()=>log(lidoEvent(x)):sheet,sheet])}
+  if(cur==='lido'&&am<2){const mg=am?150:300,go=()=>log({k:'aa',drug:'amio',mg});o.push(['Amiodarone',`${mg} mg`,go,go])}
+  $('oList').replaceChildren(...o.map(([n,q,go,edit])=>{const w=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');
+    a.className='nm';a.textContent=n;b.className='ds'+(q?'':' no');b.textContent=q||'Dose';b.ariaLabel=q?`${n}, ${q}. Change dose`:`${n}, enter a dose`;
+    a.onclick=()=>{$('dOther').close();go()};b.onclick=()=>{$('dOther').close();edit()};w.append(a,b);return w}));
+}
+function openTnk(){
+  const w=weight(),mine=tnkRow(w),had=derive().other.filter(e=>isTnk(parseDrug(e.v).n)).at(-1);
+  set('tnkN',had?`Already given at ${hm(had.t)}. Tenecteplase is a single dose.`:w?`Weight entered: ${w} kg`:'One dose. Tap the weight to log it.');$('tnkN').classList.toggle('bad',!!had);
+  $('tnkB').replaceChildren(...TNK.map(r=>{const b=document.createElement('button'),a=document.createElement('span'),c=document.createElement('b');if(r===mine&&!had)b.className='main';a.textContent=r[2];c.textContent=`${r[1]} mg`;b.append(a,c);b.onclick=()=>{$('dTnk').close();log(tnkEvent(r))};return b}));
+  $('dTnk').showModal();
+}
+$('tnkO').onclick=()=>{$('dTnk').close();openDose({n:'Tenecteplase',q:null,u:'mg'})};
+/* one dose sheet, for logging and for correcting an entry */
+let dose=null;
+const num=v=>{const q=parseFloat(String(v).replace(',','.'));return q>0&&q<1e6?q:null};
+/* the whole number must always be visible: 12.5 must never read as 2.5 */
+const pen=document.createElement('canvas').getContext('2d');
+function fitDose(){const q=$('dsQ'),room=q.clientWidth-12;if(room<=0)return;pen.font=`700 32px ${getComputedStyle(q).fontFamily}`;q.style.fontSize=Math.max(13,Math.min(32,Math.floor(32*room/(pen.measureText(q.value).width||1))))+'px'}
+function drawDose(){fitDose();const x={q:num($('dsQ').value),u:$('dsU').value},big=x.q&&dose.q&&x.u===dose.u&&x.q>dose.q*5.001;
+  const cap=capOf(dose.n,dose.id),all=cap?+(cap.had+toMg(x)).toFixed(3):0,over=cap&&(all>cap.max||cap.had>=cap.max);
+  set('dsGo',(dose.id?(x.q?`Save ${doseText(x)}`:'Save without a dose'):x.q?`Log ${doseText(x)}`:'Log without a dose')+(over&&x.q?' anyway':''));$('dsN').hidden=!big&&!over;
+  if(over)set('dsN',x.q?`That makes ${all} mg. The maximum is ${cap.max} mg.`:`${all} mg given. That is the maximum.`);else if(big)set('dsN',`That is ${+(x.q/dose.q).toFixed(1)} times the usual ${doseText(dose)}.`)}
+function openDose(x,id){
+  const usual=S.set.others.map(parseDrug).find(y=>y.n===x.n&&y.q);dose={n:x.n,q:usual?.q||null,u:usual?.u||null,id:id||0,step:usual&&usual.u===x.u?usual.q/2:STEP[x.u]||1};
+  set('dsH',x.n);$('dsQ').value=x.q?String(x.q):'';$('dsU').value=x.u||'mg';$('dDose').showModal();drawDose();if(!x.q)$('dsQ').focus();
+}
+$('dsQ').oninput=drawDose;$('dsU').onchange=()=>{dose.step=STEP[$('dsU').value]||1;drawDose()};$('dsQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dsGo').click()}};
+[['dsM',-1],['dsP',1]].forEach(([i,g])=>$(i).onclick=()=>{const q=Math.max(0,(num($('dsQ').value)||0)+g*dose.step);$('dsQ').value=q?String(+q.toFixed(3)):'';drawDose()});
+$('dsGo').onclick=()=>{const x={n:dose.n,q:num($('dsQ').value),u:$('dsU').value},e=dose.id&&S.ev.find(y=>y.id===dose.id);$('dDose').close();
+  if(e){e.v=drugText(x);delete e.kgs;save();tick();drawEdit()}else log(otherEvent(x))};
+$('otGo').onclick=()=>{$('oText').value='';drawChips();$('dOther').showModal()};
+$('oGo').onclick=()=>{const v=$('oText').value.trim();if(!v){$('oText').focus();return}$('dOther').close();log(typedEvent(v))};
+
+$('undo').onclick=undo;
+$('resume').onclick=()=>{
+  /* stopped for under 2 minutes: treat it as a slip and remove the stop, so the epi clock and overdue alarm carry on */
+  wakeAudio();keepAwake();const e=S.ev.filter(x=>x.k==='end').sort((a,b)=>b.t-a.t)[0];
+  S.past=false;if(e&&(e.auto||now()-e.t<2*MIN)){S.ev=S.ev.filter(x=>x!==e);tapKey='';save();tick()}else log({k:'resume'});
+};
+$('toastU').onclick=()=>{$('toast').hidden=true;undo()};
+$('logBtn').onclick=$('logBtn2').onclick=()=>{$('toast').hidden=true;$('dLog').showModal()};
+$('end').onclick=()=>{log({k:'end'});letSleep();scrollTo(0,0)};
+$('fresh').onclick=()=>archive()?reset():ask('Not saved',"This browser can't keep past codes. Copy the summary first, or it will be erased.",'Erase',reset);$('copy2').onclick=copy;
+function ask(h,p,yes,go){set('askH',h);set('askP',p);set('askYes',yes);$('askYes').onclick=()=>{$('dAsk').close();go()};$('dAsk').showModal()}
+$('delPast').onclick=()=>ask('Delete this code?',"This can't be undone.",'Delete',()=>{$('dLog').close();saveH(loadH().filter(x=>x.id!==S.cid));reset()});
+
+/* past codes open on the same summary page, so times, missed doses and copying all work there */
+$('pastBtn').onclick=()=>{
+  $('toast').hidden=true;
+  $('past').replaceChildren(...loadH().map(x=>{
+    const keep=S.ev;S.ev=x.ev;const d=derive(),g=given(d);S.ev=keep;
+    const li=document.createElement('li'),b=document.createElement('button');
+    [['span',`${day(d.start)}, ${hm(d.start)}`],['span',fmt(d.live)],['small',g.map(y=>`${y.name} ${y.total}`).join(', ')]].forEach(([k,v])=>{const c=document.createElement(k);c.className='num';c.textContent=v;b.append(c)});
+    b.onclick=()=>{$('dPast').close();Object.assign(S,{ev:x.ev,seq:x.seq||Math.max(...x.ev.map(e=>e.id))+1,wt:x.wt||'',cid:x.id,past:true});$('wt').value=S.wt;rowSig='';save();draw();scrollTo(0,0)};
+    li.append(b);return li}));
+  $('dPast').showModal();
+};
+
+/* missed dose, added on the summary page */
+$('addBtn').onclick=()=>{
+  const d=derive(),w=weight(),o=[['epi','Epinephrine 1 mg'],['a300','Amiodarone 300 mg'],['a150','Amiodarone 150 mg'],...[1,.5,.75].map(k=>['l'+k,w?`Lidocaine ${k} mg/kg (${lidoSize(k,w).mg} mg)`:`Lidocaine ${LCAP*k} mg`]),...S.set.others.map((v,i)=>['o'+i,parseDrug(v).n]),['x','Something else']];
+  $('addD').replaceChildren(...o.map(([v,t])=>new Option(t,v)));$('addXL').hidden=$('addQL').hidden=$('addK').hidden=true;$('addX').value='';$('addT').value='';$('addE').hidden=true;$('dAdd').showModal();
+};
+$('addD').onchange=e=>{const v=e.target.value,o=v[0]==='o';$('addXL').hidden=v!=='x';$('addQL').hidden=!o;$('addK').hidden=true;if(o){const x=parseDrug(S.set.others[+v.slice(1)]),tnk=isTnk(x.n)&&!x.q;$('addK').hidden=!tnk;$('addQ').value=x.q||(tnk&&tnkRow(weight())?.[1])||'';$('addU').value=x.u||UNIT[x.n]||'mg'}};
+$('addGo').onclick=()=>{
+  const d=derive(),bad=m=>{set('addE',m);$('addE').hidden=false},v=$('addD').value,x=$('addX').value.trim(),m=/^(\d\d):(\d\d)/.exec($('addT').value);
+  if(v==='x'&&!x)return bad('Enter the drug and dose.');
+  /* the clock time is matched to the day of the code, and to the next day when it ran past midnight */
+  const at=m&&[0,1].map(n=>{const c=new Date(d.start);c.setDate(c.getDate()+n);c.setHours(+m[1],+m[2],0,0);return+c}).find(c=>c>=d.start-d.start%MIN&&c<=d.end);
+  if(!at)return bad(`Enter a time from ${hm(d.start)} to ${hm(d.end)}.`);
+  const e=v==='epi'?{k:'epi'}:v[0]==='a'?{k:'aa',drug:'amio',mg:+v.slice(1)}:v[0]==='l'?lidoEvent(lidoPick(+v.slice(1),weight())):v==='x'?typedEvent(x):otherEvent({n:parseDrug(S.set.others[+v.slice(1)]).n,q:num($('addQ').value),u:$('addU').value});
+  S.ev.push({id:S.seq++,t:Math.max(at,d.start),...e,man:1});save();tick();$('dAdd').close();
+};
+$('copy').onclick=async()=>{$('dLog').close();await copy()};
+all('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+all('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target===x){const r=x.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)x.close()}}));
+
+/* edit */
+all('#dEdit [data-m]').forEach(b=>b.onclick=()=>{const e=S.ev.find(e=>e.id===editing);if(!e)return;const st=S.ev.find(x=>x.k==='start').t;
+  let v=e.t+b.dataset.m*SEC;if(e.k!=='start')v=Math.max(v,st);else v=Math.min(v,...S.ev.filter(x=>x!==e).map(x=>x.t));const D=derive();if(D.end!=null){if(e.k==='end'&&e.t===D.end)v=Math.max(v,...S.ev.filter(x=>x!==e).map(x=>x.t));else v=Math.min(v,D.end)}
+  e.t=Math.min(v,now());save();tick();drawEdit()});
+$('edDose').onclick=()=>{const e=S.ev.find(x=>x.id===editing);if(!e)return;const x=parseDrug(e.v);openDose({...x,u:x.u||UNIT[x.n]||'mg'},e.id)};
+$('edDel').onclick=()=>{S.ev=S.ev.filter(e=>e.id!==editing);$('dEdit').close();save();tick()};
+
+/* join */
+const J={start:3,epis:0,last:1},JL=[['start','Minutes since start',1,60],['epis','Epi doses given',0,20],['last','Minutes since last epi',0,30]];
+$('joinF').replaceChildren(...JL.map(([k,l,lo,hi])=>{const w=document.createElement('div');w.className='line';w.id='j-'+k;
+  const s=document.createElement('span'),b=document.createElement('div'),m=document.createElement('button'),o=document.createElement('output'),p=document.createElement('button');
+  s.textContent=l;b.className='step';o.className='num';o.id='jo-'+k;m.textContent='−';p.textContent='+';m.ariaLabel='Less: '+l;p.ariaLabel='More: '+l;
+  const mv=x=>{J[k]=Math.max(lo,Math.min(hi,J[k]+x));J.last=Math.min(J.last,J.start);drawJoin()};m.onclick=()=>mv(-1);p.onclick=()=>mv(1);b.append(m,o,p);w.append(s,b);return w}));
+const drawJoin=()=>{JL.forEach(([k])=>set('jo-'+k,String(J[k])));$('j-last').hidden=!J.epis};
+$('joinBtn').onclick=()=>{Object.assign(J,{start:3,epis:0,last:1});$('jAA').value='';drawJoin();$('dJoin').showModal()};
+$('joinGo').onclick=()=>{$('dJoin').close();begin(false);const t=now(),aa=$('jAA').value;
+  S.ev.push({id:S.seq++,k:'start',t:t-J.start*MIN,join:1});
+  if(J.epis)S.ev.push({id:S.seq++,k:'epi',t:t-J.last*MIN,est:1,join:1});
+  S.ev.push({id:S.seq++,k:'prior',t,epis:Math.max(0,J.epis-1),aa,join:1});
+  save();tick()};
+
+all('.looks button').forEach(b=>b.onclick=()=>{S.set.look=b.dataset.l;setLook(S.set.look);saveSet()});
+
+/* settings */
+const openSet=()=>{$('sSound').value=S.set.sound;$('sEpi').value=String(S.set.epi);$('sOther').value=S.set.others.join('\n');$('dSet').showModal()};
+$('setBtn').onclick=$('setBtn0').onclick=openSet;
+$('sSound').onchange=e=>{S.set.sound=e.target.value;saveSet()};$('sEpi').onchange=e=>{S.set.epi=+e.target.value;saveSet()};
+$('sOther').oninput=e=>{S.set.others=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);abc(S.set.others);drawChips();saveSet()};
+const saveSet=()=>{if(S.practice){const k=load()||{ev:[],seq:1,aa:'amio',wt:'',practice:null};k.set=S.set;try{localStorage.setItem(KEY,JSON.stringify(k))}catch{}}else save();sndLabel()};
+$('sTest').onclick=()=>{wakeAudio();setTimeout(()=>{if(S.set.sound==='off')set('sNote','Alerts are set to silent. Choose One beep to hear them.');else{sound('Test');if(!ac||ac.state!=='running')set('sNote','This device blocked the sound. Turn off silent mode and try again.')}},150)};
+$('snd').onclick=()=>{wakeAudio();if(S.set.sound==='off')S.set.sound='tone';saveSet()};
+addEventListener('pointerdown',()=>{if(S.ev.length&&!audible())wakeAudio()},true);
+/* when a sheet opens or closes under a double tap, the second tap must not press whatever is now beneath it */
+let tapWas={t:-1e4,x:0,y:0,sheet:''};
+document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const sheet=e.target.closest('dialog')?.id||'',w=tapWas,ghost=!e.target.closest('[data-x]')&&sheet!==w.sheet&&e.timeStamp-w.t<450&&Math.hypot(e.clientX-w.x,e.clientY-w.y)<30;
+  tapWas={t:e.timeStamp,x:e.clientX,y:e.clientY,sheet};if(ghost){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ev.length){tidy();if(!S.ev.length)return;tick();const d=derive();if(d.end==null)keepAwake()}});
+
+addEventListener('storage',e=>{if(e.key!==KEY||S.practice)return;const k=load();if(!k||!Array.isArray(k.ev))return;S={...S,...k,practice:null};rowSig='';hasPast=loadH().length>0;setLook(S.set.look);tick()});
+
+/* file save, only where the viewer allows it */
+$('save').hidden=$('save2').hidden=false;
+$('save').onclick=$('save2').onclick=()=>{const D=new Date(derive().start),p=n=>String(n).padStart(2,'0'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download=`code-med-summary-${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}-${p(D.getHours())}${p(D.getMinutes())}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+
+/* boot */
+function boot(h){
+  const k=h&&Array.isArray(h.ev)?newList(h):load();
+  if(k&&Array.isArray(k.ev)){S={...S,...k,set:{...S.set,...(k.set||{})}};if(!Array.isArray(S.set.others))S.set.others=DEF.slice()}
+  hasPast=loadH().length>0;setLook(S.set.look);tidy(true);drawChips();$('wt').value=S.wt||'';lastTick=S.ev.length?now():0;tick();setInterval(tick,200);
+}
+setLook(load()?.set?.look);
+const hot=window.claude?.hot;try{hot?.snapshot?.(()=>S)}catch{}
+let booted=false;const once=h=>{if(!booted){booted=true;boot(h)}};
+if(hot?.ready){hot.ready(once);setTimeout(()=>once(hot.data),700)}else once(hot?.data);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage?.persist?.()}catch{}
+</script>
+</body>
+</html>
