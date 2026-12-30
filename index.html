@@ -67,7 +67,7 @@ button:active{filter:brightness(.92)}button:disabled,select:disabled{opacity:.5;
 .rest>div{display:flex;align-items:center;gap:14px;min-height:68px;border-bottom:1px solid var(--line)}
 .rest>div>span{flex:1}
 .rest b{display:block;font-size:17px;font-weight:650;line-height:1.25}
-.rest #otS{display:flex;white-space:nowrap}#otS span:first-child{overflow:hidden;text-overflow:ellipsis}#otS span:last-child{flex:none;white-space:pre}.rest small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
+.rest #otS{display:flex;white-space:nowrap}#otS span:first-child{overflow:hidden;text-overflow:ellipsis}#otS span:not(:first-child){flex:none;white-space:pre}.rest small{display:block;font-size:15px;color:var(--mute);line-height:1.3}
 .rest .open button{background:var(--amber);color:#10182b}
 /* a plus on every button that adds a dose, so a drug's name can't be read as already given */
 #aa2{flex:1;padding:5px 0 7px}.rest #aa2 button{white-space:pre-line;min-height:58px;padding:6px 10px;border-radius:20px;text-align:left}#aa2 button,.rest #aaGo{display:flex;align-items:center;justify-content:center;gap:9px}#aa2 button::before,#aaGo:not(.ask)::before{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor 0 0) center/100% 2.6px no-repeat,linear-gradient(currentColor 0 0) center/2.6px 100% no-repeat}.L-vial .rest #aa2 button{border-radius:14px}
@@ -83,20 +83,24 @@ button:active{filter:brightness(.92)}button:disabled,select:disabled{opacity:.5;
 #sum .head .num{font-size:clamp(64px,20vw,112px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
 #sum .head p:last-child{font-size:17px;opacity:.85}
 #sum .body{flex:1;display:flex;flex-direction:column;padding:10px 24px max(6px,env(safe-area-inset-bottom,0px))}
-#given{list-style:none}#addBtn{align-self:flex-start;background:none;padding-inline:0;margin:4px 0 8px}#sum .act{margin-top:auto}
+#given{list-style:none}#sum .act{margin-top:auto}
 #given li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
 #given b{font-size:19px;font-weight:650;line-height:1.25}#given strong{font-size:22px;font-weight:700;white-space:nowrap}
 #given small{grid-column:1/-1;font-size:15px;color:var(--mute)}
 #sum .act{position:sticky;bottom:0;background:var(--bg);padding-top:10px}
-#sum nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:4px}
+#sum nav{display:flex;justify-content:space-around;margin-top:4px}
 #sum nav button{color:var(--mute);padding:8px 4px;white-space:nowrap}
 #toast{position:fixed;inset:58px 0 auto;z-index:4;margin:auto;width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 8px 4px 20px;min-height:52px;display:flex;align-items:center;gap:8px;font-weight:600}
 #toast button{min-height:44px;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px}#toast #toastU[hidden]+i{padding-right:12px}#toast #toastL{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;white-space:nowrap;padding-inline:14px}#toastL:not([hidden])~i{display:none}
 /* sheets */
-dialog{border:0;padding:10px 20px 24px;margin:auto auto 0;width:100%;max-width:520px;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+dialog{--pt:10px;--px:20px;--pb:24px;--hh:56px;border:0;padding:0 var(--px);scroll-padding:calc(var(--hh) + var(--pt) + 8px) 0 130px;margin:auto auto 0;width:100%;max-width:520px;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(10 16 32/.5)}
-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin-bottom:6px}
-dialog h2{font-size:22px;font-weight:700;line-height:1.2}dialog header button{margin-right:-18px;background:none}
+/* the title row stays at the top of a long sheet, and its main button at the bottom. A fade shows on whichever side the list goes on.
+   The sheet has no padding of its own, because browsers measure a pinned row from inside it */
+dialog header{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:calc(var(--hh) + var(--pt));margin:0 calc(-1*var(--px)) 6px;padding:var(--pt) var(--px) 0;background:var(--bg)}dialog::after{content:"";display:block;height:var(--pb)}
+dialog header::after{content:"";position:absolute;inset:100% 0 auto;height:18px;background:linear-gradient(var(--bg),transparent);pointer-events:none;opacity:0;transition:opacity .15s}dialog.up header::after{opacity:1}
+.foot{position:sticky;bottom:0;z-index:2;margin:0 calc(-1*var(--px)) calc(-1*var(--pb));padding:10px var(--px) var(--pb);background:var(--bg)}@media (max-height:460px){dialog{--pt:4px;--pb:12px;--hh:48px}}
+dialog h2{font-size:22px;font-weight:700;line-height:1.2}dialog header button{margin-right:calc(2px - var(--px));padding-right:calc(var(--px) - 2px);background:none}
 .stack{display:grid;gap:10px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pair button:only-child,.pair button[hidden]+button{grid-column:1/-1}
@@ -107,15 +111,15 @@ input,select,textarea{min-height:50px;border:1.5px solid var(--ib);border-radius
 .line>:last-child{width:178px;flex:none}
 .step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:22px;font-weight:700}.step button{padding:0;font-size:24px}
 #oList{gap:0}#oList div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
-#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin:-8px 0 4px}#oList{margin-bottom:12px}#oList .ds{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;min-width:106px;min-height:48px;padding:0 12px;border:6px solid transparent;margin-right:-6px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}#oList .ds.no{color:var(--mute)}
+#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther .note{margin:-2px 0 4px}#oList{margin-bottom:12px}#oList .ds{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;min-width:106px;min-height:48px;padding:0 12px;border:6px solid transparent;margin-right:-6px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}#oList .ds.no{color:var(--mute)}
 #oList .nm{display:flex;align-items:center;gap:10px}#oList .nm::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(var(--act) 0 0) center/14px 2.6px no-repeat,linear-gradient(var(--act) 0 0) center/2.6px 14px no-repeat,var(--tint)}
 #oList .ds.ed::after{content:"";flex:none;width:15px;height:15px;background:var(--mute);-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}#oList{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.200-5L16 4.200a1.700 1.700 0 0 1 2.400 0l1.400 1.400a1.700 1.700 0 0 1 0 2.400L9 18.800zM13.500 6.700l3.800 3.800'/%3E%3C/svg%3E")}
 .dose{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 56px;gap:8px;margin:4px 0 12px}.dose button{padding:0;font-size:28px;min-height:60px}.dose input{font-size:32px;font-weight:700;text-align:center;min-height:60px;padding:4px}.dose select{min-height:60px;font-size:19px;font-weight:600;padding:4px 8px}
 @media(max-width:374px){.dose{grid-template-columns:44px minmax(0,1fr) 80px 44px;gap:6px}.dose select{font-size:17px;padding:4px}}
-@media (max-height:560px){#start nav button{min-height:44px}}#start nav #instBtn{justify-self:center;display:flex;align-items:center;gap:9px;margin:6px 0 7px;padding:6px 20px 6px 16px;min-height:44px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 60%,transparent);font-size:17px}#start nav #instBtn[hidden]{display:none}#instBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media (min-width:700px){#start nav #instBtn{margin:0;align-self:center}}@media (max-height:560px){#start nav #instBtn{margin:0 0 4px}}#dInstH{outline:0}#instGo{margin-top:16px}#instS{margin:12px 0 0;font-size:17px}#instS ol{padding-left:24px;display:grid;gap:10px}#instS h3{margin:16px 0 6px;font-size:18px}#instS b{font-weight:700}.btn{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:999px;font-weight:650;padding:8px 18px}.L-vial .btn{border-radius:14px}.L-cake .btn{border-radius:22px}
+@media (max-height:560px){#start nav button{min-height:44px}}#start nav #instBtn{justify-self:center;display:flex;align-items:center;gap:9px;margin:6px 0 7px;padding:6px 20px 6px 16px;min-height:44px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 60%,transparent);font-size:17px}#start nav #instBtn[hidden]{display:none}#instBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media (min-width:700px){#start nav #instBtn{margin:0;align-self:center}}@media (max-height:560px){#start nav #instBtn{margin:0 0 4px}}#dInstH{outline:0}#instS{margin:12px 0 6px;font-size:17px}#instS ol{padding-left:24px;display:grid;gap:10px}#instS h3{margin:16px 0 6px;font-size:18px}#instS b{font-weight:700}.btn{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:999px;font-weight:650;padding:8px 18px}.L-vial .btn{border-radius:14px}.L-cake .btn{border-radius:22px}
 #tnkB button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding-inline:20px;font-size:18px}#tnkB b{font-size:20px}#tnkN{margin-bottom:12px}#tnkN.bad,#dsN{color:var(--bad);font-weight:600;margin-bottom:12px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-#log,#past{list-style:none;margin:0 0 16px}
+#log,#past{list-style:none;margin:0 0 16px}#logN{margin:-4px 0 4px}#log{margin-bottom:6px}
 #past li{display:flex;border-bottom:1px solid var(--line)}#past .rm{flex:none;width:48px;margin-right:-10px;padding:0;display:grid;place-items:center;background:none;color:var(--mute)}#past .rm svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#past .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;flex:1;border-radius:0;background:none;color:var(--ink);text-align:left;padding:12px 0}#past small{grid-column:1/-1;font-size:15px;font-weight:500;color:var(--mute)}
 #log button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-weight:600;padding:8px 0;align-items:center}
 #log button{position:relative;padding-right:26px}#log button::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
@@ -128,12 +132,12 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE,#joinE{co
 #start{--r:clamp(116px,min(76vw,100svh - 384px),340px)}
 /* ---------- themes ----------
    All of them share one tank of liquid: --m is minutes since the last dose, --d the minute it is due.
-   .L-vial (.L-v) is the paper label, .L-syr the syringe, .L-prec the white one with a ruler, .L-cake the cheesecake. .L-new is every theme. */
+   .L-vial (.L-v) is the paper label, .L-syr the syringe, .L-prec the white one with a ruler, .L-cart the tube and crash cart, .L-cake the cheesecake. .L-new is every theme. */
 .flip,.crimp,.neck,.tank,.band{display:none}
 .L-v .box{position:absolute;inset:0;z-index:1;container-type:size}
 .L-new .ves{flex:1;display:flex;flex-direction:column;align-items:center;align-self:center;width:min(84vw,330px);min-height:186px;max-height:580px;margin:auto}
 .L-new .tank{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;container-type:size;color:#fff;pointer-events:none}
-.liq{position:absolute;inset:auto 0 0;height:calc(2% + var(--m,1.5)*18%);background:linear-gradient(var(--l1),var(--l2) 340px);transition:height .5s}
+.liq{position:absolute;inset:auto 0 0;height:calc(2% + var(--m,1.5)*18%);background:linear-gradient(var(--l1),var(--l2) 340px)}
 .liq svg{position:absolute;left:0;top:-15px;width:2000px;height:16px}.liq .w2{fill:var(--l1);animation:slosh 3.4s linear infinite reverse}
 @keyframes slosh{to{transform:translateX(-200px)}}
 .tk i{position:absolute;right:0;width:13px;height:3px;border-radius:3px 0 0 3px;background:currentColor;opacity:.5;bottom:calc(2% + var(--n)*18%)}.tk .d{--n:var(--d,3);width:20px;height:5px;opacity:1}
@@ -193,7 +197,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE,#joinE{co
 .L-cake #start .lbl{position:absolute;inset:0;display:flex}.L-cake #start .lbl #go{flex:1;width:100%;height:auto;box-shadow:none;border-radius:20px;background:none;color:var(--ink);font-size:min(30cqw,34cqh,130px);line-height:1;padding:calc(var(--h) + 2cqh) 0 0;align-content:center}
 .L-cake #start>nav{position:relative;z-index:1}
 .L-cake #sum{background:var(--bg)}.L-cake #sum .tank{display:none}.L-cake #sum .head{position:relative;color:var(--ink);padding-bottom:34px}.L-cake #sum .head::after{content:"";position:absolute;right:20px;bottom:30px;width:104px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 80 74'%3E%3Cpath d='M6 26L60 9q14 0 14 12v5z' fill='%237a5cd0' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v26H6z' fill='%23fff6dc' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='%237a5cd0'/%3E%3Cpath d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='%23c98b4b' stroke='%234a2412' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='%238a5423' stroke-width='3.4' stroke-linecap='round'/%3E%3Cg transform='translate(52 8)'%3E%3Ccircle r='8' fill='%235b47b8' stroke='%232b1a63' stroke-width='3'/%3E%3Cpath d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='%232b1a63'/%3E%3Cpath d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='%23b9abf2' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}.L-cake #sum .body{position:relative}
-.L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:17px}.L-cake #given .d-epi strong{color:#55299a}
+.L-cake #given b{font-size:21px}.L-cake #given strong{font-size:26px}.L-cake #given small{font-size:clamp(15px,4.35vw,17px)}.L-cake #given .d-epi strong{color:#55299a}
 @media (min-width:700px){.L-cake .rest::before,.L-cake #sum .body::before{display:none}}
 .L-new #start h1{font-size:clamp(15px,5vw,21px);top:28px;white-space:nowrap}
 /* ---------- finish ---------- */
@@ -218,16 +222,21 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE,#joinE{co
 .L-vial #given b,.L-vial #given strong{font-size:20px}.L-vial #given strong{box-shadow:-2px 0 0 var(--c)}
 /* rows */
 .rest #aa2{padding:7px 0 11px}.L-new #given strong{font-variant-numeric:tabular-nums}
-#addBtn{display:flex;align-items:center;gap:9px}#addBtn::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor 0 0) center/100% 2.4px no-repeat,linear-gradient(currentColor 0 0) center/2.4px 100% no-repeat}
+#sum nav #addBtn{display:flex;align-items:center;gap:8px;color:var(--act)}#addBtn::before{content:"";flex:none;width:13px;height:13px;background:linear-gradient(currentColor 0 0) center/100% 2.4px no-repeat,linear-gradient(currentColor 0 0) center/2.4px 100% no-repeat}
 /* one colour per kind of drug, in the log and the summary: violet epi, teal antiarrhythmics, gray for the rest */
 :root{--k-epi:#6a35b8;--k-aa:#0b7a83;--k-o:#8a8f9c}
 .d-epi{--k:var(--k-epi)}.d-aa{--k:var(--k-aa)}.d-o{--k:var(--k-o)}.d-x{--k:transparent}
-#log button{grid-template-columns:70px 11px minmax(0,1fr)}#log button::before{content:"";grid-area:1/2;width:11px;height:11px;border-radius:50%;background:var(--k)}#log button .num{grid-area:1/1}#log button span:last-child{grid-area:1/3}
+#log button{grid-template-columns:70px 11px minmax(0,1fr)}#log button::before{content:"";grid-area:1/2;width:11px;height:11px;border-radius:50%;background:var(--k)}#log button .num{grid-area:1/1}#log button span:last-child{grid-area:1/3}#log button{font-size:clamp(14.5px,4.1vw,16px)}@media (max-width:345px){dialog{--px:16px}#log button{grid-template-columns:58px 10px minmax(0,1fr);gap:8px;padding-right:19px;font-size:14px;letter-spacing:-.02em}#log button::before{width:10px;height:10px}#log .num{font-size:13.5px;letter-spacing:0}#log button::after{right:4px}}
 :root:not(.L-vial) #given b{display:flex;align-items:baseline;gap:10px}:root:not(.L-vial) #given b::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--k)}:root:not(.L-vial) #given small{padding-left:22px}
 .L-new:not(.L-vial) #given .d-epi strong,.L-new:not(.L-vial) #given .d-aa strong{color:var(--k)}
 /* 1 every drug and the typing box fit on a phone; the box stays in reach if the list is longer than the screen */
-#dOther{max-height:96dvh;padding-bottom:0}#dOther header{min-height:50px;margin-bottom:4px}#oList{margin-bottom:0}#dOther .add{position:sticky;bottom:0;z-index:1;background:var(--bg);padding:10px 0 14px}
-@media (max-height:720px){#dOther{padding-top:6px}#dOther header{min-height:46px;margin-bottom:2px}#oList .nm,#oList .ds{min-height:44px}#oList .ds{border-width:5px 6px}#oList .nm{padding:4px 0}#dOther .add{padding:8px 0 10px}#dOther .add>*{min-height:46px}}
+#dOther{max-height:96dvh;--pb:0px;--hh:48px}#dOther header{margin-bottom:0}#oList{margin-bottom:0}#dOther .add{position:sticky;bottom:0;z-index:1;background:var(--bg);padding:10px 0 14px}
+@media (max-height:720px){#dOther{--pt:6px;--hh:44px}#dOther header>button{min-height:44px}#oList .nm,#oList .ds{min-height:44px}#oList .ds{border-width:5px 6px}#oList .nm{padding:4px 0}#dOther .add{padding:8px 0 10px}#dOther .add>*{min-height:46px}}
+/* a phone turned sideways: the drug column needs its width for words, not margins */
+@media (min-width:560px) and (max-width:720px) and (max-height:460px){.L-new .rest{padding-inline:16px}}
+:is(.foot,#dOther .add)::before,:is(.foot,#dOther .add)::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .15s}:is(.foot,#dOther .add)::before{inset:auto 0 100%;height:40px;background:linear-gradient(transparent,var(--bg))}
+:is(.foot,#dOther .add)::after{left:50%;bottom:calc(100% + 9px);width:11px;height:11px;margin-left:-6px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.more :is(.foot,#dOther .add)::before,.more :is(.foot,#dOther .add)::after{opacity:1}
+@media (max-width:345px){#dOther .note{font-size:13.5px}#oList div{gap:3px}#oList .nm{font-size:15px;gap:8px}#oList .nm::before{width:25px;height:25px;background-size:12px 2.4px,2.4px 12px,auto}#oList .ds{min-width:84px;padding:0 7px;gap:5px;font-size:15px}#oList .ds.ed::after{width:13px;height:13px}}
 /* 2 the row below is the same height before and after a dose, so the epi button never moves */
 .rest #aa2{padding:6px 0 8px}.rest>#aa{min-height:73px}@media (max-height:600px){.rest #aa2{padding:3px 0 5px}.rest #aa2 button{min-height:52px;padding-block:3px;line-height:1.25}.rest>#aa{min-height:61px}}
 /* 3 the short message sits clear of the clock's label */
@@ -240,13 +249,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2.5px so
 #dSet .looks{grid-template-columns:repeat(2,minmax(0,1fr))}#dSet .looks button{grid-template-columns:38px minmax(0,1fr);align-items:center;justify-items:start;gap:9px;min-height:72px;padding:8px 6px 8px 11px;text-align:left;font-size:15px;line-height:1.2}#dSet .looks svg{width:38px;height:50px}@media (max-width:345px){#dSet .looks button{grid-template-columns:30px minmax(0,1fr);gap:7px;padding-inline:7px 4px;font-size:14px}#dSet .looks svg{width:30px;height:42px}}
 /* 8 summary: a shorter heading, and a fade that shows the list goes on */
 #sum .head{padding-block:18px 20px}#sum .head .num{font-size:clamp(54px,16.500vw,104px)}#sum #sumT{line-height:1.02}.L-cake #sum .head{padding-bottom:26px}.L-cake #sum .head::after{bottom:22px;width:92px;height:85px}.L-vial #sum .head{padding-bottom:14px}#given li{padding-block:12px}
-#sum .act::before{content:"";position:absolute;z-index:-1;inset:auto 0 100%;height:30px;background:linear-gradient(transparent,var(--bg));pointer-events:none}#addBtn{margin-bottom:26px}
+#sum .act::before{content:"";position:absolute;z-index:-1;inset:auto 0 100%;height:30px;background:linear-gradient(transparent,var(--bg));pointer-events:none}#given{margin-bottom:30px}@media (max-width:345px){#addBtn::before{display:none}#sum nav button{font-size:15px!important}.L-new:not(.L-vial) #given b{font-size:18px;gap:8px}.L-new:not(.L-vial) #given strong{font-size:21px}.L-vial #given b,.L-vial #given strong{font-size:18px;padding-inline:11px}.L-vial #given small{padding-inline:11px}}
 /* a pull down must not reload the app, nor a swipe leave it */
 html,body{overscroll-behavior:none}dialog{overscroll-behavior:contain}.hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* no sound: said in words, over the vial's cap */
 #snd{position:fixed;inset:54px 0 auto;z-index:3;margin:auto;width:max-content;max-width:calc(100vw - 24px);min-height:48px;padding:2px 18px 2px 14px;display:flex;align-items:center;gap:10px;background:#17120a;color:#ffc845;box-shadow:inset 0 0 0 2.5px #ffc845;font-size:17px;white-space:nowrap}#snd svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #toast{line-height:1.2}#toast button{flex:none}#toast #toastR{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;padding-inline:14px}#toastR:not([hidden])~i{display:none}
-body dialog[open] #toast,body #sum .act #toast{position:sticky;inset:4px 0 auto;width:100%;max-width:none;margin:0 0 10px;border-radius:16px;z-index:2;}body #sum .act #toast{position:static}.act #toast>i,dialog #toast>i{display:none}.act #toast span,dialog #toast span{flex:1}#toast #toastU{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;padding-inline:14px}#sum .act .tall{white-space:nowrap;padding-inline:8px}.rest nav{grid-template-columns:1.2fr .9fr 1.1fr}
+body dialog[open] #toast,body #sum .act #toast{position:static;width:100%;max-width:none;margin:0 0 10px;border-radius:16px;z-index:2;}body dialog[open] header #toast{margin:2px 0 8px}dialog header #toast button{margin-right:0}.act #toast>i,dialog #toast>i{display:none}.act #toast span,dialog #toast span{flex:1}#toast #toastU{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;padding-inline:14px}#sum .act .tall{white-space:nowrap;padding-inline:8px}.rest nav{grid-template-columns:1.2fr .9fr 1.1fr}
 #sum .head{position:relative}#sum .head #setBtn2{position:absolute;top:8px;right:9px;z-index:2}
 /* practice: a striped frame and a label no real code has */
 body.prac::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;border:7px solid;border-image:repeating-linear-gradient(-45deg,#fff 0 9px,#1b1622 9px 18px) 7}
@@ -266,7 +275,7 @@ dialog header h2{flex:1;min-width:0}#mini{flex:none;min-height:46px;margin:0 -4p
 div.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}div.up .add button{min-width:84px}
 #sList{margin:10px 0 14px}#ver{padding:14px 0 2px;border-top:1px solid var(--line)}
 .tips{margin:4px 0 16px;padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.35}
-#dTip{position:fixed;inset:auto 0 0;z-index:6;margin:auto auto 0;padding:8px 20px 14px;box-shadow:0 -10px 40px #0007}#dTip header{min-height:48px;margin-bottom:4px}#dTip #tipOk{margin-right:0;background:var(--tint);min-height:44px}#dTip .tips{margin-bottom:0;font-size:15.5px;gap:6px}#tipPrac{width:100%;margin-top:12px;min-height:46px}@media (max-height:600px){#dTip{padding:2px 18px 10px}#dTip header{min-height:46px;margin:0}#dTip h2{font-size:19px}#dTip .tips{font-size:14px;gap:3px;line-height:1.28}#tipPrac{margin-top:7px;min-height:44px;padding-block:4px}}@media (min-width:560px) and (max-height:460px){#dTip{max-width:660px}#dTip .tips{grid-template-columns:1fr 1fr;column-gap:26px}#tipPrac{position:absolute;top:3px;right:112px;width:auto;margin:0}}
+#dTip{position:fixed;inset:auto 0 0;z-index:6;margin:auto auto 0;--pt:8px;--pb:14px;--hh:48px;box-shadow:0 -10px 40px #0007}#dTip header{margin-bottom:4px}#dTip #tipOk{margin-right:0;padding-inline:18px;background:var(--tint);min-height:44px}#dTip .tips{margin-bottom:0;font-size:15.5px;gap:6px}#tipPrac{width:100%;margin-top:12px;min-height:46px}@media (max-height:600px){#dTip{--pt:2px;--px:18px;--pb:10px;--hh:46px}#dTip header{margin-bottom:0}#dTip h2{font-size:19px}#dTip .tips{font-size:14px;gap:3px;line-height:1.28}#tipPrac{margin-top:7px;min-height:44px;padding-block:4px}}@media (min-width:560px) and (max-height:460px){#dTip{max-width:660px}#dTip .tips{grid-template-columns:1fr 1fr;column-gap:26px}#tipPrac{position:absolute;z-index:4;top:3px;right:112px;width:auto;margin:0}}
 @media (min-width:700px),(min-width:560px) and (max-height:460px){#prac{margin:-12px -28px 0}#toast,#snd,body.prac #toast,body.prac #snd{inset:14px 18px auto auto;margin:0;max-width:min(400px,44vw)}}
 /* motion: the colour of a new state washes in. Sheets do not move while they open, so a tap can never miss a button */
 dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdrop{background:#0000}}
@@ -295,7 +304,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 .L-syr #run[data-s=due] .open button{background:#1c1300;color:#fff}
 .L-syr #start .lbl{position:absolute;inset:0;display:flex}.L-syr #start .lbl #go{flex:1;width:100%;height:auto;border-radius:0;box-shadow:none;color:var(--on);background:none;font-weight:600;line-height:1;letter-spacing:-.015em;outline-offset:-6px}
 .L-syr #sum{background:var(--bg)}.L-syr #sum .head .num{font-weight:600}
-.L-syr #given b{font-size:21px}.L-syr #given strong{font-size:26px}.L-syr #given small{font-size:17px}
+.L-syr #given b{font-size:21px}.L-syr #given strong{font-size:26px}.L-syr #given small{font-size:clamp(15px,4.35vw,17px)}
 .L-syr #epi .n i{width:calc(1ch + .012em);text-indent:0}.L-syr #epi .n i.co{width:.27em}
 :root.L-syr.L-new{color-scheme:only dark;--ff:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#243145;--ink:#fff;--mute:#bfcad9;--line:#ffffff30;--tint:#ffffff1f;--act:#c9b2ff;--field:#1b2636;--on:#fff;--lq:#9a6cff;--bb:#fff;--bf:#1b2636;--g:.5;--d:3;--k-epi:#c9b2ff;--k-aa:#4fd6cf;--k-o:#a9b3c2;--oa:#10182b;--ib:#5b6a83;--bad:#ff9dab}
 .L-syr #run{--bg:var(--field);--act:#fff}
@@ -305,8 +314,8 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 .syr .bd{position:absolute;inset:11px 0 46px}.syr i,.syr b{position:absolute;display:block}
 .syr .nd{left:0;width:5%;top:50%;height:2.5px;margin-top:-1.25px;background:currentColor}.syr .hb{left:5%;width:6%;top:38%;height:24%;border:2.5px solid;border-right:0}
 .syr .br{position:absolute;left:11%;width:60%;top:0;bottom:0;border:3px solid;border-radius:5px 0 0 5px}.syr .fl{left:71%;top:-10px;bottom:-10px;width:3px;margin-left:-3px;border-radius:2px;background:currentColor}
-.syr .lq{left:0;top:0;bottom:0;width:calc(var(--g)*82%);background:var(--lq);transition:width .5s,background-color .35s}.syr .st{left:calc(var(--g)*82%);top:0;bottom:0;width:13px;background:currentColor;transition:left .5s}
-.syr .rd{left:calc(var(--g)*82% + 13px);width:100%;top:39%;height:22%;border:solid;border-width:2.5px 0;transition:left .5s}.syr .rd::after{content:"";position:absolute;right:-2px;top:-110%;bottom:-110%;width:3px;border-radius:2px;background:currentColor}
+.syr .lq{left:0;top:0;bottom:0;width:calc(var(--g)*82%);background:var(--lq);transition:background-color .35s}.syr .st{left:calc(var(--g)*82%);top:0;bottom:0;width:13px;background:currentColor}
+.syr .rd{left:calc(var(--g)*82% + 13px);width:100%;top:39%;height:22%;border:solid;border-width:2.5px 0}.syr .rd::after{content:"";position:absolute;right:-2px;top:-110%;bottom:-110%;width:3px;border-radius:2px;background:currentColor}
 .syr .mk{position:absolute;left:11%;width:60%;bottom:0;height:40px;font-size:18px;font-weight:600;line-height:1}.syr .mk i,.syr .mk b{left:calc(3px + var(--n)/var(--d)*82%)}
 .syr .mk i{top:0;width:2.5px;height:8px;margin-left:-1px;border-radius:2px;background:currentColor;opacity:.55}.syr .mk b{top:0;width:0;font-weight:600;white-space:nowrap}.syr .mk b::before{content:"";position:absolute;left:-1px;top:0;width:3px;height:15px;border-radius:2px;background:currentColor}.syr .mk b span{position:absolute;top:21px;left:.5px;transform:translateX(-50%)}
 .L-syr .txt.a{position:relative;inset:auto;flex:1;min-height:0;clip-path:none;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,auto) auto;justify-content:space-between;align-items:baseline;gap:0 12px;padding:2px 20px 0;text-align:left;max-height:276px}
@@ -326,8 +335,8 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 @supports (color:light-dark(#000,#fff)){:root.L-prec.L-new{color-scheme:light dark;--page:light-dark(#fff,#0c0e11);--bg:light-dark(#fff,#1b1f25);--ink:light-dark(#0b1220,#f4f5f7);--mute:light-dark(#566070,#a5aeba);--line:light-dark(#e1e5ea,#313740);--edge:light-dark(#c2c9d3,#4b535f);--tile:light-dark(#fff,#1a1d23);--tint:light-dark(#edf0f4,#2d333c);--act:light-dark(#0b1220,#f4f5f7);--tk:light-dark(#c0c7d1,#454d58);--bb:light-dark(#0b1220,#f4f5f7);--bf:light-dark(#fff,#0c0e11);--panel:light-dark(#0b1220,#1d2128);--k-epi:light-dark(#0b1220,#f4f5f7);--k-aa:light-dark(#7a8493,#98a2b0);--k-o:light-dark(#c9cfd8,#4f5763);--ib:light-dark(#b9c1d1,#56606e);--bad:light-dark(#b3172c,#ff9dab)}
 :root.L-prec.L-new[data-theme=light]{color-scheme:light}:root.L-prec.L-new[data-theme=dark]{color-scheme:dark}}
 .L-prec #run,.L-prec #sum,.L-prec #start{--bg:var(--page);--field:var(--page);--on:var(--ink);--sub:var(--mute);--fe:var(--edge)}
-.L-prec #run[data-s=due]{--field:#ffb81c;--on:#0b1220;--sub:#453918;--fe:#0b12206e;--bb:#0b1220;--bf:#fff}
-.L-prec #run[data-s=late]{--field:#c8102e;--on:#fff;--sub:#ffe3e7;--fe:#ffffff8f;--bb:#fff;--bf:#0b1220}
+.none :is(.liq,.rul .dn,.rul .nw){display:none}.L-prec #run[data-s=due]{--tk:#0b12205c;--field:#ffb81c;--on:#0b1220;--sub:#453918;--fe:#0b12206e;--bb:#0b1220;--bf:#fff}
+.L-prec #run[data-s=late]{--tk:#ffffff75;--field:#c8102e;--on:#fff;--sub:#ffe3e7;--fe:#ffffff8f;--bb:#fff;--bf:#0b1220}
 .L-prec .field[data-s]{--field:inherit;--on:inherit}.L-prec .field{transition:background-color .35s}
 .L-prec .ves,.L-prec #start .ves{position:relative;flex:1;align-self:stretch;width:auto;max-width:none;max-height:none;min-height:150px;margin:0 -20px}
 .L-prec .gls{flex:1;display:block;position:relative;width:100%}.L-prec .box{position:absolute;inset:0;z-index:1;container-type:size}
@@ -340,8 +349,8 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 .L-prec #run #epi .ves .gls .txt .h{font-size:clamp(19px,min(7.7cqw,11cqh),32px);font-weight:600;letter-spacing:-.015em;line-height:1.2;min-height:1.2em}
 .rul{display:none}.L-prec .rul{display:block;flex:none;padding:clamp(5px,4.5cqh,16px) 0 clamp(4px,3cqh,12px)}
 .rul .rb{position:relative;height:clamp(18px,12cqh,42px)}.rul svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--tk);stroke-width:2;stroke-linecap:round}.rul path{vector-effect:non-scaling-stroke}
-.rul .dn{stroke:var(--on);clip-path:inset(-4px calc(100% - var(--g)*100%) -4px -4px);transition:clip-path .5s}
-.rul .nw{position:absolute;left:calc(var(--g)*100%);top:min(-3px,-1.6cqh);bottom:-1px;width:4px;margin-left:-2px;border-radius:2px;background:var(--on);transition:left .5s}#run:not([data-s=wait]) .rul .nw{display:none}
+.rul .dn{stroke:var(--on);clip-path:inset(-4px calc(100% - var(--g)*100%) -4px -4px)}
+.rul .nw{position:absolute;left:calc(var(--g)*100%);top:min(-3px,-1.6cqh);bottom:-1px;width:4px;margin-left:-2px;border-radius:2px;background:var(--on)}#run:not([data-s=wait]) .rul .nw{display:none}
 .rul .mk{position:relative;height:24px;font-size:15px;line-height:1;color:var(--sub)}.rul .mk b{position:absolute;top:9px;left:calc(var(--n)/var(--d)*100%);font-weight:500}.rul .mk b span{position:absolute;transform:translateX(-50%);white-space:nowrap}.rul .mk .du{left:auto;right:0}.rul .mk .du span{position:static;transform:none}
 @container (max-height:215px){.L-prec #epi .rul .mk{height:0;overflow:hidden}.L-prec #epi .rul{padding-block:9px 11px}}
 .L-prec #run #epiGo{width:100%;border-radius:16px;font-size:20px;font-weight:600}
@@ -370,6 +379,81 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 @media (min-width:700px),(min-width:560px) and (max-height:460px){.L-prec .rest{border-left:1px solid var(--line)}.L-prec #start nav{display:grid;justify-content:center;gap:0 34px;padding-top:6px}.L-prec #start nav button,.L-prec #start nav #instBtn{width:auto;box-shadow:none;white-space:nowrap;gap:10px}.L-prec #sum #sumT{font-size:clamp(56px,10vw,120px)}.L-prec #given{border-top:0}}
 /* messages would cover the words in these two, so they sit over the drawing instead */
 :root.L-prec body.msg>#toast,:root.L-prec body.msg>#snd{top:var(--msg)}
+/* ---------- tube and cart: the next epi dose rides a pneumatic tube, and drops into the epi drawer of a steel crash cart as it comes due.
+   The drawer holds the clock and takes the colour. Every other button is a drawer too. It follows the phone's dark mode.
+   --th is the height of the tube, --bh of the bar, --sp of the epi drawer's violet strip ---------- */
+:root.L-cart.L-new{color-scheme:only light;--ff:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--vio:#6a4bc4;--tl:#14808a;--gr:#8996a5;--grh:#66768a;--d:3;
+--mg:8px;--th:clamp(52px,14.4svh - 11px,112px);--bh:clamp(50px,8svh,64px);--sp:clamp(29px,5svh,40px);--frame:#1d2b42;--top:#2a3c5a;--rim:#7489aa;--rail:#0f192a;--hole:#0b1424;--steel:#e8edf0;--sh1:#ffffffb0;--sh2:#5a708026;--shine:#ffffff;--drop:#050c1880;--slab:#1d2b42;--slabt:#ffffff;--bg:#f3f6f8;--ink:#14202f;--mute:#4a5868;--line:#cbd4db;--edge:#a9b7c2;--tile:#ffffff;--tint:#dde5eb;--act:#1d2b42;--oa:#ffffff;--nav:#c6d2e4;--gls:#dfe9ef;--gle:#7b8c9a;--glr:#ffffffe6;--col:#5b7095;--bad:#b3172c;--ib:#a9b7c2;--k-epi:#6a4bc4;--k-aa:#14808a;--k-o:#8996a5}
+@supports (color:light-dark(#000,#fff)){:root.L-cart.L-new{color-scheme:light dark;--frame:light-dark(#1d2b42,#07090d);--top:light-dark(#2a3c5a,#12161d);--rim:light-dark(#7489aa,#4a5464);--rail:light-dark(#0f192a,#000000);--hole:light-dark(#0b1424,#020305);--steel:light-dark(#e8edf0,#222934);--sh1:light-dark(#ffffffb0,#ffffff0f);--sh2:light-dark(#5a708026,#0000002e);--shine:light-dark(#ffffff,#434d5c);--drop:light-dark(#050c1880,#000000b3);--slab:light-dark(#1d2b42,#f3f5f8);--slabt:light-dark(#ffffff,#14202f);--bg:light-dark(#f3f6f8,#1a2029);--ink:light-dark(#14202f,#f3f5f8);--mute:light-dark(#4a5868,#aab4c2);--line:light-dark(#cbd4db,#343d4a);--edge:light-dark(#a9b7c2,#56606e);--tile:light-dark(#ffffff,#2b3340);--tint:light-dark(#dde5eb,#2f3845);--act:light-dark(#1d2b42,#f3f5f8);--oa:light-dark(#ffffff,#14202f);--nav:light-dark(#c6d2e4,#aab4c2);--gls:light-dark(#dfe9ef,#3a4552);--gle:light-dark(#7b8c9a,#76869a);--glr:light-dark(#ffffffe6,#ffffff59);--col:light-dark(#5b7095,#4a5a75);--bad:light-dark(#b3172c,#ff9dab);--ib:light-dark(#a9b7c2,#56606e);--k-epi:light-dark(#6a4bc4,#a78ff0);--k-aa:light-dark(#14808a,#3fb0ba);--k-o:light-dark(#8996a5,#8996a5)}
+:root.L-cart.L-new[data-theme=light]{color-scheme:light}:root.L-cart.L-new[data-theme=dark]{color-scheme:dark}}
+.L-cart #run,.L-cart #sum,.L-cart #start{--bg:var(--frame);--field:var(--top);--on:#fff;background:var(--frame)}
+.L-cart #run{--di:var(--ink);--bb:var(--slab);--bf:var(--slabt)}
+.L-cart #run[data-s=due] .field{--face:#ffb81c}.L-cart #run[data-s=late] .field{--face:#c8102e}.L-cart #run[data-s=due]{--di:#14202f;--bb:#1d2b42;--bf:#fff}.L-cart #run[data-s=late]{--di:#fff;--bb:#fff;--bf:#14202f}
+.L-cart #run:not([data-s=wait]) .field{--sh1:#fff0;--sh2:#fff0;--shine:#fff0;--drop:#0000004d}
+.L-cart .field[data-s]{--field:inherit;--on:inherit}
+/* the steel of every drawer: a coloured strip along its top edge, a light sheen below */
+.L-cart .field::before,.L-cart #aa.one,.L-cart #ot,.L-cart #aa2 button,.L-cart #start nav button,.L-cart #start .lbl,.L-cart #given li,.L-cart #oList div{background:linear-gradient(var(--sc) 0 0) 0 0/var(--scw,100%) var(--sch,11px) no-repeat,linear-gradient(var(--sh1),#fff0 45%,var(--sh2)),var(--face,var(--steel));border-radius:6px;box-shadow:0 4px 5px var(--drop);color:var(--ink)}
+/* the epi drawer reaches from under the tube to below its button */
+.L-cart .field{display:grid;grid-template:auto auto minmax(calc(var(--th) + 112px),1fr) auto/minmax(0,1fr);align-items:stretch;padding:0 8px 9px;background:var(--frame);color:#fff}
+.L-cart .field::before{content:"";grid-area:3/1/5/2;margin-top:var(--th);--sc:var(--vio);--sch:var(--sp);border-radius:6px 6px 10px 10px;box-shadow:0 6px 9px var(--drop);transition:background-color .35s}
+.L-cart #prac{grid-area:1/1;margin:0 -8px}
+.L-cart .bar{min-height:0;height:calc(var(--bh) + 6px);padding:0 20px;background:var(--top);border-bottom:6px solid var(--rail)}.L-cart .field .bar{grid-area:2/1;margin:0 -8px}
+.L-cart .bar p{font-size:20px;font-weight:700}.L-cart #run .bar .chip{--chip:none;color:#fff;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--rim);font-weight:600}
+.L-cart .ves,.L-cart #start .ves{position:relative;flex:1;align-self:stretch;width:auto;max-width:none;max-height:none;min-height:0;margin:0 -8px}.L-cart .field .ves{grid-area:3/1}
+.L-cart .gls{flex:1;display:block;position:relative;width:100%}.L-cart .tank{overflow:visible;color:var(--di,var(--ink))}.L-cart :is(.liq,.tk,.rul,#epi .box,#sum .tank){display:none}
+/* the tube */
+.tb,.mt{display:none}.L-cart .tb{display:block;position:absolute;left:0;top:0;width:100%;height:var(--th);overflow:visible;clip-path:inset(0 0 0 -100vw)}
+.tb path{fill:none;stroke-linecap:butt}.tb .e{stroke:var(--gle);stroke-width:47}.tb .g{stroke:var(--gls);stroke-width:42}.tb .w{stroke:var(--glr);stroke-width:4.5;stroke-linecap:round}.tb .co{fill:var(--col)}.tb text{fill:#fff;font-weight:700;text-anchor:middle}.tb .un{fill:var(--nav);font-weight:600;text-anchor:end}
+.tb .ca path{stroke:#45308f}
+/* the drawer's words: a strip with the time the next dose is due, then the clock, left aligned */
+.L-cart #epi .txt{inset:var(--th) 8px 0;justify-content:flex-start;align-items:stretch;text-align:left;padding:0 20px;line-height:1.2}
+.L-cart #epi .txt .l{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--sp);margin:0 -20px;padding:0 20px;color:#fff;font-size:clamp(15.5px,2.3svh,18px);font-weight:600;white-space:nowrap}.L-cart #epi .txt .l::after{content:attr(data-nx);font-weight:500;font-variant-numeric:tabular-nums}
+.L-cart #epi .txt .n{font-weight:600;margin:auto 0 0 -.035em}.L-cart #epi .txt .word{letter-spacing:-.015em}
+.L-cart #run #epi .ves .gls .txt .h{font-size:clamp(20px,min(8.4cqw,11cqh),33px);font-weight:700;line-height:1.2;min-height:1.2em;margin-bottom:auto}
+.L-cart #run #epiGo{grid-area:4/1;width:auto;min-height:clamp(54px,8.8svh,70px);margin:4px 20px clamp(12px,2.2svh,18px);border-radius:16px;font-weight:700;box-shadow:inset 0 3px 0 #ffffff38,0 7px 9px #050c1852}
+/* the other drawers */
+.L-cart .rest{padding:0 8px max(2px,env(safe-area-inset-bottom,0px));color:var(--ink)}.L-cart .rest>div{border:0;margin-bottom:clamp(6px,1svh,9px)}
+.L-cart .rest>#aa{gap:0;min-height:clamp(66px,11.4svh,92px)}.L-cart #aa.one{--sc:var(--tl)}.L-cart .rest #aa2{align-self:stretch;padding:0;gap:8px}
+.L-cart .rest #aa2 button{--sc:var(--tl);min-height:clamp(66px,11.4svh,92px);justify-content:flex-start;gap:11px;padding:13px 6px 4px 14px;font-size:17.5px;line-height:1.25}.L-cart .rest #aa2 .two{color:var(--mute);font-weight:500}.L-cart .rest #aa2 .two::first-line{color:var(--ink);font-weight:700}
+.L-cart #aa.one>span{padding:13px 10px 5px 20px}.L-cart .rest b{font-size:18.5px;font-weight:700}.L-cart .rest small{font-size:15.5px;font-weight:500}
+.L-cart .rest #aaGo{margin:11px 13px 0 0;border-radius:12px;font-size:18px;font-weight:700;background:var(--slab);color:var(--slabt)}.L-cart .rest .open #aaGo{background:#ffb81c;color:#14202f}
+.L-cart #ot{--sc:var(--gr);min-height:clamp(60px,8svh,66px)}.L-cart .rest #ot #otGo{min-height:clamp(60px,8svh,66px);padding:11px 18px 2px 20px}.L-cart #otGo i{background:none;color:var(--ink);width:26px}.L-cart #otGo svg{width:26px;height:26px;stroke-width:2.2}
+.L-cart .rest nav button{color:var(--nav);font-size:16.5px;font-weight:500}.L-cart .rest nav #undo{text-align:left;padding-left:20px}.L-cart .rest nav #end{text-align:right;padding-right:20px}
+/* the repeat dose rides a small tube of its own, where the screen has room */
+@media (min-height:690px){.L-cart .mt:not([hidden]){display:block;position:relative;max-width:230px;height:14px;margin-top:5px;border-radius:7px;background:var(--gls);box-shadow:inset 0 0 0 2px var(--gle)}
+.mt i{position:absolute;top:3px;bottom:3px;left:calc(5px + var(--ag,0)*(100% - 40px));width:30px;border-radius:3px;background:linear-gradient(90deg,var(--k-aa) 30%,var(--gls) 0 37%,var(--k-aa) 0 63%,var(--gls) 0 70%,var(--k-aa) 0)}}
+/* start: the epi drawer is the button */
+.L-cart #start{padding:0 8px 14px;color:#fff}.L-cart #start .bar{margin:0 -8px;justify-content:flex-end;align-items:center}.L-cart #start h1{left:20px;top:0;line-height:var(--bh);font-size:clamp(15.5px,4.9vw,20px);font-weight:700}
+.L-cart #start .ves{min-height:calc(var(--th) + 118px)}.L-cart #start .box{position:absolute;inset:var(--th) 8px 0;z-index:1;container-type:size}.L-cart #start .lbl{position:absolute;inset:0;display:flex;--sc:var(--vio);--sch:var(--sp);border-radius:6px 6px 10px 10px;box-shadow:0 6px 9px var(--drop)}.L-cart .lbl .band{display:none}.L-cart #start .lbl::before{content:"New code";position:absolute;inset:0 20px auto;height:var(--sp);display:flex;align-items:center;color:#fff;font-size:clamp(15.5px,2.3svh,18px);font-weight:600;pointer-events:none}
+.L-cart #start .lbl #go{flex:1;width:100%;height:auto;padding:var(--sp) 18px var(--tip,0px) 20px;border-radius:inherit;box-shadow:none;background:none;color:var(--ink);font-weight:600;line-height:1;letter-spacing:-.03em;text-align:left;text-indent:-.04em;outline-offset:-6px}
+.L-cart #start nav{align-self:stretch;gap:clamp(6px,1svh,9px);margin:clamp(8px,1.2svh,10px) 0 0}.L-cart #start nav button,.L-cart #start nav #instBtn{--sc:var(--gr);display:flex;align-items:center;justify-content:space-between;width:100%;min-height:clamp(46px,7.7svh,62px);margin:0;padding:11px 18px 2px 20px;color:var(--ink);font-size:18px;font-weight:700;text-align:left}.L-cart #start nav #instBtn{flex-direction:row-reverse;box-shadow:0 4px 5px var(--drop)}.L-cart #start nav button[hidden]{display:none}
+.L-cart #start nav button:not(#instBtn)::after{content:"";width:9px;height:9px;margin-right:4px;border:solid currentColor;border-width:2.4px 2.4px 0 0;transform:rotate(45deg)}
+/* summary: a drawer for each drug, its strip carrying the name and the total */
+.L-cart #sum .head{background:var(--top);color:#fff;border-bottom:6px solid var(--rail);padding:14px 20px 14px}.L-cart #sum h1{font-weight:700}.L-cart #sum .head .num{font-weight:600;letter-spacing:-.015em}.L-cart #sum #sumT{font-size:clamp(60px,25vw,108px);line-height:1;margin:2px 0 4px -.03em}.L-cart #sum #sumW{letter-spacing:0;color:var(--nav);opacity:1;font-weight:500}
+.L-cart #sum{--act:#fff;--oa:#14202f;--tint:#35496b}.L-cart #sum .body{padding:9px 8px max(2px,env(safe-area-inset-bottom,0px))}
+.L-cart #given{display:grid;gap:8px}.L-cart #given li{--sc:var(--grh);--sch:40px;border:0;padding:0 0 10px;gap:0;overflow:hidden}.L-cart #given .d-epi{--sc:var(--vio)}.L-cart #given .d-aa{--sc:var(--tl)}
+.L-cart #given b,:root.L-cart.L-new:not(.L-vial) #given li strong{color:#fff;font-size:19px;font-weight:700;line-height:40px;padding:0 16px}:root.L-cart.L-new:not(.L-vial) #given li strong{font-size:21px}.L-cart #given b:last-child{grid-column:1/-1}:root.L-cart.L-new #given b::before{display:none}
+:root.L-cart.L-new #given small{padding:7px 16px 0;font-size:16px;font-weight:500;color:var(--ink)}:root.L-cart.L-new #given small+small{padding-top:1px;color:var(--mute)}
+.L-cart #sum .act .pair{padding:0 4px}.L-cart #sum nav button{color:var(--nav);font-size:16.5px}
+/* the drawing moves once a second with the clock, and glides only when a dose or an undo makes it jump. Moving all the time costs battery */
+.glide .liq{transition:height .5s}.glide .syr .lq{transition:width .5s,background-color .35s}.glide .syr :is(.st,.rd),.glide .rul .nw{transition:left .5s}.glide .rul .dn{transition:clip-path .5s}
+/* sheets are drawers too */
+.L-cart dialog{border-top:11px solid var(--gr);border-radius:10px 10px 0 0;--pt:4px}.L-cart #dAA{border-top-color:var(--tl)}.L-cart dialog :is(.main,.tall,.pair button,.stack>button,.four button,.dose button,.add button,#sTest),.L-cart #sum .tall,.L-cart .btn,.L-cart #toast{border-radius:12px}.L-cart #toast button{border-radius:10px}.L-cart .looks button{border-radius:10px}
+.L-cart #mini{border-radius:14px}.L-cart #mini[data-s=wait]{background:var(--vio) padding-box;color:#fff}.L-cart #toast{background:#fff;color:#14202f;box-shadow:0 0 0 1px #14202f2e,0 6px 14px #0000004d}
+.L-cart #dOther{--hh:54px;background:var(--hole)}.L-cart #dOther header::after{background:linear-gradient(var(--hole),transparent)}.L-cart #dOther .note{color:#c6d2e4;margin:11px 2px 9px}.L-cart #dOther .add{background:var(--hole)}.L-cart #dOther .add::before{background:linear-gradient(transparent,var(--hole))}.L-cart #dOther .add::after{border-color:#fff}.L-cart #dOther .add button{background:#fff;color:#14202f}
+.L-cart #oList{gap:6px}.L-cart #oList div{--sc:var(--gr);--sch:100%;--scw:8px;border:0;padding-left:8px;gap:4px;box-shadow:none}.L-cart #oList .aa{--sc:var(--tl)}.L-cart #oList .nm{padding-left:12px;gap:12px;font-weight:600}
+.L-cart #oList .nm::before{width:15px;height:15px;border-radius:0;background:linear-gradient(currentColor 0 0) center/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 100% no-repeat}.L-cart #oList .ds{margin-right:3px;border-radius:15px;background:var(--tile) padding-box;box-shadow:inset 0 0 0 1px var(--edge)}
+@media (max-height:720px){.L-cart #dOther{--pt:2px;--hh:47px}.L-cart #dOther .note{margin:9px 2px 6px}.L-cart #oList{gap:4px}}
+@media (max-width:345px){.L-cart #dOther .note{margin-inline:0}.L-cart .rest #aa2 button{gap:9px;padding-inline:11px 4px;font-size:16px}.L-cart .rest b{font-size:17px}.L-cart .rest small{font-size:14.5px}.L-cart .rest #aaGo{margin-right:9px;font-size:16.5px;padding-inline:12px}.L-cart #oList .nm{padding-left:9px;gap:9px}}
+@media (min-width:760px){.L-cart dialog{border-radius:10px}}
+@media (min-width:700px),(min-width:560px) and (max-height:460px){.L-cart .field{padding:0 14px 18px;min-height:100svh}.L-cart .field .bar,.L-cart #run .field .ves,.L-cart #prac{margin-inline:-14px}.L-cart #prac{margin-top:0}.L-cart .bar{background:none;border-color:transparent}.L-cart #epi .txt{inset-inline:14px}
+.L-cart .rest{padding:12px 14px 12px 4px}.L-cart .rest>div{min-height:0}.L-cart #start .bar{background:var(--top);border-color:var(--rail)}.L-cart #start .ves{width:min(100%,680px);align-self:center;margin:0 auto}.L-cart #start nav{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100% - 16px,664px);align-self:center;gap:8px;margin-top:9px}.L-cart #start #pastBtn[hidden]~#instBtn,.L-cart #start #pastBtn:not([hidden])~#pracBtn:has(+#instBtn[hidden]){grid-column:1/-1}
+.L-cart #run{--mg:14px}.L-cart .rest nav #undo{padding-left:14px}.L-cart .rest nav #end{padding-right:8px}
+.L-cart #sum .head{border:0;padding:32px}.L-cart #sum #sumT{font-size:clamp(56px,11vw,128px)}.L-cart #sum .body{padding:20px 20px 10px}}
+/* on a shorter screen the first-time guide needs the room, so the tube waits until it closes */
+@media (max-height:700px){.L-cart #start.tip{--th:14px}.L-cart #start.tip .tb{display:none}}
+/* a message sits over the tube */
+:root.L-cart body.msg>#toast,:root.L-cart body.msg>#snd{top:var(--msg)}
 </style>
 </head>
 <body>
@@ -391,18 +475,18 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
     <button id="epiGo">Epi 1 mg given</button>
   </section>
   <section class="rest" aria-label="Other medications">
-    <div id="aa"><span><b id="aaH"></b><small class="num" id="aaS"></small></span><button id="aaGo"></button><div class="pair" id="aa2"><button id="amGo" aria-label="Amiodarone 300 mg given"><span class="two">Amiodarone
+    <div id="aa"><span><b id="aaH"></b><small class="num" id="aaS"></small><i class="mt" id="aaT" hidden aria-hidden="true"><i></i></i></span><button id="aaGo"></button><div class="pair" id="aa2"><button id="amGo" aria-label="Amiodarone 300 mg given"><span class="two">Amiodarone
 300 mg</span></button><button id="liGo"><span class="two" id="liT"></span></button></div></div>
-    <div id="ot"><button id="otGo"><span><b>Other drugs</b><small class="num" id="otS"><span></span><span></span></small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button></div>
+    <div id="ot"><button id="otGo"><span><b>Other drugs</b><small class="num" id="otS"><span></span><span></span><span></span></small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i></button></div>
     <nav><button class="bare" id="undo">Undo</button><button class="bare" id="logBtn">View log</button><button class="bare" id="end">End / ROSC</button></nav>
   </section>
 </main>
 
 <main id="sum" hidden>
   <div class="head"><div class="tank"></div><button class="icon" id="setBtn2" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><h1 id="sumH">Total code time</h1><p class="num" id="sumT"></p><p class="num" style="font:inherit" id="sumW"></p></div>
-  <div class="body"><ul id="given"></ul><button id="addBtn">Add a dose</button>
+  <div class="body"><ul id="given"></ul>
     <div class="act"><div class="pair"><button class="tall" id="resume">Resume code</button><button class="tall main" id="fresh">Done</button></div>
-    <nav><button class="bare" id="logBtn2">View log</button><button class="bare" id="copy2">Copy</button><button class="bare" id="save2" hidden>Save file</button></nav></div></div>
+    <nav><button class="bare" id="addBtn">Add a dose</button><button class="bare" id="logBtn2">View log</button><button class="bare" id="copy2">Copy</button><button class="bare" id="save2" hidden>Save file</button></nav></div></div>
 </main>
 
 <div id="toast" hidden><span id="toastT"></span><button id="toastL" hidden></button><button id="toastR" hidden>Restore</button><button id="toastU">Undo</button><i></i></div>
@@ -434,10 +518,10 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
   <button class="bare" id="tnkO" style="width:100%;margin-top:6px">Another dose</button></dialog>
 
 <dialog id="dLog" aria-labelledby="dLogH"><header><h2 id="dLogH">Drug log</h2><button data-x>Close</button></header>
+  <p class="note" id="logN">Tap an entry to fix its time or dose, or to delete it. Don't add patient identifiers.</p>
   <ol id="log"></ol>
-  <div class="pair"><button id="save" hidden>Save file</button><button class="main" id="copy">Copy log</button></div>
-  <p class="note" style="margin-top:12px">Tap an entry to fix its time or dose, or to delete it. Don't add patient identifiers.</p>
-  <button class="bare" id="delPast" hidden style="width:100%;margin-top:6px;color:var(--bad)">Delete this code</button></dialog>
+  <button class="bare" id="delPast" hidden style="width:100%;margin-top:6px;color:var(--bad)">Delete this code</button>
+  <div class="foot"><div class="pair"><button id="save" hidden>Save file</button><button class="main" id="copy">Copy log</button></div></div></dialog>
 
 <dialog id="dEdit" aria-labelledby="edW"><header><h2 id="edW"></h2><button data-x>Done</button></header>
   <p class="num" id="edT"></p>
@@ -449,8 +533,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
   <label class="up" for="jAA" style="margin:10px 0 18px">Antiarrhythmic so far
     <select id="jAA"><option value="">None</option><option value="amio1">Amiodarone 300 mg</option><option value="amio2">Amiodarone 300 and 150 mg</option><option value="lido1">Lidocaine, 1 dose</option><option value="lido2">Lidocaine, 2 doses</option></select></label>
   <details id="jOth"><summary><span id="jSum">Other drugs so far</span></summary><p class="note">Tap a drug once for each dose given.</p><div id="jDrugs"></div><button class="bare" id="jClr" hidden>Clear</button></details>
-  <p id="joinE" role="alert" hidden>Enter the epi doses given, or 0 if none.</p>
-  <button class="tall main" id="joinGo" style="width:100%">Join</button></dialog>
+  <div class="foot"><p id="joinE" role="alert" hidden>Enter the epi doses given, or 0 if none.</p><button class="tall main" id="joinGo" style="width:100%">Join</button></div></dialog>
 
 <dialog id="dAsk" aria-labelledby="askH"><header><h2 id="askH"></h2></header>
   <p style="margin-bottom:16px" id="askP"></p>
@@ -466,26 +549,24 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
   <label class="up" for="addX" id="addXL" hidden>Drug and dose<input id="addX" autocomplete="off" maxlength="60"></label>
   <label class="up" for="addQ" id="addQL" hidden>Dose<span class="add" style="grid-template-columns:minmax(0,1fr) 96px"><input id="addQ" inputmode="decimal" autocomplete="off" maxlength="7"><select id="addU" aria-label="Unit"><option>g</option><option>mg</option><option>mcg</option><option>mEq</option><option>mL</option><option>units</option></select></span></label>
   <p class="note" id="addK" hidden style="margin:-6px 0 14px">Under 60 kg: 30 mg. Under 70: 35 mg. Under 80: 40 mg. Under 90: 45 mg. 90 or more: 50 mg.</p>
-  <div class="up"><label for="addT">Time given</label><span class="add"><input type="time" id="addT"><button id="addNow">Now</button></span></div>
-  <p id="addE" role="alert" hidden></p>
-  <button class="tall main" id="addGo" style="width:100%">Add dose</button></dialog>
+  <div class="up"><label for="addT" id="addTL">Time given</label><span class="add"><input id="addT" class="num" inputmode="numeric" autocomplete="off" maxlength="5" enterkeyhint="done" placeholder="HH:MM"><button id="addNow">Now</button></span></div>
+  <div class="foot"><p id="addE" role="alert" hidden></p><button class="tall main" id="addGo" style="width:100%">Add dose</button></div></dialog>
 
 <dialog id="dInst" aria-labelledby="dInstH"><header><h2 id="dInstH" tabindex="-1" autofocus>Install on your phone</h2><button data-x>Close</button></header>
   <p class="note" id="instN">The installed timer gets its own icon and opens with no signal.</p>
   <div id="instS"></div>
-  <button class="tall main" id="instGo" style="width:100%" hidden>Install</button>
-  <button class="bare" id="instC" style="width:100%;margin-top:6px">Copy link</button></dialog>
+  <div class="foot"><button class="tall main" id="instGo" style="width:100%" hidden>Install</button><button class="bare" id="instC" style="width:100%;margin-top:6px">Copy link</button></div></dialog>
 
 <dialog id="dSet" aria-labelledby="dSetH"><header><h2 id="dSetH">Settings</h2><button data-x>Done</button></header>
   <div class="line two"><label for="sSound">Alerts</label><button id="sTest" aria-label="Test sound">Test</button><select id="sSound"><option value="tone">One beep</option><option value="off">Silent</option></select></div>
   <div class="line"><label for="sEpi">Epi due after</label><select id="sEpi"><option value="180">3 min</option><option value="210">3.5 min</option><option value="240">4 min</option></select></div>
   <p class="note" id="sNote" style="margin-bottom:12px">Alerts stop if the phone locks. The app tries to keep it awake, but set auto-lock to its longest time to be safe.</p>
   <h3>Theme</h3>
-  <div class="looks" role="group" aria-label="Theme"><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="syr"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#1b2636"/><path d="M6 14h11v18H6z" fill="#9a6cff"/><path d="M-2 23h4M6 19H2v8h4M19 21h17M19 25h17M28 10v26" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M6 14h22v18H6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 14h3.200v18H16z" fill="#fff"/></svg>Syringe</button><button data-l="prec"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="37" height="49" x="-1.500" y="-1.500" rx="7.500" fill="#fff" stroke="#8b95a4"/><path d="M4 11v13M9 17v7M14 14v10M19 8v16" fill="none" stroke="#0b1220" stroke-width="2.400" stroke-linecap="round"/><path d="M24 14v10M29.500 11v13" fill="none" stroke="#b9c1cc" stroke-width="2.400" stroke-linecap="round"/><rect x="3" y="31" width="28" height="9" rx="3" fill="#0b1220"/></svg>Precision</button><button data-l="cake"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
+  <div class="looks" role="group" aria-label="Theme"><button data-l="prec"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="37" height="49" x="-1.500" y="-1.500" rx="7.500" fill="#fff" stroke="#8b95a4"/><path d="M4 11v13M9 17v7M14 14v10M19 8v16" fill="none" stroke="#0b1220" stroke-width="2.400" stroke-linecap="round"/><path d="M24 14v10M29.500 11v13" fill="none" stroke="#b9c1cc" stroke-width="2.400" stroke-linecap="round"/><rect x="3" y="31" width="28" height="9" rx="3" fill="#0b1220"/></svg>Precision</button><button data-l="cart"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#1d2b42"/><path d="M-2 7H20q7 0 7 7v4" fill="none" stroke="#dfe9ef" stroke-width="7"/><path d="M6 7h10" stroke="#6a4bc4" stroke-width="5" stroke-linecap="round"/><path d="M2 16h30v19H2z" fill="#eef2f4"/><path d="M2 16h30v4.500H2z" fill="#6a4bc4"/><rect x="6" y="27" width="22" height="4.500" rx="1.500" fill="#1d2b42"/><path d="M2 38h30v6H2z" fill="#eef2f4"/><path d="M2 38h30v2H2z" fill="#14808a"/></svg>Tube and cart</button><button data-l="syr"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#1b2636"/><path d="M6 14h11v18H6z" fill="#9a6cff"/><path d="M-2 23h4M6 19H2v8h4M19 21h17M19 25h17M28 10v26" fill="none" stroke="#fff" stroke-width="1.500"/><path d="M6 14h22v18H6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 14h3.200v18H16z" fill="#fff"/></svg>Syringe</button><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="cake"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
   <details><summary>How it works</summary><ul class="tips"></ul></details>
   <details><summary>Other drugs list</summary><label class="sr" for="sOther">Other drugs, one per line</label><p class="note">One per line. End a line with your usual dose, like "Calcium chloride 1 g".</p><textarea id="sOther" rows="8"></textarea><div class="pair" id="sList"><button id="sUndo">Undo changes</button><button id="sReset">Reset list</button></div></details>
   <details><summary>How doses are timed</summary>
-    <p><b>Epinephrine</b>1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you. A dose logged less than 2:30 after the last one is marked early. The other timed drugs also get 30 seconds of leeway.</p>
+    <p><b>Epinephrine</b>1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you, and at 5 minutes it turns red. A dose logged less than 2:30 after the last one is marked early. The other timed drugs also get 30 seconds of leeway.</p>
     <p><b>Amiodarone</b>300 mg, then 150 mg, for VF/pVT that persists after shocks. AHA prints no time between doses, so the 3 minutes used here is from the Red Cross card.</p>
     <p><b>Lidocaine</b>With no weight: 100 mg, then 50 mg, stopping at 200 mg. With a weight: 1 mg/kg, then 0.5 to 0.75 mg/kg, up to 3 mg/kg or 300 mg in all. Repeats are 5 minutes apart, and no one-tap dose is over 100 mg.</p>
     <p>The 5-minute repeat and both limits are in the FDA label. AHA's first dose is 1 to 1.5 mg/kg. The fixed doses, 100 mg cap and 200 mg stop are local choices. Rounding to 5 mg can pass 3 mg/kg by up to 5%. Doses given before you joined count at the high end of the range.</p>
@@ -508,7 +589,8 @@ const abc=a=>a.sort((x,y)=>x.localeCompare(y,'en',{sensitivity:'base',numeric:tr
 const DEF=abc(['Atropine 1 mg','Calcium chloride 1 g','Calcium gluconate 1 g','Dextrose 50% 25 g','Magnesium sulfate 2 g','Naloxone 0.4 mg','Sodium bicarbonate 50 mEq','Tenecteplase']);
 /* a drug line is a name, with the usual dose at the end if there is one: "Dextrose 50% 25 g" */
 const UNIT={'Sodium bicarbonate':'mEq','Naloxone':'mg','Tenecteplase':'mg'},STEP={g:1,mg:1,mcg:50,mEq:50,mL:50,units:1};
-const parseDrug=v=>{const m=/^(.*\S)\s+(\d*\.?\d+)\s*(g|mg|mcg|meq|ml|units?)$/i.exec(String(v).trim());if(!m||!(+m[2]>0))return{n:String(v).trim(),q:null,u:null};
+const DOSE=/\d ?(?:g|mg|mcg|meq|ml|units?)(?![\w\/])/i;
+const parseDrug=v=>{const m=/^(.*\S)\s+(\d*\.?\d+)\s*(g|mg|mcg|meq|ml|units?)$/i.exec(String(v).trim());if(!m||!(+m[2]>0)||DOSE.test(m[1]))return{n:String(v).trim(),q:null,u:null};
   return{n:m[1],q:+m[2],u:{g:'g',mg:'mg',mcg:'mcg',meq:'mEq',ml:'mL',unit:'units',units:'units'}[m[3].toLowerCase()]}};
 const doseText=x=>x.q?`${+(+x.q).toFixed(3)} ${x.u}`:'',drugText=x=>x.q?`${x.n} ${doseText(x)}`:x.n;
 /* drugs with a total limit. The usual one-tap dose stops there; a dose that was really given can still be recorded, with a warning */
@@ -581,7 +663,7 @@ function derive(){
   for(const e of ev){
     if(e.k==='start')d.start=d.ep=e.t;
     else if(e.k==='prior'){
-      d.epiPrior=e.epis;
+      d.epiPrior=e.epis;d.join=e.t;
       if(e.aa==='amio1'||e.aa==='amio2')d.aa.push({drug:'amio',mg:300,t:null});
       if(e.aa==='amio2')d.aa.push({drug:'amio',mg:150,t:null});
       if(e.aa==='lido1'||e.aa==='lido2')d.aa.push({drug:'lido',kg:1.5,t:null});
@@ -609,7 +691,9 @@ const ticks=n=>Array.from({length:n+1},(_,i)=>`M${i} ${i%12===0||i===n?6:i%6?24:
   /* precision's ruler: a tick every 5 seconds, taller at each half minute and minute. The passed part is drawn over the rest */
   const rul=`<div class="rul" aria-hidden="true"><div class="rb">${['ah','dn'].map(c=>`<svg class="${c}" viewBox="0 0 36 42" preserveAspectRatio="none"><path d="${ticks(36)}"/></svg>`).join('')}<i class="nw"></i></div>`;
   const txt=`<div class="txt a"><p class="l"></p><p class="n num"></p>${rul}<div class="mk">${[1,2,3].map(n=>`<b class="k${n}"${n>2?' hidden':''} style="--n:${n}"><span>${n}</span></b>`).join('')}<b class="du"><span>3 min</span></b></div></div><p class="h"></p></div>`;
-  all('.tank').forEach(t=>{t.innerHTML=`<div class="liq">${w('w2')}</div><div class="tk">${[1,2,3,4,5].map(n=>`<i style="--n:${n}"></i>`).join('')}<i class="d"></i></div>`+(t.closest('#epi')?txt:t.closest('#start')?rul+'</div>':'')+(t.closest('.head')?'':'<div class="ck"></div>'+syr)});
+  /* tube and cart: glass behind, the carrier with its syringe, glass in front, and a collar at each minute. drawTube() sizes it to the screen */
+  const tube=`<svg class="tb" viewBox="0 0 390 106" aria-hidden="true"><path class="e"/><path class="g"/><g class="ca"><rect x="-30" y="-14.500" width="60" height="29" rx="8.500" fill="#fff" stroke="#45308f" stroke-width="2"/><path d="M-15 -14.500h-6.500a8.500 8.500 0 0 0-8.500 8.500V6a8.500 8.500 0 0 0 8.500 8.500h6.500zM15 -14.500h6.500a8.500 8.500 0 0 1 8.500 8.500V6a8.500 8.500 0 0 1-8.500 8.500H15z" style="fill:#6a4bc4;stroke:none"/><path d="M-20.500 -16.500v33M20.500 -16.500v33" stroke-width="4" style="stroke-linecap:round"/><path d="M12.500 0h-4M-9.500 -5V5M-5.500 0h-4" stroke-width="2" style="stroke-linecap:round"/><rect x="-5.500" y="-5" width="14" height="10" rx="1.800" fill="#d9d0f3" stroke="#45308f" stroke-width="2"/></g><path class="w"/><g class="cs"></g><rect class="co" x="-30" y="96" width="60" height="20" rx="5"/></svg>`;
+  all('.tank').forEach(t=>{t.innerHTML=`<div class="liq">${w('w2')}</div><div class="tk">${[1,2,3,4,5].map(n=>`<i style="--n:${n}"></i>`).join('')}<i class="d"></i></div>`+(t.closest('#epi')?txt:t.closest('#start')?rul+'</div>':'')+(t.closest('.head')?'':'<div class="ck"></div>'+syr+tube)});
 }
 const cake=()=>{
   const B='#4a2412',T=Math.PI/180,X=170,Y=60,R=124,K=.37,H=42,f=v=>v.toFixed(1),pt=(a,q,z)=>[X+R*q*Math.cos(a*T),Y+R*q*K*Math.sin(a*T)+z],path=(p,c,s=2.4)=>`<path d="M${p.map(v=>v.map(f).join(' ')).join('L')}Z" fill="${c}" ${s?`stroke="${B}" stroke-width="${s}" stroke-linejoin="round"`:''}/>`;
@@ -627,35 +711,58 @@ const cake=()=>{
   const P=Y+H,crumb=[[-92,6,3],[-70,20,2.2],[-48,-16,2.6],[-30,14,3.2],[-8,26,2.2],[6,-22,2.4],[22,8,3],[44,24,2.6],[58,-10,3.2],[84,12,2.4],[98,-4,2]].map(([x,y,r])=>`<circle cx="${X+x}" cy="${P+y}" r="${r}" fill="#b97a3c" stroke="#7d4a1c" stroke-width="1"/>`).join('');
   return`<svg viewBox="0 -6 340 166" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="170" cy="${P+7}" rx="163" ry="50" fill="#0002"/><ellipse cx="170" cy="${P}" rx="161" ry="51" fill="#fff" stroke="${B}" stroke-width="3"/><ellipse cx="170" cy="${P-1}" rx="133" ry="40" fill="#f6f1ff" stroke="#cbb9ee" stroke-width="3"/><g class="cr"><path d="M96 ${P+8}q22-9 40 1q-16 10-40-1zM196 ${P-14}q20-6 34 2q-18 7-34-2z" fill="#a48be6"/>${crumb}</g><g class="fk" transform="translate(174 ${P+1}) scale(1 .5) rotate(-22)"><path d="M-98-8Q-108-8-108 0T-98 8L4 5C20 6 22 21 40 21H84a4 4 0 0 0 0-8H54V8H86a4 4 0 0 0 0-8H54V-5H86a4 4 0 0 0 0-8H54h30a4 4 0 0 0 0-8H40C22-21 20-6 4-5z" fill="#e9edf2" stroke="${B}" stroke-width="4" stroke-linejoin="round"/></g><g class="all">${[4,3,5,0,2,1].map(slice).join('')}</g></svg>`;
 };
-const LOOK={vial:'L-vial L-v L-new',syr:'L-syr L-new',prec:'L-prec L-new',cake:'L-cake L-new'},VES={};
+const LOOK={vial:'L-vial L-v L-new',syr:'L-syr L-new',prec:'L-prec L-new',cart:'L-cart L-new',cake:'L-cake L-new'},VES={};
 ['l','n','h'].forEach(k=>VES[k]=all('#epi .ves .'+k));
 all('.ck').forEach(x=>x.innerHTML=cake());
 /* the font is added after the page is up, so a slow network can't delay the Start button. Until it arrives, the phone's own font is used */
-const FONT={vial:'Archivo+Narrow:wght@500..700',syr:'Barlow:wght@500;600;700',prec:'Geist:wght@400..700',cake:'Fredoka:wght@500..700'};
+const FONT={vial:'Archivo+Narrow:wght@500..700',syr:'Barlow:wght@500;600;700',prec:'Geist:wght@400..700',cart:'Barlow:wght@500;600;700',cake:'Fredoka:wght@500..700'};
 function setLook(k){
   k=LOOK[k]?k:'prec';
   const href=`https://fonts.googleapis.com/css2?family=${FONT[k]}&display=swap`;
   if(!all('link').some(x=>x.href===href)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}
-  const c=document.documentElement.classList;[...c].filter(x=>x.startsWith('L-')).forEach(x=>c.remove(x));c.add(...LOOK[k].split(' '));document.querySelector('meta[name=color-scheme]')?.setAttribute('content',k==='syr'?'only dark':k==='prec'?'light dark':'only light');
+  const c=document.documentElement.classList;[...c].filter(x=>x.startsWith('L-')).forEach(x=>c.remove(x));c.add(...LOOK[k].split(' '));document.querySelector('meta[name=color-scheme]')?.setAttribute('content',k==='syr'?'only dark':k==='prec'||k==='cart'?'light dark':'only light');
   all('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));
   refit();edge();
 }
-const same=(e,v)=>{if(e.textContent!==v)e.textContent=v};
+/* the tube is drawn in units that keep its height at 106, so only its length changes with the screen. p runs from 0, just given, to 1, in the drawer */
+const TUBE={w:0,ok:'',p:null,code:null};
+const tubeAt=(p,w=TUBE.w)=>{const a=w-122,b=91.1,d=p*(a+b+9);if(d<=a)return[22+d,39,0];if(d<=a+b){const q=(d-a)/b*90,k=q*Math.PI/180;return[w-100+58*Math.sin(k),97-58*Math.cos(k),q]}return[w-42,97+d-a-b,90]};
+const tubeCss=([x,y,q])=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${q.toFixed(1)}deg)`,LAND=.985;
+function drawTube(e,g){
+  if(S.set.look!=='cart')return;const x=document.querySelector((e?'#epi':'#start')+' .tb'),ok=(e?1:0)+' '+S.set.epi;
+  if(TUBE.ok!==ok){const h=x.clientHeight;if(!h)return;TUBE.ok=ok;
+  const z=h/106,vw=Math.round(x.clientWidth/z),w=vw-Math.max(0,Math.round(parseFloat(getComputedStyle(x).getPropertyValue('--mg'))/z)-9),due=S.set.epi/60,fs=Math.max(17,12.5/z).toFixed(1);
+  x.setAttribute('viewBox',`0 0 ${vw} 106`);const d=(y,q)=>`M-4000 ${y}H${w-100}a${q} ${q} 0 0 1 ${q} ${q}`;
+  x.querySelector('.e').setAttribute('d',d(39,58)+'v40');x.querySelector('.g').setAttribute('d',d(39,58)+'v40');x.querySelector('.w').setAttribute('d',d(27.5,69.5)+'v2');x.lastChild.setAttribute('x',w-72);
+  /* the minutes are marked as they are on the ruler and the syringe: 1, 2, and then the last one with its unit, beside the drawer */
+  x.querySelector('.cs').innerHTML=[1,2,3].filter(n=>n<due).map(n=>{const c=tubeAt(n/due*LAND,w);return`<g transform="translate(${c[0].toFixed(1)} ${c[1].toFixed(1)})"><rect class="co" x="-13" y="-26" width="26" height="52" rx="6" transform="rotate(${c[2].toFixed(1)})"/><text y="${(fs*.35).toFixed(1)}" font-size="${fs}">${n}</text></g>`}).join('')+`<text class="un" x="${w-80}" y="98" font-size="${fs}">${due} min</text>`;TUBE.w=w}
+  const w=TUBE.w,c=x.querySelector('.ca');if(!e){c.style.transform=tubeCss(tubeAt(.14));return}
+  /* dose 1 is wanted at once, so its carrier is already in the drawer. After each dose a new one sets off from the left */
+  if(TUBE.code!==S.cid){TUBE.code=S.cid;TUBE.p=e.word&&e.m<.05?.14:null}
+  const p=e.word||e.s!=='wait'?LAND:g*LAND,was=TUBE.p,to=tubeCss(tubeAt(p));TUBE.p=p;if(c.at===to)return;c.at=c.style.transform=to;
+  if(was==null||Math.abs(p-was)<.02||!c.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  TUBE.an?.cancel();if(p<was&&p<.1)TUBE.an=c.animate([{transform:tubeCss([-50,39,0])},{transform:to}],{duration:550,easing:'ease-out'});
+  else TUBE.an=c.animate(Array.from({length:25},(_,i)=>({transform:tubeCss(tubeAt(was+(p-was)*i/24))})),{duration:900,easing:'ease-in-out'});
+}
+const same=(e,v)=>{if(e.textContent!==v)e.textContent=v},prop=(st,k,v)=>{if(st.getPropertyValue(k)!==v)st.setProperty(k,v)};
+let gliding=0;const glide=()=>{$('epi').classList.add('glide');clearTimeout(gliding);gliding=setTimeout(()=>$('epi').classList.remove('glide'),600)};
 /* the words and the drawing, for whichever theme is showing */
 function drawVessel(e){
   $('run').dataset.s=e.s;
   /* slices left on the plate */
   const left=e.word?'none':String(Math.max(0,6-Math.floor(e.m*360/S.set.epi+1e-6))),ck=document.querySelector('#epi .ck');if(ck.dataset.c!==left){ck.dataset.c=left;all('.sl',ck).forEach(x=>x.classList.toggle('gone',+x.dataset.i>=0&&(left==='none'||+x.dataset.i<6-left)))}
-  const st=$('epi').style;st.setProperty('--m',Math.min(5.2,Math.max(e.s!=='due'?0:4.4,e.m)).toFixed(3));
-  /* with no dose yet, amber comes at 3 minutes whatever the setting */
-  const due=e.word?3:S.set.epi/60,g=e.m/due;if(st.getPropertyValue('--d')!==String(due)){st.setProperty('--d',due);all('#epi .rul svg').forEach(x=>{x.setAttribute('viewBox',`0 0 ${due*12} 42`);x.firstChild.setAttribute('d',ticks(due*12))})}st.setProperty('--g',(e.s==='wait'?Math.max(0,Math.min(.999,g)):Math.max(1,Math.min(1.13,g))).toFixed(4));all('#epi .mk .du span').forEach(x=>same(x,due+' min'));all('#epi .mk .k3').forEach(x=>{x.hidden=due<=3;x.firstChild.hidden=due<4});all('#epi .mk .k35').forEach(x=>x.hidden=due<4);
-  VES.l.forEach(x=>same(x,x.closest('.in')?(e.word?'':`Since dose ${e.n}`):e.l));VES.h.forEach(x=>same(x,e.h));set('bandN',e.word?'':`since dose ${e.n}`);
+  const st=$('epi').style,old=k=>parseFloat(st.getPropertyValue(k)),M=e.word?0:Math.min(5.2,Math.max(e.s!=='due'?0:4.4,e.m));$('epi').classList.toggle('none',!!e.word);
+  /* before the first dose there is nothing to count from, so the ruler, the syringe and the vial stay empty. The colours still come at 3 and 5 minutes */
+  const due=S.set.epi/60,g=e.word?0:e.m/due;if(st.getPropertyValue('--d')!==String(due)){st.setProperty('--d',due);all('#epi .rul svg').forEach(x=>{x.setAttribute('viewBox',`0 0 ${due*12} 42`);x.firstChild.setAttribute('d',ticks(due*12))})}drawTube(e,Math.max(0,Math.min(.999,g)));const G=e.word?0:e.s==='wait'?Math.max(0,Math.min(.999,g)):Math.max(1,Math.min(1.13,g));if(Math.abs(G-old('--g'))>.03||Math.abs(M-old('--m'))>.06)glide();prop(st,'--m',M.toFixed(3));prop(st,'--g',G.toFixed(4));all('#epi .mk .du span').forEach(x=>same(x,due+' min'));all('#epi .mk .k3').forEach(x=>{x.hidden=due<=3;x.firstChild.hidden=due<4});all('#epi .mk .k35').forEach(x=>x.hidden=due<4);
+  VES.l.forEach(x=>{same(x,x.closest('.in')?(e.word?'':`Since dose ${e.n}`):e.l);if(x.dataset.nx!==(e.nx||''))x.dataset.nx=e.nx||''});VES.h.forEach(x=>same(x,e.h));set('bandN',!e.word?`since dose ${e.n}`:e.join?'since you joined':'');
   VES.n.forEach(x=>{const cells=!e.word;if(cells?x.dataset.v!==e.big:x.dataset.v||x.textContent!==e.big){if(cells){x.dataset.v=e.big;x.innerHTML=[...e.big].map(c=>`<i${c===':'?' class="co"':''}>${c}</i>`).join('')}else{delete x.dataset.v;x.textContent=e.big}}x.className='n num'+(e.word?' word':e.big.length>5?' long':e.big.length>4?' five':'')});fitNum(e);
 }
 
 /* the one-line status uses short names so the time always fits; the log and summary keep the full ones */
 const SHORT={'Sodium bicarbonate':'Bicarb','Magnesium sulfate':'Magnesium'};
-const shortDrug=v=>{const x=parseDrug(v);return drugText({...x,n:SHORT[x.n]||x.n})};
+/* a typed entry with words after its dose shows the dose with "…", because the rest is in the log. If it holds two doses, it is left as typed */
+const rowDrug=v=>{const x=parseDrug(v);if(x.q)return[SHORT[x.n]||x.n,doseText(x)];const u='\\d*\\.?\\d+ ?(?:g|mg|mcg|meq|ml|units?)(?:\\/\\S+)?(?= |$)',m=new RegExp(`^(\\D*[a-z]\\D*?) (${u})( .+)?$`,'i').exec(v);
+  return m&&!new RegExp(u,'i').test(m[3]||'')?[m[1],m[2]+(m[3]?'…':'')]:[v,'']};
 
 /* the clock is as large as its space allows, in whatever font and on whatever phone, and is never cut off */
 const fitPx=(x,room,tall,cap)=>{x.style.fontSize='100px';const g=document.createRange();g.selectNodeContents(x);x.style.fontSize=Math.floor(Math.min(cap,tall,100*room/(g.getBoundingClientRect().width||1))*2)/2+'px'};
@@ -665,34 +772,37 @@ const wide=x=>{const g=document.createRange();g.selectNodeContents(x);return g.g
 const fitTo=(x,room)=>{x.style.fontSize='';if(room<=0)return;let z=parseFloat(getComputedStyle(x).fontSize);for(let i=0;i<5;i++){const w=wide(x);if(w<=room)break;x.style.fontSize=(z*=Math.max(.5,room/w*.985)).toFixed(2)+'px'}};
 let fitKey='',rowKey='';
 function fitNum(e){
-  const key=[e.big.length,!!e.word,e.h.length,S.set.look,e.n].join();if(key===fitKey)return;fitKey=key;
+  const cart=S.set.look==='cart',key=[e.big.length,!!e.word,e.h.length,S.set.look,e.n,!!e.nx].join();if(key===fitKey)return;fitKey=key;
   /* the band shrinks before it would cut off the dose number */
   const bd=document.querySelector('#epi .band');bd.style.fontSize='';if(bd.clientWidth)for(let i=0,z=parseFloat(getComputedStyle(bd).fontSize);i<12&&bd.scrollWidth>bd.clientWidth;i++)bd.style.fontSize=(z*=.95)+'px';
   VES.h.forEach(x=>{const b=x.parentNode,c=getComputedStyle(b);if(b.clientWidth)fitTo(x,b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-4)});
   /* on the syringe the two sit side by side, so with very large phone text both shrink to share the row */
-  VES.l.forEach(x=>{x.style.fontSize='';const b=x.parentNode,h=b.querySelector('.h');if(S.set.look!=='syr'||!b.clientWidth)return;for(let i=0;i<4;i++){const all=wide(x)+wide(h),room=b.clientWidth-56;if(all<=room)break;[x,h].forEach(y=>{y.style.fontSize=(parseFloat(getComputedStyle(y).fontSize)*Math.max(.5,room/all*.985)).toFixed(2)+'px'})}});
+  VES.l.forEach(x=>{x.style.fontSize='';const b=x.parentNode,h=b.querySelector('.h');if(cart&&x.clientWidth)for(let i=0,z=parseFloat(getComputedStyle(x).fontSize);i<14&&x.scrollWidth>x.clientWidth;i++)x.style.fontSize=(z*=.95)+'px';if(S.set.look!=='syr'||!b.clientWidth)return;for(let i=0;i<4;i++){const all=wide(x)+wide(h),room=b.clientWidth-56;if(all<=room)break;[x,h].forEach(y=>{y.style.fontSize=(parseFloat(getComputedStyle(y).fontSize)*Math.max(.5,room/all*.985)).toFixed(2)+'px'})}});
   VES.n.forEach(x=>{const b=x.parentNode;if(!b.clientWidth)return;
-    const c=getComputedStyle(b),px=k=>parseFloat(c[k])||0,row=S.set.look==='syr',edge=row||S.set.look==='prec',rest=[...b.children].filter(y=>y!==x&&y.textContent&&y.offsetHeight).reduce((n,y)=>row?Math.max(n,y.offsetHeight):n+y.offsetHeight,0);
+    const c=getComputedStyle(b),px=k=>parseFloat(c[k])||0,row=S.set.look==='syr',edge=row||cart||S.set.look==='prec',rest=[...b.children].filter(y=>y!==x&&y.textContent&&y.offsetHeight).reduce((n,y)=>row?Math.max(n,y.offsetHeight):n+y.offsetHeight,0);
     fitPx(x,(b.clientWidth-px('paddingLeft')-px('paddingRight'))*(edge?1:b.closest('.lbl')?.95:.9),(b.clientHeight-px('paddingTop')-px('paddingBottom')-rest-8)/(e.word?1.25:row?.86:.94),e.word?60:row?196:edge?230:170)});
-  const y=all('#epi .syr .bd,#epi .rul .rb').map(x=>x.getBoundingClientRect()).find(x=>x.height),msg=!!y&&!WIDE.matches;document.body.classList.toggle('msg',msg);if(msg)document.body.style.setProperty('--msg',Math.round(y.top+scrollY+y.height/2-24)+'px');
+  const y=all('#epi .syr .bd,#epi .rul .rb,#epi .tb').map(x=>x.getBoundingClientRect()).find(x=>x.height),msg=!!y&&!WIDE.matches;document.body.classList.toggle('msg',msg);if(msg)document.body.style.setProperty('--msg',Math.round(y.top+scrollY+(cart?Math.max(24,y.height*.37):y.height/2)-24)+'px');
 }
 /* the same for the start screen */
 function fitStart(){
   const go=$('go'),L=S.set.look;if(!go.clientWidth)return;
   /* how much of the button the first-time guide covers */
-  const tip=$('dTip');go.style.setProperty('--tip',(tip.open?Math.max(0,Math.round(go.getBoundingClientRect().bottom+scrollY-innerHeight+tip.offsetHeight)):0)+'px');const c=getComputedStyle(go),h=go.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
-  fitPx(go,go.clientWidth*(L==='vial'?.74:.72),h*(L==='cake'?.62:.74),L==='cake'?132:150);
+  const tip=$('dTip');$('start').classList.toggle('tip',tip.open);go.style.setProperty('--tip',(tip.open?Math.max(0,Math.round(go.getBoundingClientRect().bottom+scrollY-innerHeight+tip.offsetHeight)):0)+'px');const c=getComputedStyle(go),h=go.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
+  fitPx(go,go.clientWidth*(L==='cart'?.8:L==='vial'?.74:.72),h*(L==='cake'?.62:L==='cart'?.86:.74),L==='cake'?132:L==='cart'?160:150);drawTube();
   const t=document.querySelector('#start .band');if(t.clientWidth)fitPx(t,t.clientWidth*.9,t.clientHeight*.62,26);
 }
 function fitRow(){
-  const key=['aaH','aaS','end','sndT'].map(i=>$(i).textContent.length).join()+$('undo').textContent+$('liGo').textContent+$('total').textContent.length+$('wtBtn').textContent+$('aa').className+$('aaGo').textContent+$('snd').hidden+S.set.look;if(key===rowKey)return;rowKey=key;
-  const w=$('aaH').parentNode.clientWidth;fitTo($('aaH'),w);fitTo($('aaS'),w);['undo','logBtn','end'].forEach(i=>fitTo($(i),$(i).clientWidth-8));
+  const key=['aaH','aaS','end','sndT'].map(i=>$(i).textContent.length).join()+$('undo').textContent+$('liGo').textContent+$('total').textContent.length+$('wtBtn').textContent+$('aa').className+$('aaGo').textContent+$('snd').hidden+S.set.look+[...$('otS').children].slice(1).map(x=>x.textContent.length);if(key===rowKey)return;rowKey=key;
+  /* a long line is made a little smaller first. If that isn't enough, its name is cut by the letter, so no gap is left before the dose */
+  const os=$('otS'),nm=os.firstChild;let v=nm.dataset.v||'';os.style.fontSize='';nm.textContent=v;const need=[...os.children].reduce((a,x)=>a+x.scrollWidth,0);if(need>os.clientWidth)os.style.fontSize=(parseFloat(getComputedStyle(os).fontSize)*Math.max(.86,os.clientWidth/need*.985)).toFixed(2)+'px';if(nm.clientWidth)while(v.length>3&&nm.scrollWidth>nm.clientWidth)nm.textContent=(v=v.slice(0,-1).trimEnd())+'…';
+  const w=$('aaH').parentNode.clientWidth;fitTo($('aaH'),w);fitTo($('aaS'),w);['undo','logBtn','end'].forEach(i=>{const x=$(i),c=getComputedStyle(x);fitTo(x,x.clientWidth-Math.max(8,parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)))});
+  const three=['undo','logBtn','end'].map($);if(three.some(x=>x.style.fontSize)){const z=Math.min(...three.map(x=>parseFloat(getComputedStyle(x).fontSize)));three.forEach(x=>x.style.fontSize=z+'px')}
   /* an hour into a practice code on a small phone, the clock at the top gives way before the buttons do */
   fitTo($('total'),$('total').parentNode.clientWidth-wide($('wtBtn'))-46-48-14);
   const two=[$('amGo'),$('liGo')];two.forEach(x=>fitTo(x,x.clientWidth-48));const z=Math.min(...two.map(x=>parseFloat(getComputedStyle(x).fontSize)));if(two.some(x=>x.style.fontSize))two.forEach(x=>x.style.fontSize=z+'px');if(!$('snd').hidden)fitTo($('sndT'),innerWidth-104);
 }
-const refit=()=>{fitKey=rowKey='';fitStart()};
-addEventListener('resize',refit);if(window.ResizeObserver)new ResizeObserver(()=>{fitKey=rowKey=''}).observe($('epi'));
+const refit=()=>{all('dialog h2').forEach(t=>delete t.dataset.k);fitKey=rowKey=undoKey=TUBE.ok='';fitStart()};
+addEventListener('resize',refit);if(window.ResizeObserver)new ResizeObserver(()=>{fitKey=rowKey=TUBE.ok=''}).observe($('epi'));
 document.fonts?.addEventListener?.('loadingdone',refit);
 
 /* the bars around the page (Claude's, or the phone's once installed) take the colour at the top of the screen */
@@ -701,18 +811,22 @@ let edgeKey='';
 /* light-dark() is worked out by the browser first, because the bars need a plain colour */
 const DARK=matchMedia('(prefers-color-scheme: dark)'),plain=c=>{if(!c.includes('light-dark'))return c;const e=$('live');e.style.color=c;const v=getComputedStyle(e).color;e.style.color='';return v};
 function edge(){const x=['run','sum','start'].find(i=>!$(i).hidden),key=[S.set.look,x,$('run').dataset.s,DARK.matches,document.documentElement.dataset.theme].join();if(key===edgeKey)return;edgeKey=key;
-  const c=getComputedStyle($(x)),v=k=>plain(c.getPropertyValue(k).trim()),top=v('--field'),page=x==='start'&&S.set.look!=='prec'?top:v('--bg');
+  const c=getComputedStyle($(x)),v=k=>plain(c.getPropertyValue(k).trim()),top=v('--field'),page=x==='start'&&!['prec','cart'].includes(S.set.look)?top:v('--bg');
   if(bar.content!==top)bar.content=top;if(page&&document.body.dataset.c!==page){document.body.dataset.c=page;document.body.style.background=page}}
 
 /* ---------- drug status. Every clock in the app means the same thing: time since the last dose ---------- */
+/* minutes, counted in whole seconds like the clock */
+const whole=ms=>Math.floor(ms/SEC)/60;
+/* where the wait for a first dose starts */
+const noEpi=d=>d.epiPrior?Math.max(d.ep,d.join):d.ep;
 function epiStatus(d,t){
   const last=d.epi.at(-1)?.t;
-  if(last==null){const late=t-d.ep>=3*MIN;return{s:late?'due':'wait',l:'Epinephrine',big:'No dose yet',word:1,h:late?`No epi for ${Math.floor((t-d.ep)/MIN)} min`:'',m:(t-d.ep)/MIN}}
-  const n=d.epiPrior+d.epi.length,el=t-last,due=S.set.epi*SEC,o={l:`Since epi dose ${n}`,n,big:fmt(el),m:el/MIN};
+  if(last==null){const el=t-noEpi(d),n=Math.floor(el/MIN),j=d.epiPrior>0;return{s:n>=5?'late':n>=3?'due':'wait',l:j?'Since you joined':'Epinephrine',big:'No dose yet',word:1,join:j,h:n>=3?`No epi for ${n} min`:'',m:whole(el)}}
+  const n=d.epiPrior+d.epi.length,el=t-last,due=S.set.epi*SEC,o={l:`Since epi dose ${n}`,n,big:fmt(el),m:whole(el),nx:S.practice?'':`Due at ${hm(last+due)}`};
   /* counted from the whole seconds on the clock, so the two always add up */
   const left=fmt(due-Math.floor(el/SEC)*SEC);
   if(el<due)return{...o,s:'wait',h:`Due in ${left}`};
-  if(el<5*MIN||last<d.ep)return{...o,s:'due',h:'Due now'};
+  if(el<5*MIN||t-d.ep<5*MIN)return{...o,s:'due',h:'Due now'};
   return{...o,s:'late',h:'Overdue'};
 }
 const ofDrug=(d,k)=>d.aa.filter(x=>x.drug===k),sum=(a,k)=>a.reduce((n,x)=>n+(x[k]||0),0);
@@ -743,7 +857,8 @@ const TIMED=[[/\b(epi|epinephrine|adrenaline)\b/i,'Epi'],[/\b(amio|amiodarone)\b
 function typedEvent(v){
   const raw=v.replace(/\s+/g,' ').trim(),plain=raw.replace(/\b1 ?: ?10,?000\b/,' ').replace(/\s+/g,' ').trim();if(UNCLEAR.test(plain))return otherEvent({n:raw});
   const t=plain.replace(/\b(iv push|ivp|iv|io|push|bolus|given)\b/gi,' ').replace(/\s+/g,' ').trim()||raw;
-  const first=/^(\d*\.?\d+ ?(?:g|mg|mcg|meq|ml|units?)) (.+)$/i.exec(t),x=parseDrug(first?`${first[2]} ${first[1]}`:t),bare=!x.q&&/^(.*[a-z]) (\d*\.?\d+)$/i.exec(t);
+  const first=/^(\d*\.?\d+ ?(?:g|mg|mcg|meq|ml|units?)) (.+)$/i.exec(t);if(first&&DOSE.test(first[2]))return otherEvent({n:raw});
+  const x=parseDrug(first?`${first[2]} ${first[1]}`:t),bare=!x.q&&/^(.*[a-z]) (\d*\.?\d+)$/i.exec(t);
   const name=(bare?bare[1]:x.n).toLowerCase(),q=bare?+bare[2]:x.q,mg=bare?q:x.u==='mg'?q:x.u==='g'?q*1000:null;
   if(/^(epi|epinephrine|adrenaline)$/.test(name)&&(mg===1||!q))return{k:'epi'};
   if(/^(amio|amiodarone)$/.test(name)&&(mg===300||mg===150))return{k:'aa',drug:'amio',mg};
@@ -762,15 +877,18 @@ const lidoEvent=x=>({k:'aa',drug:'lido',kg:x.k,wt:weight(),...(x.mg?{lm:x.mg}:{}
 function aaStatus(d,t){
   const drug=d.aa.at(-1)?.drug,o={drug,open:false,btn:'',h:'Amiodarone or lidocaine',s:''};
   if(!drug)return o;
-  const mine=ofDrug(d,drug),n=mine.length,am=drug==='amio',last=mine.at(-1).t,lo=AA[drug].lo,ask=!am&&lidoAsk(d),done=!ask&&(am?n>=2:!lidoDoses(d).length);
+  const mine=ofDrug(d,drug),n=mine.length,am=drug==='amio',last=mine.at(-1).t,lo=AA[drug].lo,ask=!am&&lidoAsk(d),done=!ask&&(am?n>=2:!lidoDoses(d).length),w=weight();
+  /* the last few mg can be out of reach of a usual repeat, and that is not the same as the maximum */
+  const full=done&&(am||Math.min(LTOT,w?3*w:LTOT)-lidoSum(d,w)<10);
   const el=last==null?null:t-last,ago=el==null?'Before you joined':fmt(el)+' ago',open=!done&&(el==null||el>=lo);
   /* a lidocaine dose from before joining has no known size, so it is counted, not measured */
-  o.h=am?`Amiodarone ${sum(mine,'mg')} mg${n>1?' total':''}`:mine.some(x=>x.t==null)?`Lidocaine, ${plural(n,'dose')}${done?', maximum':''}`:`Lidocaine ${allMg(mine)?mine.reduce((a,x)=>a+lidoMg(x),0)+' mg':+mine.reduce((a,x)=>a+lidoKg(x),0).toFixed(2)+' mg/kg'}${done?', maximum':n>1?' total':''}`;
+  o.h=am?`Amiodarone ${sum(mine,'mg')} mg${n>1?' total':''}`:mine.some(x=>x.t==null)?`Lidocaine, ${plural(n,'dose')}${full?', maximum':''}`:`Lidocaine ${allMg(mine)?mine.reduce((a,x)=>a+lidoMg(x),0)+' mg':+mine.reduce((a,x)=>a+lidoKg(x),0).toFixed(2)+' mg/kg'}${full?', maximum':n>1?' total':''}`;
+  if(done&&!full)return{...o,s:`${ago}. No full repeat left`};
   if(done)return{...o,s:!am||n>2?ago:el==null?'Both doses before you joined':`${ago}. Both doses given`};
   if(ask)return{...o,ask,btn:'Enter weight',s:ago+(el==null?'':'. No weight yet')};
   /* amber for the first 5 minutes it is due, then plain again: the rhythm may no longer call for it */
   const hot=open&&(el==null?t-(d.ev.find(e=>e.k==='prior')?.t??t)<5*MIN:el<lo+5*MIN);
-  return{...o,open,hot,btn:am?'150 mg':(x=>x.length>1?'Repeat':`${x[0].mg} mg`)(lidoDoses(d)),s:open?(el==null?'If VF/pVT persists':hot?`${ago}. Due if in VF/pVT`:`${ago}, if in VF/pVT`):`${ago}. Due in ${fmt(lo-Math.floor(el/SEC)*SEC)}`};
+  return{...o,open,hot,g:el==null?null:Math.min(1,whole(el)*MIN/lo),btn:am?'150 mg':(x=>x.length>1?'Repeat':`${x[0].mg} mg`)(lidoDoses(d)),s:open?(el==null?'If VF/pVT persists':hot?`${ago}. Due if in VF/pVT`:`${ago}, if in VF/pVT`):`${ago}. Due in ${fmt(lo-Math.floor(el/SEC)*SEC)}`};
 }
 
 /* ---------- alerts: each has a due time; the tick fires any that fell due since the last tick ---------- */
@@ -778,11 +896,11 @@ function alerts(d){
   const a=[],add=(t,p,say)=>a.push({t,p,say});
   if(d.start==null||d.end!=null)return a;
   const last=d.epi.at(-1)?.t;
-  if(last==null)for(let i=0;i<6;i++)add(d.ep+(3+i*2)*MIN,4,'No epi logged yet.');
+  if(last==null){const s=noEpi(d);add(s+3*MIN,4,'No epi logged yet.');for(let i=0;i<15;i++)add(s+(5+i)*MIN,5,'No epi logged yet.')}
   else if(last>=d.ep){
     add(last+S.set.epi*SEC,4,'Epi due. 1 milligram.');
     for(let i=0;i<15;i++)add(last+(5+i)*MIN,5,'Epi overdue.');
-  }else for(let i=0;i<8;i++)add(Math.max(d.ep,last+S.set.epi*SEC)+i*2*MIN,4,'Epi due. 1 milligram.');
+  }else{add(Math.max(d.ep,last+S.set.epi*SEC),4,'Epi due. 1 milligram.');for(let i=0;i<15;i++)add(d.ep+(5+i)*MIN,5,'Epi overdue.')}
   const x=d.aa.at(-1);
   const aa=aaStatus(d,now());if(x?.t!=null&&aa.btn&&!aa.ask){
     const am=x.drug==='amio';
@@ -865,10 +983,10 @@ function draw(){
   const kg=weight();set('wtBtn',kg?`${kg} kg`:'Weight');$('wtBtn').ariaLabel=kg?`Patient weight ${kg} kg. Change`:'Enter patient weight, optional';
   $('epi').dataset.s=e.s;
   drawVessel(e);edge();
-  set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=a.hot?'open':'';$('aaGo').hidden=!a.btn;$('aaH').parentNode.hidden=!a.drug;$('aa2').classList.toggle('off',!!a.drug);
+  set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=[a.hot&&'open',a.drug&&'one'].filter(Boolean).join(' ');$('aaT').hidden=a.g==null;if(a.g!=null)prop($('aaT').style,'--ag',a.g.toFixed(4));$('aaGo').hidden=!a.btn;$('aaH').parentNode.hidden=!a.drug;$('aa2').classList.toggle('off',!!a.drug);
   $('aaGo').classList.toggle('ask',!!a.ask);if(a.btn){set('aaGo',a.btn);$('aaGo').ariaLabel=a.ask?'Enter patient weight for more lidocaine':a.btn==='Repeat'?'Choose lidocaine repeat dose':`${AA[a.drug].name} ${a.btn} given`}else if(!a.drug){const mg=lidoFirst(weight()).mg;set('liT',`Lidocaine\n${mg} mg`);$('liGo').ariaLabel=`Lidocaine ${mg} mg given`}
-  const o=d.other.at(-1),[oa,ob]=$('otS').children,swap=a.drug==='amio'&&(lidoDoses(d).length||lidoAsk(d))?'Tap here for lidocaine':a.drug==='lido'&&ofDrug(d,'amio').length<2?'Tap here for amiodarone':'';same(oa,o?shortDrug(o.v):swap);same(ob,!o?'':o.t==null?', before you joined':`, ${fmt(t-o.t)} ago`);$('otS').hidden=!o&&!swap;
-  set('undo',undoName());fitRow();return d;
+  const o=d.other.at(-1),[oa,oq,ob]=$('otS').children,[on,od]=o?rowDrug(o.v):['',''],swap=a.drug==='amio'&&(lidoDoses(d).length||lidoAsk(d))?'Tap here for lidocaine':a.drug==='lido'&&ofDrug(d,'amio').length<2?'Tap here for amiodarone':'';const nm=o?on+(od?'':','):swap;if(oa.dataset.v!==nm){oa.dataset.v=nm;rowKey=''}same(oq,od?` ${od},`:'');same(ob,!o?'':o.t==null?' before you joined':` ${fmt(t-o.t)} ago`);$('otS').hidden=!o&&!swap;
+  set('undo',undoText());fitRow();return d;
 }
 /* sheets. The epi clock moves into whichever sheet is on top, a message shows above it, and a sheet nobody touches for a minute closes itself,
    unless a dose is waiting in it to be logged */
@@ -876,21 +994,24 @@ const sheets=[],sheet=()=>sheets.filter(x=>x.open).at(-1),shutAll=()=>[...sheets
 let touched=Date.now();
 const waiting=()=>['dDose','dTnk','dAA'].some(i=>$(i).open)||($('dOther').open&&!!$('oText').value.trim());
 ['pointerdown','keydown','input','scroll'].forEach(k=>addEventListener(k,()=>{touched=Date.now()},{capture:true,passive:true}));
-all('dialog').forEach(x=>{const o=x.showModal.bind(x);x.showModal=()=>{o();touched=Date.now();sheets.push(x);if(!$('run').hidden)draw();else mini()};x.addEventListener('close',()=>{const i=sheets.lastIndexOf(x);if(i>=0)sheets.splice(i,1);if(toastIn===x)toastIn=sheet()||null;place();if(!$('run').hidden)draw();else mini()})});
-/* in a sheet and on the summary the message takes a line of its own, so it never covers a button or the epi clock. One that was already showing
+all('dialog').forEach(x=>{const o=x.showModal.bind(x);x.showModal=()=>{o();x.scrollTop=0;touched=Date.now();sheets.push(x);if(!$('run').hidden)draw();else mini();ends(x)};x.addEventListener('close',()=>{const i=sheets.lastIndexOf(x);if(i>=0)sheets.splice(i,1);if(toastIn===x)toastIn=sheet()||null;place();if(!$('run').hidden)draw();else mini()})});
+/* in a sheet and on the summary the message takes a line of its own, under the title, so it never covers a button or the epi clock. One that was already showing
    stays behind on the main screen, because in another drug's sheet it would read as if it were about that drug */
 let toastIn=null;
 const place=()=>{const t=$('toast'),x=sheet(),h=x&&x===toastIn?x.querySelector('header'):null,act=$('sum').hidden?null:document.querySelector('#sum .act');
-  if(h){if(h.nextElementSibling!==t)h.after(t)}else if(act){if(act.firstElementChild!==t)act.prepend(t)}else if(t.parentNode!==document.body)document.body.append(t)};
+  if(h){if(t.parentNode!==h)h.append(t)}else if(act){if(act.firstElementChild!==t)act.prepend(t)}else if(t.parentNode!==document.body)document.body.append(t)};
+/* a few pixels are left over, because the clock beside it changes width a little with its digits */
+const fitTitle=t=>{t.style.cssText='white-space:nowrap';if(wide(t)*.62<=t.clientWidth)fitTo(t,t.clientWidth-4);else t.style.cssText='font-size:16px;overflow-wrap:anywhere'};
 function mini(e){
-  const x=sheet(),m=$('mini');if(!x||!e||$('run').hidden){m.hidden=true;delete m.dataset.k;const t=x?.querySelector('header h2');if(t)t.style.cssText='';if(m.parentNode!==document.body)document.body.append(m);return}
+  const x=sheet(),m=$('mini');if(!x||!e||$('run').hidden){m.hidden=true;delete m.dataset.k;const t=x?.querySelector('header h2'),k=t&&x.id+t.textContent+S.set.look+innerWidth;if(t&&t.dataset.k!==k){t.dataset.k=k;fitTitle(t)}if(m.parentNode!==document.body)document.body.append(m);return}
   const h=x.querySelector('header'),b=h?.querySelector('[data-x]');if(!h)return;if(m.parentNode!==h)h.insertBefore(m,b);
-  m.hidden=false;m.dataset.s=e.s;set('mini',e.word?'No epi yet':e.s==='late'?`Overdue ${e.big}`:e.s==='due'?`Epi due ${e.big}`:`Epi ${e.big}`);
+  m.hidden=false;m.dataset.s=e.s;set('mini',e.word?(e.join?'No new epi':'No epi yet'):e.s==='late'?`Overdue ${e.big}`:e.s==='due'?`Epi due ${e.big}`:`Epi ${e.big}`);
   /* the title gives up a little size to stay on one line beside the clock; a long one wraps */
-  const t=h.querySelector('h2'),key=t.textContent+m.textContent.replace(/\d/g,'0')+S.set.look+innerWidth;if(rowKey&&m.dataset.k===key)return;m.dataset.k=key;t.style.cssText='white-space:nowrap';if(wide(t)*.62<=t.clientWidth)fitTo(t,t.clientWidth);else t.style.cssText='font-size:16px;overflow-wrap:anywhere';
+  const t=h.querySelector('h2'),key=x.id+t.textContent+m.textContent.replace(/\d/g,'0')+S.set.look+innerWidth;if(rowKey&&m.dataset.k===key)return;m.dataset.k=key;delete t.dataset.k;fitTitle(t);
 }
 $('mini').onclick=shutAll;
 /* a dose that was typed but never logged is not dropped in silence, however the sheet was closed */
+const ends=x=>{x.classList.toggle('up',x.scrollTop>4);x.classList.toggle('more',x.scrollHeight-x.scrollTop-x.clientHeight>8)};all('dialog').forEach(x=>x.addEventListener('scroll',()=>ends(x),{passive:true}));
 $('dOther').addEventListener('close',()=>{const v=$('oText').value.trim();$('oText').value='';if(v)toast(`Not logged: ${v}`,false,8000)});
 $('dDose').addEventListener('close',()=>{const q=num($('dsQ').value),u=$('dsU').value;if(dose&&!dose.sent&&q&&(q!==dose.q0||u!==dose.u0))toast(dose.id?'Change not saved':`Not logged: ${drugText({n:dose.n,q,u})}`,false,8000)});
 $('dAdd').addEventListener('close',()=>{if(!addOk&&($('addX').value.trim()||$('addT').value))toast('Dose not added',false,6000)});
@@ -901,6 +1022,9 @@ function undoName(){
   const n=parseDrug(e.v).n,x={'Sodium bicarbonate':'bicarb','Magnesium sulfate':'mag','Calcium chloride':'calcium','Calcium gluconate':'calcium','Dextrose 50%':'dextrose'}[n]||(/^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n);
   return x.length<14?`Undo ${x}`:'Undo last drug';
 }
+/* a name too long for its button gives way to "Undo last drug". Measured once for each name, theme and screen */
+let undoKey='',undoTx='';
+const undoText=()=>{const t=undoName(),k=[t,S.set.look,innerWidth].join();if(k!==undoKey){undoTx=t;const u=$('undo');if(t.length>14&&u.clientWidth){set('undo',t);u.style.fontSize='';const c=getComputedStyle(u);if(wide(u)>u.clientWidth-Math.max(8,parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)))undoTx='Undo last drug'}undoKey=k}return undoTx};
 /* the same drug given twice reads as one line with a count */
 const tally=a=>[...new Set(a)].map(v=>{const n=a.filter(x=>x===v).length;return v+(n>1?` ×${n}`:'')}).join(', ');
 const label=(e,c)=>({start:'Code started',prior:`Before I joined: ${plural((e.epis||0)+(c.est||0),'epi dose')}${e.aa?', '+{amio1:'amiodarone 300 mg',amio2:'amiodarone 300 and 150 mg',lido1:'lidocaine ×1',lido2:'lidocaine ×2'}[e.aa]:''}${e.others?.length?', '+tally(e.others):''}`,
@@ -918,7 +1042,7 @@ function given(d){
   const out=[],n=d.epiPrior+d.epi.length,iv=d.epi.slice(1).map((e,i)=>[d.epi[i].t,e.t]).filter(([a,b])=>!d.gaps.some(([x])=>x>=a&&x<=b)&&(d.end==null||b<=d.end)).map(([a,b])=>b-a);
   if(n){
     const at=[d.epiPrior?`${plural(d.epiPrior,'dose')} before you joined`:'',d.epi.map(e=>(e.est?'about ':'')+hm(e.t)).join(', ')].filter(Boolean).join(', ');
-    const more=[d.epiPrior||d.epi[0]?.est?'':`first dose ${fmt(d.epi[0].t-d.start)} after the start`,iv.length?`average ${fmt(iv.reduce((a,b)=>a+b)/iv.length)} apart`:''].filter(Boolean).join(', ');
+    const more=[d.epiPrior||d.epi[0]?.est?'':`first dose after ${fmt(d.epi[0].t-d.start)}`,iv.length?`average ${fmt(iv.reduce((a,b)=>a+b)/iv.length)} apart`:''].filter(Boolean).join(', ');
     out.push({d:'epi',name:'Epinephrine',total:`${n} mg`,at,more:more&&more[0].toUpperCase()+more.slice(1)});
   }
   [...new Set(d.aa.map(x=>x.drug))].forEach(k=>{
@@ -949,7 +1073,7 @@ function tick(){
     const hit=alerts(d).filter(a=>a.t>lastTick&&a.t<=t).sort((a,b)=>b.p-a.p||b.t-a.t);
     if(hit.length)sound([...new Set(hit.slice(0,2).map(h=>h.say))].join(' '));
   }
-  lastTick=t;
+  lastTick=t;const top=sheet();if(top)ends(top);
   if($('run').hidden)return;
   if(sheets.length&&!waiting()&&Date.now()-touched>MIN)shutAll();
   if(S.set.sound!=='off'&&!audible()&&!document.hidden&&Date.now()-acTry>3000)wakeAudio();
@@ -1077,7 +1201,7 @@ function drawChips(){
   if(cur==='amio'&&lidoAsk(d))o.push(['Lidocaine','Enter weight',openWt,openWt]);
   if(cur==='lido'&&am<2){const mg=am?150:300,go=()=>log({k:'aa',drug:'amio',mg});o.push(['Amiodarone',`${mg} mg`,go,go])}
   o.sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base',numeric:true}));
-  $('oList').replaceChildren(...o.map(([n,q,go,edit])=>{const w=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');
+  $('oList').replaceChildren(...o.map(([n,q,go,edit])=>{const w=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');if(/^(Lidocaine|Amiodarone)$/.test(n))w.className='aa';
     a.className='nm';a.textContent=n;b.className='ds'+(!q?' no':/^[\d.]+ /.test(q)?' ed':'');b.textContent=q||'Dose';b.ariaLabel=q?`${n}, ${q}. Change dose`:`${n}, enter a dose`;
     const pick=f=>()=>{$('oText').value='';$('dOther').close();f()};a.onclick=pick(go);b.onclick=pick(edit);w.append(a,b);return w}));
 }
@@ -1161,20 +1285,26 @@ function drawPast(){
 $('pastBtn').onclick=()=>{$('toast').hidden=true;drawPast();$('dPast').showModal()};
 $('pastAll').onclick=()=>ask('Delete all past codes?',"This can't be undone.",'Delete all',()=>{saveH([]);drawPast()});
 
-/* missed dose, added on the summary page */
+/* missed dose, added on the summary page. Doses given after the pulse came back count too, for up to 6 hours */
 let addOk=false;
+const addEnd=d=>Math.max(d.end,Math.min(now(),d.end+6*HOUR));
+/* the clock time is matched to the day of the code, and to the next day when it ran past midnight. An afternoon time typed the 12-hour way
+   is understood when only that one fits */
+const addAt=()=>{const d=derive(),m=/^(\d{1,2}):(\d\d)$/.exec($('addT').value);if(!m||+m[1]>23||+m[2]>59)return null;
+  return[[0,0],[1,0],[0,12],[1,12],...(+m[1]===12?[[0,-12],[1,-12]]:[])].filter(([,h])=>+m[1]+h<24).map(([n,h])=>{const c=new Date(d.start);c.setDate(c.getDate()+n);c.setHours(+m[1]+h,+m[2],0,0);return+c}).find(c=>c>=d.start-d.start%MIN&&c<=addEnd(d))??null};
+/* the colon adds itself */
+$('addT').oninput=()=>{const q=$('addT').value.replace(/\D/g,'').slice(0,4),v=q.length>2?q.slice(0,-2)+':'+q.slice(-2):q;if($('addT').value!==v)$('addT').value=v;$('addE').hidden=true};
+$('addT').onchange=()=>{const t=addAt();if(t!=null)$('addT').value=hm(t)};
+$('addT').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addGo').click()}};
 $('addBtn').onclick=()=>{
   const d=derive(),w=weight(),o=[['epi','Epinephrine 1 mg'],['a300','Amiodarone 300 mg'],['a150','Amiodarone 150 mg'],...[1,.5,.75].map(k=>['l'+k,w?`Lidocaine ${k} mg/kg (${lidoSize(k,w).mg} mg)`:`Lidocaine ${LCAP*k} mg`]),...S.set.others.map((v,i)=>['o'+i,parseDrug(v).n]),['x','Something else']];
-  $('addD').replaceChildren(...o.map(([v,t])=>new Option(t,v)));$('addXL').hidden=$('addQL').hidden=$('addK').hidden=true;$('addX').value='';$('addT').value='';$('addE').hidden=true;addOk=false;$('dAdd').showModal();
+  $('addD').replaceChildren(...o.map(([v,t])=>new Option(t,v)));$('addXL').hidden=$('addQL').hidden=$('addK').hidden=true;$('addX').value='';$('addT').value='';set('addTL',`Time given (${hm(d.start)} to ${hm(addEnd(d))})`);$('addE').hidden=true;addOk=false;$('dAdd').showModal();
 };
 $('addD').onchange=e=>{const v=e.target.value,o=v[0]==='o';$('addXL').hidden=v!=='x';$('addQL').hidden=!o;$('addK').hidden=true;if(o){const x=parseDrug(S.set.others[+v.slice(1)]),tnk=isTnk(x.n)&&!x.q;$('addK').hidden=!tnk;$('addQ').value=x.q||(tnk&&tnkRow(weight())?.[1])||'';$('addU').value=x.u||UNIT[x.n]||'mg'}};
 $('addGo').onclick=()=>{
-  /* doses given after the pulse came back count too, for up to 6 hours */
-  const d=derive(),hi=Math.max(d.end,Math.min(now(),d.end+6*HOUR)),bad=m=>{set('addE',m);$('addE').hidden=false},v=$('addD').value,x=$('addX').value.trim(),m=/^(\d\d):(\d\d)/.exec($('addT').value);
+  const d=derive(),bad=m=>{set('addE',m);$('addE').hidden=false},v=$('addD').value,x=$('addX').value.trim(),at=addAt();
   if(v==='x'&&!x)return bad('Enter the drug and dose.');
-  /* the clock time is matched to the day of the code, and to the next day when it ran past midnight */
-  const at=m&&[0,1].map(n=>{const c=new Date(d.start);c.setDate(c.getDate()+n);c.setHours(+m[1],+m[2],0,0);return+c}).find(c=>c>=d.start-d.start%MIN&&c<=hi);
-  if(!at)return bad(`Enter a time from ${hm(d.start)} to ${hm(hi)}.`);
+  if(at==null)return bad(`Enter a time from ${hm(d.start)} to ${hm(addEnd(d))}.`);
   const e=v==='epi'?{k:'epi'}:v[0]==='a'?{k:'aa',drug:'amio',mg:+v.slice(1)}:v[0]==='l'?lidoEvent(lidoPick(+v.slice(1),weight())):v==='x'?typedEvent(x):otherEvent({n:parseDrug(S.set.others[+v.slice(1)]).n,q:num($('addQ').value),u:$('addU').value});
   S.ev.push({id:S.seq++,t:Math.max(at,d.start),...e,man:1});save();tick();addOk=true;$('dAdd').close();
 };
@@ -1200,8 +1330,8 @@ const J={start:3,epis:null,last:1},JO=new Map(),JL=[['start','Minutes since star
 $('joinF').replaceChildren(...JL.map(([k,l,lo,hi])=>{const w=document.createElement('div');w.className='line';w.id='j-'+k;
   const s=document.createElement('span'),b=document.createElement('div'),m=document.createElement('button'),o=document.createElement('input'),p=document.createElement('button');
   s.textContent=l;b.className='step';o.className='num';o.id='jo-'+k;o.inputMode='numeric';o.autocomplete='off';o.maxLength=2;o.ariaLabel=l;m.textContent='−';p.textContent='+';m.ariaLabel='Less: '+l;p.ariaLabel='More: '+l;
-  const mv=x=>{J[k]=J[k]==null?Math.max(0,x):Math.max(lo,Math.min(hi,J[k]+x));J.last=Math.min(J.last,J.start);drawJoin()};hold(m,()=>mv(-1));hold(p,()=>mv(1));o.onfocus=()=>o.select();o.onchange=()=>{const v=parseInt(o.value,10);J[k]=v>=lo?Math.min(hi,v):J[k];J.last=Math.min(J.last,J.start);drawJoin()};o.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();o.blur()}};b.append(m,o,p);w.append(s,b);return w}));
-const drawJoin=()=>{JL.forEach(([k])=>{$('jo-'+k).value=J[k]==null?'':String(J[k])});$('jo-epis').placeholder='?';$('j-last').hidden=!J.epis;if(J.epis!=null){$('joinE').hidden=true;$('j-epis').classList.remove('ask')}};
+  const mv=x=>{J[k]=J[k]==null?Math.max(0,x):Math.max(lo,Math.min(hi,J[k]+x));J.last=Math.min(J.last,J.start);drawJoin()};hold(m,()=>mv(-1));hold(p,()=>mv(1));o.onfocus=()=>o.select();o.oninput=()=>{const v=parseInt(o.value,10);if(k==='epis'&&v>=lo){J.epis=Math.min(hi,v);drawJoin(o)}};o.onchange=()=>{const v=parseInt(o.value,10);J[k]=v>=lo?Math.min(hi,v):J[k];J.last=Math.min(J.last,J.start);drawJoin()};o.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();o.blur()}};b.append(m,o,p);w.append(s,b);return w}));
+const drawJoin=typing=>{JL.forEach(([k])=>{const o=$('jo-'+k);if(o!==typing)o.value=J[k]==null?'':String(J[k])});$('jo-epis').placeholder='?';$('j-last').hidden=!J.epis;if(J.epis!=null){$('joinE').hidden=true;$('j-epis').classList.remove('ask')}};
 const drawJO=()=>{const n=[...JO.values()].reduce((a,b)=>a+b,0);set('jSum','Other drugs so far'+(n?`: ${plural(n,'dose')}`:''));$('jClr').hidden=!n;
   $('jDrugs').replaceChildren(...S.set.others.map(v=>{const b=document.createElement('button'),c=JO.get(v)||0;b.textContent=v+(c>1?` ×${c}`:'');b.setAttribute('aria-pressed',c>0);
     b.onclick=()=>{JO.set(v,isTnk(parseDrug(v).n)?+!c:Math.min(9,c+1));drawJO()};return b}))};
@@ -1216,7 +1346,7 @@ $('joinGo').onclick=()=>{document.activeElement?.blur?.();
   S.ev.push({id:S.seq++,k:'prior',t,epis:Math.max(0,J.epis-1),aa,...(others.length?{others}:{}),join:1});
   save();tick()};
 
-all('.looks button').forEach(b=>b.onclick=()=>{S.set.look=b.dataset.l;setLook(S.set.look);saveSet()});
+all('.looks button').forEach(b=>b.onclick=()=>{if($('dTip').open){$('dTip').close();S.set.seen=1}S.set.look=b.dataset.l;setLook(S.set.look);saveSet()});
 
 /* settings */
 const NOTE=$('sNote').textContent.replace('auto-lock',IOS?'Auto-Lock':/Android/.test(navigator.userAgent)?'Screen timeout':'Auto-Lock or Screen timeout');
@@ -1244,7 +1374,7 @@ $('save').hidden=$('save2').hidden=false;
 $('save').onclick=$('save2').onclick=()=>{const D=new Date(derive().start),p=n=>String(n).padStart(2,'0'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download=`code-med-summary-${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}-${p(D.getHours())}${p(D.getMinutes())}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 
 /* version and the short guide. The guide opens by itself only on a phone that has never used the app, and Start still works behind it */
-set('ver','Version 1.8, December 30, 2026');
+set('ver','Version 2.1, December 30, 2026');
 all('.tips').forEach(x=>x.innerHTML=["<b>Start</b> gives one beep. If you don't hear it, turn up the volume.","Tap each drug as it's given. The large clock counts from the last epi.",'If the clock area turns amber with a beep, epi is due. Red means it has been 5 minutes, with a beep every minute.','If only the amiodarone or lidocaine button turns amber, that dose is due if the patient is still in VF/pVT.','Keep the app on screen. Alerts can stop if you switch apps, and they stop if the phone locks.'].map(t=>`<li>${t}</li>`).join(''));
 $('tipOk').onclick=()=>{$('dTip').close();S.set.seen=1;save()};$('tipPrac').onclick=()=>$('pracBtn').click();
 let noTip=false;const guide=()=>{if(noTip||S.set.seen||S.ev.length||hasPast||sheet()||$('dTip').open)return;$('dTip').show();fitStart();document.activeElement?.blur?.()};$('dTip').addEventListener('close',fitStart);
