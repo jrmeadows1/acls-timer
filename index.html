@@ -376,7 +376,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 .L-prec dialog h2{font-weight:600}
 @media (min-height:760px) and (max-width:559px){.L-prec .rest{padding-top:14px}}
 @media (max-width:345px){.L-prec .rest{padding-inline:20px}.L-prec .rest #aa2 button{gap:9px;padding-inline:11px 5px}.L-prec .rest>div button{font-size:15.5px}#wt{width:86px!important;padding-inline:4px}#dWt .line{gap:9px}}
-@media (min-width:700px),(min-width:560px) and (max-height:460px){.L-prec .rest{border-left:1px solid var(--line)}.L-prec #start nav{display:grid;justify-content:center;gap:0 34px;padding-top:6px}.L-prec #start nav button,.L-prec #start nav #instBtn{width:auto;box-shadow:none;white-space:nowrap;gap:10px}.L-prec #sum #sumT{font-size:clamp(56px,10vw,120px)}.L-prec #given{border-top:0}}
+@media (min-width:700px),(min-width:560px) and (max-height:460px){.L-prec .rest{border-left:1px solid var(--line)}.L-prec #start nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px;padding-top:6px}.L-prec #start nav button,.L-prec #start nav #instBtn{width:auto;box-shadow:none;white-space:nowrap;gap:10px}.L-prec #sum #sumT{font-size:clamp(56px,10vw,120px)}.L-prec #given{border-top:0}}
 /* messages would cover the words in these two, so they sit over the drawing instead */
 :root.L-prec body.msg>#toast,:root.L-prec body.msg>#snd{top:var(--msg)}
 /* ---------- tube and cart: the next epi dose rides a pneumatic tube, and drops into the epi drawer of a steel crash cart as it comes due.
@@ -1259,17 +1259,25 @@ function drawInst(){
   const last='Open the timer from its new icon once while you still have signal.',ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
   $('instS').innerHTML=ios||and?ol([...PRE,...(ios?I:A),last]):`<p>On your phone, open <b>${SITE.slice(8,-1)}</b>, then follow the steps for your phone.</p><h3>Android</h3>${ol([...A,last])}<h3>iPhone</h3>${ol([...I,last])}`;
 }
+/* the phone's own share menu, with a link that opens on the install steps. Where there is no menu, or the page is not allowed to open it, the link is copied */
+const SHARE={title:'Adult ACLS Medication Timer',url:SITE+'?install'},canShare=()=>{try{return!!navigator.share&&(!navigator.canShare||navigator.canShare(SHARE))}catch{return false}};
+const shareLink=async()=>{
+  if(canShare())try{await navigator.share(SHARE);return}catch(e){if(e?.name==='AbortError'||e?.name==='InvalidStateError')return}
+  $('dInst').close();try{await navigator.clipboard.writeText(SHARE.url);toast('Link copied',false)}catch{toast(SITE.slice(8,-1),false,15000)}
+};
 $('instBtn').onclick=()=>{drawInst();$('dInst').showModal()};
-/* one-tap install where the browser offers it (Android), steps everywhere else, and nothing once it is installed */
+/* one-tap install where the browser offers it (Android), and steps everywhere else. Once it is installed, the same button shares the app */
 {
   let ask=null;const PHONE=IOS||/Android/.test(navigator.userAgent),inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  const show=()=>{$('instBtn').hidden=inApp();$('instGo').hidden=!ask;$('instS').hidden=!!ask&&PHONE;$('instGo').textContent=PHONE?'Install':'Install on this computer'};
+  const share=()=>{const b=$('instBtn');b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IOS?'M12 15V3.500M7.500 8L12 3.500 16.500 8M8 11.500H5.500v9h13v-9H16':'M8.300 10.700l7.400-4.300M8.300 13.300l7.400 4.300'}"/>${IOS?'':'<circle cx="6" cy="12" r="2.600"/><circle cx="18" cy="5" r="2.600"/><circle cx="18" cy="19" r="2.600"/>'}</svg>Share this app`;b.onclick=shareLink};
+  if(inApp())share();
+  const show=()=>{$('instGo').hidden=!ask;$('instS').hidden=!!ask&&PHONE;$('instGo').textContent=PHONE?'Install':'Install on this computer'};
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});
   addEventListener('appinstalled',()=>{ask=null;noTip=true;show();$('dInst').close();toast('Installed. Open it from your home screen',false,12000)});
   $('instGo').onclick=async()=>{const e=ask;if(!e)return;e.prompt();try{await e.userChoice}catch{}ask=null;show()};
   show();if(!inApp()&&new URLSearchParams(location.search).has('install')){history.replaceState(null,'',location.pathname);drawInst();if(!load()?.ev?.length)$('dInst').showModal()}
 }
-$('instC').onclick=async()=>{$('dInst').close();try{await navigator.clipboard.writeText(SITE);toast('Link copied',false)}catch{toast(SITE.slice(8),false,15000)}};
+if(canShare())set('instC','Share link');$('instC').onclick=shareLink;
 
 /* past codes open on the same summary page, so times, missed doses and copying all work there */
 function drawPast(){
@@ -1374,7 +1382,7 @@ $('save').hidden=$('save2').hidden=false;
 $('save').onclick=$('save2').onclick=()=>{const D=new Date(derive().start),p=n=>String(n).padStart(2,'0'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download=`code-med-summary-${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}-${p(D.getHours())}${p(D.getMinutes())}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 
 /* version and the short guide. The guide opens by itself only on a phone that has never used the app, and Start still works behind it */
-set('ver','Version 2.1, December 30, 2026');
+set('ver','Version 2.2, December 30, 2026');
 all('.tips').forEach(x=>x.innerHTML=["<b>Start</b> gives one beep. If you don't hear it, turn up the volume.","Tap each drug as it's given. The large clock counts from the last epi.",'If the clock area turns amber with a beep, epi is due. Red means it has been 5 minutes, with a beep every minute.','If only the amiodarone or lidocaine button turns amber, that dose is due if the patient is still in VF/pVT.','Keep the app on screen. Alerts can stop if you switch apps, and they stop if the phone locks.'].map(t=>`<li>${t}</li>`).join(''));
 $('tipOk').onclick=()=>{$('dTip').close();S.set.seen=1;save()};$('tipPrac').onclick=()=>$('pracBtn').click();
 let noTip=false;const guide=()=>{if(noTip||S.set.seen||S.ev.length||hasPast||sheet()||$('dTip').open)return;$('dTip').show();fitStart();document.activeElement?.blur?.()};$('dTip').addEventListener('close',fitStart);

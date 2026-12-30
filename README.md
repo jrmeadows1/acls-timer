@@ -4,7 +4,7 @@ A one-screen timer for medications during an adult cardiac arrest. It counts fro
 
 **Open or install it:** https://jrmeadows1.github.io/acls-timer/?install
 
-Once installed, it works with no signal.
+Once installed, it works with no signal. To pass it on, tap **Share this app** on the start screen.
 
 ## Using it
 
