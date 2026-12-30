@@ -11,8 +11,9 @@ Once installed, it works with no signal.
 - New to it? Try **Practice at 6× speed** on the start screen first.
 - **Start** gives one beep. If you don't hear it, turn up the volume.
 - Tap each drug as it's given. **Undo** takes back the last entry, and **Restore** puts it back if you tap it within 20 seconds.
-- A beep and amber mean epi is due. Red means it's overdue.
-- Keep the app open. Alerts stop if the phone locks.
+- If the clock area turns amber with a beep, epi is due. Red means it has been 5 minutes, with a beep every minute.
+- If only the amiodarone or lidocaine button turns amber, that dose is due if the patient is still in VF/pVT.
+- Keep the app on screen. Alerts can stop if you switch apps, and they stop if the phone locks.
 - If the pulse returns or the code stops, tap **End / ROSC**. Drugs given afterward can still be added, and **Resume code** starts the clocks again.
 
 ## Good to know

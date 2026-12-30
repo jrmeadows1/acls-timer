@@ -353,7 +353,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 .L-prec #otGo i{background:none;width:26px;margin-right:-2px}.L-prec #otGo svg{width:26px;height:26px;stroke-width:2}
 /* start: one dark panel is the button */
 .L-prec #start{--field:var(--panel);--on:#fff}.L-prec #start h1{left:20px}
-.L-prec #start .lbl{position:absolute;inset:0;display:flex}.L-prec #start .lbl #go{flex:1;width:100%;height:auto;display:flex;align-items:flex-end;padding:0 20px calc(40cqh + 24px);border-radius:0;box-shadow:none;background:none;color:var(--on);font-weight:500;line-height:1;letter-spacing:-.02em;text-indent:-.05em;outline-offset:-6px}
+.L-prec #start .lbl{position:absolute;inset:0;display:flex}.L-prec #start .lbl #go{flex:1;width:100%;height:auto;display:flex;align-items:flex-end;padding:0 20px max(40cqh + 24px,var(--tip,0px) + 16px);border-radius:0;box-shadow:none;background:none;color:var(--on);font-weight:500;line-height:1;letter-spacing:-.02em;text-indent:-.05em;outline-offset:-6px}
 .L-prec #start .rul{position:absolute;left:20px;right:20px;top:60cqh;padding:0;--tk:#5d697b}.L-prec #start .rul :is(.dn,.nw){display:none}.L-prec #start .rul .rb{height:clamp(22px,9cqh,44px)}
 .L-prec #start nav{display:block;align-self:stretch;margin:0 -20px;padding:4px 20px 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -100vmax)}
 .L-prec #start nav button,.L-prec #start nav #instBtn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:clamp(46px,7.2svh,58px);margin:0;padding:0;border-radius:0;box-shadow:inset 0 -1px 0 var(--line);color:var(--ink);font-size:18px;font-weight:600;text-align:left}.L-prec #start nav #instBtn{flex-direction:row-reverse}.L-prec #start nav button:last-child,.L-prec #start nav #instBtn:last-child{box-shadow:none}
@@ -487,7 +487,8 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
   <details><summary>How doses are timed</summary>
     <p><b>Epinephrine</b>1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you. A dose logged less than 2:30 after the last one is marked early. The other timed drugs also get 30 seconds of leeway.</p>
     <p><b>Amiodarone</b>300 mg, then 150 mg, for VF/pVT that persists after shocks. AHA prints no time between doses, so the 3 minutes used here is from the Red Cross card.</p>
-    <p><b>Lidocaine</b>100 mg, then 50 mg. With no weight, the one-tap doses stop at 200 mg, which is already 3 mg/kg for a 67 kg patient. If you enter a weight at the top of the screen, 1 mg/kg, then 0.5 to 0.75 mg/kg, rounded to the nearest 5 mg, up to 3 mg/kg or 300 mg in all. No dose is over 100 mg. The 100 and 50 mg doses, the rounding, the 100 mg cap and the 200 mg stop are local choices, not from AHA, whose first-dose range is 1 to 1.5 mg/kg. The 5-minute repeat and 3 mg/kg total are from the Red Cross card. The FDA label sets the same 3 mg/kg limit, and no more than 300 mg an hour. Rounding can take the total up to 5% past that. Doses from before you joined count at the top of the usual range: 1.5 mg/kg for the first and 0.75 mg/kg for the second, or 100 and 75 mg with no weight.</p>
+    <p><b>Lidocaine</b>With no weight: 100 mg, then 50 mg, stopping at 200 mg. With a weight: 1 mg/kg, then 0.5 to 0.75 mg/kg, up to 3 mg/kg or 300 mg in all. Repeats are 5 minutes apart, and no one-tap dose is over 100 mg.</p>
+    <p>The 5-minute repeat and both limits are in the FDA label. AHA's first dose is 1 to 1.5 mg/kg. The fixed doses, 100 mg cap and 200 mg stop are local choices. Rounding to 5 mg can pass 3 mg/kg by up to 5%. Doses given before you joined count at the high end of the range.</p>
     <p><b>Switching antiarrhythmics</b>AHA lists amiodarone or lidocaine, not both. If the team switches after the first dose, log the other one from Other drugs.</p>
     <p><b>Atropine</b>1 mg, up to 3 mg in total, from the AHA bradycardia algorithm. It isn't part of the AHA cardiac arrest algorithm.</p>
     <p><b>Tenecteplase</b>One dose by weight, from 30 mg under 60 kg to 50 mg at 90 kg or more. These are the STEMI doses, also used for suspected PE in cardiac arrest. Stroke doses are lower.</p>
@@ -677,7 +678,9 @@ function fitNum(e){
 }
 /* the same for the start screen */
 function fitStart(){
-  const go=$('go'),L=S.set.look;if(!go.clientWidth)return;const c=getComputedStyle(go),h=go.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
+  const go=$('go'),L=S.set.look;if(!go.clientWidth)return;
+  /* how much of the button the first-time guide covers */
+  const tip=$('dTip');go.style.setProperty('--tip',(tip.open?Math.max(0,Math.round(go.getBoundingClientRect().bottom+scrollY-innerHeight+tip.offsetHeight)):0)+'px');const c=getComputedStyle(go),h=go.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
   fitPx(go,go.clientWidth*(L==='vial'?.74:.72),h*(L==='cake'?.62:.74),L==='cake'?132:150);
   const t=document.querySelector('#start .band');if(t.clientWidth)fitPx(t,t.clientWidth*.9,t.clientHeight*.62,26);
 }
@@ -1241,10 +1244,10 @@ $('save').hidden=$('save2').hidden=false;
 $('save').onclick=$('save2').onclick=()=>{const D=new Date(derive().start),p=n=>String(n).padStart(2,'0'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download=`code-med-summary-${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}-${p(D.getHours())}${p(D.getMinutes())}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 
 /* version and the short guide. The guide opens by itself only on a phone that has never used the app, and Start still works behind it */
-set('ver','Version 1.7, December 30, 2026');
-all('.tips').forEach(x=>x.innerHTML=["<b>Start</b> gives one beep. If you don't hear it, turn up the volume.","Tap each drug as it's given. The clock counts from the last epi.",'A beep and amber mean epi is due. Red means overdue, with a beep every minute.','Keep the app open. Alerts stop if the phone locks.'].map(t=>`<li>${t}</li>`).join(''));
+set('ver','Version 1.8, December 30, 2026');
+all('.tips').forEach(x=>x.innerHTML=["<b>Start</b> gives one beep. If you don't hear it, turn up the volume.","Tap each drug as it's given. The large clock counts from the last epi.",'If the clock area turns amber with a beep, epi is due. Red means it has been 5 minutes, with a beep every minute.','If only the amiodarone or lidocaine button turns amber, that dose is due if the patient is still in VF/pVT.','Keep the app on screen. Alerts can stop if you switch apps, and they stop if the phone locks.'].map(t=>`<li>${t}</li>`).join(''));
 $('tipOk').onclick=()=>{$('dTip').close();S.set.seen=1;save()};$('tipPrac').onclick=()=>$('pracBtn').click();
-let noTip=false;const guide=()=>{if(noTip||S.set.seen||S.ev.length||hasPast||sheet()||$('dTip').open)return;$('dTip').show();document.activeElement?.blur?.()};
+let noTip=false;const guide=()=>{if(noTip||S.set.seen||S.ev.length||hasPast||sheet()||$('dTip').open)return;$('dTip').show();fitStart();document.activeElement?.blur?.()};$('dTip').addEventListener('close',fitStart);
 $('dInst').addEventListener('close',guide);
 
 /* a back-swipe must not close the app in the middle of a code. The first one closes an open sheet or gives a warning, and a second one leaves */
