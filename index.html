@@ -11,6 +11,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ACLS Timer">
 <meta name="robots" content="noindex">
+<meta name="description" content="Shows when epi is due and logs each drug given during an adult code. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adult ACLS Medication Timer">
+<meta property="og:description" content="Shows when epi is due and logs each drug given during an adult code. Works offline.">
+<meta property="og:url" content="https://jrmeadows1.github.io/acls-timer/">
+<meta property="og:image" content="https://jrmeadows1.github.io/acls-timer/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing vial filling with purple liquid, with a clock counting from the last epinephrine dose">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="only dark">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#121826);--ink:light-dark(#10182b,#f1f4fa);--mute:light-dark(#5a657b,#a3aec4);--line:light-dark(#e6e9f0,#273149);
@@ -101,16 +112,18 @@ input,select,textarea{min-height:50px;border:1.5px solid light-dark(#b9c1d1,#465
 .line>:last-child{width:178px;flex:none}
 .step{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:22px;font-weight:700}.step button{padding:0;font-size:24px}
 #oList{gap:0}#oList div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
-#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin:-8px 0 4px}#oList{margin-bottom:12px}#oList .ds{flex:none;min-width:96px;min-height:48px;padding:0 12px;border:6px solid transparent;background-clip:padding-box;margin-right:-6px}#oList .ds.no{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mute)}
+#oList .nm{flex:1;background:none;color:var(--ink);border-radius:0;text-align:left;padding:6px 0;min-height:48px;font-weight:600}#dOther{max-height:95dvh;padding-bottom:16px}#dOther .note{margin:-8px 0 4px}#oList{margin-bottom:12px}#oList .ds{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;min-width:106px;min-height:48px;padding:0 12px;border:6px solid transparent;margin-right:-6px;background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}#oList .ds.no{color:var(--mute)}
+#oList .nm{display:flex;align-items:center;gap:10px}#oList .nm::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(var(--act) 0 0) center/14px 2.6px no-repeat,linear-gradient(var(--act) 0 0) center/2.6px 14px no-repeat,var(--tint)}
+#oList .ds.ed::after{content:"";flex:none;width:15px;height:15px;background:var(--mute);-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}#oList{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.200-5L16 4.200a1.700 1.700 0 0 1 2.400 0l1.400 1.400a1.700 1.700 0 0 1 0 2.400L9 18.800zM13.500 6.700l3.800 3.800'/%3E%3C/svg%3E")}
 .dose{display:grid;grid-template-columns:56px minmax(0,1fr) 92px 56px;gap:8px;margin:4px 0 12px}.dose button{padding:0;font-size:28px;min-height:60px}.dose input{font-size:32px;font-weight:700;text-align:center;min-height:60px;padding:4px}.dose select{min-height:60px;font-size:19px;font-weight:600;padding:4px 8px}
 @media(max-width:374px){.dose{grid-template-columns:44px minmax(0,1fr) 80px 44px;gap:6px}.dose select{font-size:17px;padding:4px}}
-@media (max-height:560px){#start nav button{min-height:44px}}#start nav #instBtn{justify-self:center;display:flex;align-items:center;gap:9px;margin:6px 0 7px;padding:6px 20px 6px 16px;min-height:44px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 60%,transparent);font-size:17px}#start nav #instBtn[hidden]{display:none}#instBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media (min-width:700px){#start nav #instBtn{margin:0;align-self:center}}@media (max-height:560px){#start nav #instBtn{margin:0 0 4px}}#dInstH{outline:0}#instGo{margin-top:16px}#instS{margin:12px 0 0;padding-left:24px;display:grid;gap:10px;font-size:17px}#instS b{font-weight:700}.btn{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:999px;font-weight:650;padding:8px 18px}.L-vial .btn{border-radius:14px}.L-cake .btn{border-radius:22px}
+@media (max-height:560px){#start nav button{min-height:44px}}#start nav #instBtn{justify-self:center;display:flex;align-items:center;gap:9px;margin:6px 0 7px;padding:6px 20px 6px 16px;min-height:44px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 60%,transparent);font-size:17px}#start nav #instBtn[hidden]{display:none}#instBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@media (min-width:700px){#start nav #instBtn{margin:0;align-self:center}}@media (max-height:560px){#start nav #instBtn{margin:0 0 4px}}#dInstH{outline:0}#instGo{margin-top:16px}#instS{margin:12px 0 0;font-size:17px}#instS ol{padding-left:24px;display:grid;gap:10px}#instS h3{margin:16px 0 6px;font-size:18px}#instS b{font-weight:700}.btn{display:grid;place-items:center;text-align:center;text-decoration:none;border-radius:999px;font-weight:650;padding:8px 18px}.L-vial .btn{border-radius:14px}.L-cake .btn{border-radius:22px}
 #tnkB button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding-inline:20px;font-size:18px}#tnkB b{font-size:20px}#tnkN{margin-bottom:12px}#tnkN.bad,#dsN{color:light-dark(#b3172c,#ff9dab);font-weight:600;margin-bottom:12px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 #log,#past{list-style:none;margin:0 0 16px}
-#past button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:12px 0}#past small{grid-column:1/-1;font-size:15px;font-weight:500;color:var(--mute)}
+#past li{display:flex;border-bottom:1px solid var(--line)}#past .rm{flex:none;width:48px;margin-right:-10px;padding:0;display:grid;place-items:center;background:none;color:var(--mute)}#past .rm svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#past .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;flex:1;border-radius:0;background:none;color:var(--ink);text-align:left;padding:12px 0}#past small{grid-column:1/-1;font-size:15px;font-weight:500;color:var(--mute)}
 #log button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;width:100%;border-radius:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-weight:600;padding:8px 0;align-items:center}
-#log button,#past button{position:relative;padding-right:26px}#log button::after,#past button::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#log button{position:relative;padding-right:26px}#log button::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
 #log .num{color:var(--mute);font-weight:500}#log span{text-wrap:balance}
 #dSet h3{font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:14px;margin-bottom:10px}.looks{margin-bottom:16px!important}details{border-top:1px solid var(--line);padding-top:6px}summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::before{content:"+";width:24px;font-size:22px;font-weight:500}details[open] summary::before{content:"\2212"}
 details p{margin-bottom:14px}details p b{display:block;font-weight:700}details a{color:var(--act)}
@@ -151,11 +164,11 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .in .l{font-size:clamp(13px,min(6cqw,6cqh),20px)}.in .n{font-size:min(38cqw,37cqh);font-weight:700;line-height:1;letter-spacing:-.03em}.in .five{font-size:min(31cqw,37cqh)}.in .long{font-size:min(22cqw,26cqh);line-height:1.3}.in .word{font-size:min(13.4cqw,18cqh);line-height:1.4;letter-spacing:0;white-space:nowrap}
 .in .h{font-size:min(9cqw,9cqh);font-weight:700;color:var(--band)}#run:not([data-s=wait]) .in .h{font-size:min(12cqw,11cqh)}
 
-:root.L-vial.L-new{color-scheme:light;--ff:"Archivo Narrow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fff;--ink:#14102a;--mute:#57516c;--line:#e2ddec;--tint:#e9e2f8;--act:#4a2485;--st:#14102a;--gl:#fff;
+:root.L-vial.L-new{color-scheme:only light;--ff:"Archivo Narrow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fff;--ink:#14102a;--mute:#57516c;--line:#e2ddec;--tint:#e9e2f8;--act:#4a2485;--st:#14102a;--gl:#fff;
 --field:#e9e2f8;--on:#14102a;--l1:#b08ee8;--band:#5b2f9c;--cap:#5b2f9c;--bb:#5b2f9c;--bf:#fff}
 .L-vial #run[data-s=due]{--field:#ffb81c;--l1:#ffca55;--band:#1d1408;--cap:#1d1408;--bb:#14102a}
 .L-vial #run[data-s=late]{--field:#d4142c;--on:#fff;--l1:#ff7f8e;--band:#a80f23;--cap:#a80f23;--bb:#fff;--bf:#a80f23}
-:root.L-glow.L-new,:root.L-fill.L-new{color-scheme:dark;--ff:"Saira Semi Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--on:#fff}
+:root.L-glow.L-new,:root.L-fill.L-new{color-scheme:only dark;--ff:"Saira Semi Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--on:#fff}
 :root.L-glow.L-new{--bg:#100b22;--ink:#fff;--mute:#c0b8da;--line:#2e2650;--tint:#2b2152;--act:#cda6ff;--field:#080512;--st:#e4e0f0;--gl:#0d0a1f;--l0:#dcbcff;--l1:#9a4ff5;--l2:#5319a8;--ti:#fff;--w:.6;--cap:#9a4ff5;--bb:#cda6ff;--bf:#1b0838}
 :root.L-fill.L-new{--bg:#2c1157;--ink:#fff;--mute:#d8c8f3;--line:#ffffff30;--tint:#ffffff26;--act:#fff;--field:#0a0514;--l0:#dcb0ff;--l1:#8a3fdd;--l2:#51209c;--ti:#fff;--w:.6;--bb:#fff;--bf:#51209c}
 .L-glow #run[data-s=due],.L-fill #run[data-s=due]{--l0:#ffe7a0;--l1:#ffbe2e;--l2:#f08a00;--ti:#1a0f00;--w:1;--cap:#ffbe2e;--bb:#ffbe2e;--bf:#1a0f00}
@@ -190,7 +203,7 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-glow #given .d-epi strong{color:#cda6ff}.L-fill #given .d-epi strong{color:#dcb0ff}
 
 /* cheesecake: every dose is a fresh whole cake on the bakery counter. A slice is eaten each sixth of the way to the next dose, so an empty plate means epi is due */
-:root.L-cake.L-new{color-scheme:light;--ff:Fredoka,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fffaf0;--ink:#3b1d10;--mute:#75533d;--line:#f0dfc6;--tint:#eee3fb;--act:#55299a;--st:#4a2412;--field:#bdeadd;--on:#3b1d10;--bb:#55299a;--bf:#fff;--gg:#ffffff59}
+:root.L-cake.L-new{color-scheme:only light;--ff:Fredoka,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#fffaf0;--ink:#3b1d10;--mute:#75533d;--line:#f0dfc6;--tint:#eee3fb;--act:#55299a;--st:#4a2412;--field:#bdeadd;--on:#3b1d10;--bb:#55299a;--bf:#fff;--gg:#ffffff59}
 .L-cake #run[data-s=due]{--field:#ffb81c;--bb:#3b1d10;--bf:#ffeccb}.L-cake #run[data-s=late]{--field:#d4142c;--on:#fff;--bb:#fff;--bf:#a80f23;--gg:#ffffff24}.L-cake .field[data-s]{--field:inherit;--on:inherit}
 .L-cake .field,.L-cake #start,.L-cake #sum .head{background:repeating-linear-gradient(90deg,var(--gg) 0 20px,#fff0 20px 40px),repeating-linear-gradient(var(--gg) 0 20px,#fff0 20px 40px),var(--field)}
 .ck{display:none}.L-cake .haze,.L-cake .liq,.L-cake .tk,.L-cake .txt.b,.L-cake #epi .lbl{display:none}
@@ -241,6 +254,8 @@ label.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}#addE{color:lig
 .L-glow .gls .tank::after{z-index:1;box-shadow:inset 0 -12px 16px -8px #0005,inset 0 -3px 0 #ffffff30}.L-glow .txt{z-index:2}
 .L-glow .gls::after{display:none}.L-glow .gls .tank::before{content:"";position:absolute;z-index:1;left:4.5%;top:7.5%;width:17%;height:15%;border-radius:100% 0 0 0/100% 0 0 0;border:solid #fff;border-width:5px 0 0 5px;-webkit-mask:linear-gradient(45deg,#0000 4%,#000 38% 62%,#0000 96%);mask:linear-gradient(45deg,#0000 4%,#000 38% 62%,#0000 96%);opacity:.42}
 .L-v .gls .tank{border-radius:46% 46% 26.5px 26.5px/calc(22% - 2px) calc(22% - 2px) 26.5px 26.5px}
+/* a pale wave behind white words made them hard to read */
+.L-glow #run[data-s=wait],.L-fill #run[data-s=wait]{--w:.2}.L-glow #run[data-s=wait] .txt,.L-fill #run[data-s=wait] .txt{text-shadow:0 1px 5px #1b0838}
 /* full-screen fill: no ticks, which read as a dash after the number */
 .L-fill .tk{display:none}
 .L-fill #go{font-size:calc(var(--r)*.3);letter-spacing:-.035em;background:radial-gradient(circle at 36% 26%,#fff 0 30%,#eadcff 78%,#d3b9ff);box-shadow:0 0 0 10px #ffffff1c,0 0 0 22px #ffffff0f,0 18px 70px #a35cff8c}
@@ -277,6 +292,8 @@ html,body{overscroll-behavior:none}dialog{overscroll-behavior:contain}.hold{user
 /* no sound: said in words, over the vial's cap */
 #snd{position:fixed;inset:54px 0 auto;z-index:3;margin:auto;width:max-content;max-width:calc(100vw - 24px);min-height:48px;padding:2px 18px 2px 14px;display:flex;align-items:center;gap:10px;background:#17120a;color:#ffc845;box-shadow:inset 0 0 0 2.5px #ffc845;font-size:17px;white-space:nowrap}#snd svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #toast{line-height:1.2}#toast button{flex:none}#toast #toastR{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;padding-inline:14px}#toastR:not([hidden])~i{display:none}
+body dialog[open] #toast,body #sum .act #toast{position:sticky;inset:4px 0 auto;width:100%;max-width:none;margin:0 0 10px;border-radius:16px;z-index:2;}body #sum .act #toast{position:static}.act #toast>i,dialog #toast>i{display:none}.act #toast span,dialog #toast span{flex:1}#toast #toastU{background:color-mix(in srgb,currentColor 14%,transparent);text-decoration:none;padding-inline:14px}#sum .act .tall{white-space:nowrap;padding-inline:8px}.rest nav{grid-template-columns:1.2fr .9fr 1.1fr}
+#sum .head{position:relative}#sum .head #setBtn2{position:absolute;top:8px;right:9px;z-index:2}
 /* practice: a striped frame and a label no real code has */
 body.prac::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;border:7px solid;border-image:repeating-linear-gradient(-45deg,#fff 0 9px,#1b1622 9px 18px) 7}
 #prac{align-self:stretch;margin:-8px -20px 0;padding:9px 0 4px;background:repeating-linear-gradient(-45deg,#fff 0 9px,#1b1622 9px 18px);text-align:center;font-size:16px;font-weight:700;line-height:1.2;position:relative;z-index:1}#prac span{display:inline-block;background:#fff;color:#1b1622;padding:3px 14px;border-radius:8px}
@@ -295,7 +312,7 @@ dialog header h2{flex:1;min-width:0}#mini{flex:none;min-height:46px;margin:0 -4p
 div.up{display:grid;gap:6px;font-weight:600;margin-bottom:14px}div.up .add button{min-width:84px}
 #sList{margin:10px 0 14px}#ver{padding:14px 0 2px;border-top:1px solid var(--line)}
 .tips{margin:4px 0 16px;padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.35}
-#dTip{position:fixed;inset:auto 0 0;z-index:6;margin:auto auto 0;padding:8px 20px 14px;box-shadow:0 -10px 40px #0007}#dTip header{min-height:48px;margin-bottom:4px}#dTip #tipOk{margin-right:0;background:var(--tint);min-height:44px}#dTip .tips{margin-bottom:0;font-size:15.5px;gap:6px}
+#dTip{position:fixed;inset:auto 0 0;z-index:6;margin:auto auto 0;padding:8px 20px 14px;box-shadow:0 -10px 40px #0007}#dTip header{min-height:48px;margin-bottom:4px}#dTip #tipOk{margin-right:0;background:var(--tint);min-height:44px}#dTip .tips{margin-bottom:0;font-size:15.5px;gap:6px}#tipPrac{width:100%;margin-top:12px;min-height:46px}@media (max-height:600px){#dTip{padding:2px 18px 10px}#dTip header{min-height:46px;margin:0}#dTip h2{font-size:19px}#dTip .tips{font-size:14px;gap:3px;line-height:1.28}#tipPrac{margin-top:7px;min-height:44px;padding-block:4px}}@media (min-width:560px) and (max-height:460px){#dTip{max-width:660px}#dTip .tips{grid-template-columns:1fr 1fr;column-gap:26px}#tipPrac{position:absolute;top:3px;right:112px;width:auto;margin:0}}
 @media (min-width:700px),(min-width:560px) and (max-height:460px){#prac{margin:-12px -28px 0}#toast,#snd,body.prac #toast,body.prac #snd{inset:14px 18px auto auto;margin:0;max-width:min(400px,44vw)}}
 @media (min-width:560px) and (max-height:560px){.L-fill #epi .txt{padding:58px 16px 84px}}
 /* motion: the colour of a new state washes in. Sheets do not move while they open, so a tap can never miss a button */
@@ -344,10 +361,10 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 </main>
 
 <main id="sum" hidden>
-  <div class="head"><div class="tank"></div><h1 id="sumH">Code summary</h1><p class="num" id="sumT"></p><p class="num" style="font:inherit" id="sumW"></p></div>
+  <div class="head"><div class="tank"></div><button class="icon" id="setBtn2" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button><h1 id="sumH">Total code time</h1><p class="num" id="sumT"></p><p class="num" style="font:inherit" id="sumW"></p></div>
   <div class="body"><ul id="given"></ul><button id="addBtn">Add a dose</button>
-    <div class="act"><div class="pair"><button class="tall" id="save2" hidden>Save file</button><button class="tall main" id="copy2">Copy summary</button></div>
-    <nav><button class="bare" id="resume">Resume</button><button class="bare" id="logBtn2">View log</button><button class="bare" id="fresh">Done</button></nav></div></div>
+    <div class="act"><div class="pair"><button class="tall" id="resume">Resume code</button><button class="tall main" id="fresh">Done</button></div>
+    <nav><button class="bare" id="logBtn2">View log</button><button class="bare" id="copy2">Copy</button><button class="bare" id="save2" hidden>Save file</button></nav></div></div>
 </main>
 
 <div id="toast" hidden><span id="toastT"></span><button id="toastL" hidden></button><button id="toastR" hidden>Restore</button><button id="toastU">Undo</button><i></i></div>
@@ -364,7 +381,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
   <button class="bare" id="aaWt" style="width:100%;margin-top:6px"></button></dialog>
 
 <dialog id="dOther" aria-labelledby="dOtherH"><header><h2 id="dOtherH">Other drugs</h2><button data-x>Close</button></header>
-  <p class="note">Tap a drug to log it, or its dose to change it.</p>
+  <p class="note">Tap a drug to log it. Tap its dose to change it.</p>
   <div class="stack" id="oList"></div>
   <div class="add"><input id="oText" autocomplete="off" maxlength="60" aria-label="Another drug and dose" placeholder="Another drug and dose"><button id="oGo">Log</button></div></dialog>
 
@@ -401,7 +418,8 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 
 <dialog id="dPast" aria-labelledby="dPastH"><header><h2 id="dPastH">Past codes</h2><button data-x>Close</button></header>
   <ol id="past"></ol>
-  <p class="note">The last 30 codes are kept in this browser only, and the phone may clear them. Copy any you need to keep.</p></dialog>
+  <p class="note">The last 30 codes are kept in this browser only, and the phone may clear them. Copy any you need to keep.</p>
+  <button class="bare" id="pastAll" style="width:100%;margin-top:6px;color:light-dark(#b3172c,#ff9dab)">Delete all</button></dialog>
 
 <dialog id="dAdd" aria-labelledby="dAddH"><header><h2 id="dAddH">Add a dose</h2><button data-x>Close</button></header>
   <label class="up" for="addD">Drug<select id="addD"></select></label>
@@ -414,13 +432,13 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
 
 <dialog id="dInst" aria-labelledby="dInstH"><header><h2 id="dInstH" tabindex="-1" autofocus>Install on your phone</h2><button data-x>Close</button></header>
   <p class="note" id="instN">The installed timer gets its own icon and opens with no signal.</p>
-  <ol id="instS"></ol>
+  <div id="instS"></div>
   <button class="tall main" id="instGo" style="width:100%" hidden>Install</button>
   <button class="bare" id="instC" style="width:100%;margin-top:6px">Copy link</button></dialog>
 
 <dialog id="dSet" aria-labelledby="dSetH"><header><h2 id="dSetH">Settings</h2><button data-x>Done</button></header>
   <div class="line two"><label for="sSound">Alerts</label><button id="sTest" aria-label="Test sound">Test</button><select id="sSound"><option value="tone">One beep</option><option value="off">Silent</option></select></div>
-  <div class="line"><label for="sEpi">Epi due at</label><select id="sEpi"><option value="180">3:00</option><option value="210">3:30</option><option value="240">4:00</option></select></div>
+  <div class="line"><label for="sEpi">Epi due after</label><select id="sEpi"><option value="180">3 min</option><option value="210">3.5 min</option><option value="240">4 min</option></select></div>
   <p class="note" id="sNote" style="margin-bottom:12px">Alerts stop if the phone locks. The app tries to keep it awake, but set auto-lock to its longest time to be safe.</p>
   <h3>Theme</h3>
   <div class="looks" role="group" aria-label="Theme"><button data-l="vial"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#e9e2f8"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#5b2f9c"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#fff" stroke="#14102a" stroke-width="2"/><path d="M1 38h32v4a4 4 0 0 1-4 3H5a4 4 0 0 1-4-3z" fill="#b08ee8"/><path d="M0 22h27v14H0z" fill="#fff" stroke="#14102a" stroke-width="1.6"/><path d="M0 22h27v5H0z" fill="#5b2f9c"/></g></svg>Vial label</button><button data-l="glow"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#080512"/><g transform="translate(4 4) scale(.76 .84)"><rect x="8" y="1" width="18" height="7" rx="2" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="#0d0a1f"/><path d="M0 28q8-4 17 0t17 0v13a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#9a4ff5"/><path d="M9 9h16v5c7 2 9 5 9 10v17a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V24c0-5 2-8 9-10z" fill="none" stroke="#e4e0f0" stroke-width="2"/></g></svg>Glowing vial</button><button data-l="fill"><svg viewBox="-2 -2 38 50" aria-hidden="true"><rect width="100%" height="100%" x="-2" y="-2" rx="8" fill="#0a0514"/><path d="M-2 22q9-5 19 0t19 0v18a8 8 0 0 1-8 8H6a8 8 0 0 1-8-8z" fill="#8a3fdd"/></svg>Full-screen fill</button><button data-l="cake"><svg viewBox="0 -6 80 74" aria-hidden="true"><path d='M6 26L60 9q14 0 14 12v5z' fill='#7a5cd0' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v26H6z' fill='#fff6dc' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M6 26h68v5c0 6-8 6-8 0s-8-5-8 2v5c0 6-9 6-9 0v-5c0-7-9-7-9-1s-8 6-8 0s-9-6-9 2v2c0 6-8 6-8 0v-3c0-5-9-4-9-7z' fill='#7a5cd0'/><path d='M6 50h68v11q0 4-4 4H10q-4 0-4-4z' fill='#c98b4b' stroke='#4a2412' stroke-width='3' stroke-linejoin='round'/><path d='M16 57h1M30 59h1M44 56h1M58 59h1' stroke='#8a5423' stroke-width='3.4' stroke-linecap='round'/><g transform='translate(52 8)'><circle r='8' fill='#5b47b8' stroke='#2b1a63' stroke-width='3'/><path d='M-4-3l3 1 1-4 1 4 4-1-3 3 2 3-4-1-4 1 2-3z' fill='#2b1a63'/><path d='M-4.4 1.2a4.8 4.8 0 0 1 1-4.8' fill='none' stroke='#b9abf2' stroke-width='2.6' stroke-linecap='round'/></g></svg>Cheesecake</button></div>
@@ -429,7 +447,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
   <details><summary>How doses are timed</summary>
     <p><b>Epinephrine</b>1 mg every 3 to 5 minutes. Give the first dose as soon as possible in PEA or asystole, and after the second shock in VF/pVT. If none is logged by 3 minutes, the app reminds you.</p>
     <p><b>Amiodarone</b>300 mg, then 150 mg, for VF/pVT that persists after shocks. AHA prints no time between doses, so the 3 minutes used here is from the Red Cross card.</p>
-    <p><b>Lidocaine</b>100 mg, then 50 mg. If you enter a weight at the top of the screen, 1 mg/kg, then 0.5 to 0.75 mg/kg. No dose is over 100 mg, and the total stops at 300 mg. The 100 and 50 mg doses and both limits are local choices, not from AHA, whose first-dose range is 1 to 1.5 mg/kg. The 5-minute repeat and 3 mg/kg total are from the Red Cross card. A dose given before you joined counts as 100 mg toward the total.</p>
+    <p><b>Lidocaine</b>100 mg, then 50 mg. If you enter a weight at the top of the screen, 1 mg/kg, then 0.5 to 0.75 mg/kg, rounded to the nearest 5 mg. No dose is over 100 mg, and the total stops at 300 mg. The 100 and 50 mg doses, the rounding and those two limits are local choices, not from AHA, whose first-dose range is 1 to 1.5 mg/kg. The 5-minute repeat and 3 mg/kg total are from the Red Cross card. Rounding can take the total up to 5% past that. A dose given before you joined counts as 100 mg toward the total.</p>
     <p><b>Switching antiarrhythmics</b>AHA lists amiodarone or lidocaine, not both. If the team switches after the first dose, log the other one from Other drugs.</p>
     <p><b>Atropine</b>1 mg, up to 3 mg in total, from the AHA bradycardia algorithm. It isn't part of the AHA cardiac arrest algorithm.</p>
     <p><b>Tenecteplase</b>One dose by weight, from 30 mg under 60 kg to 50 mg at 90 kg or more. These are the STEMI doses, also used for suspected PE in cardiac arrest. Stroke doses are lower.</p>
@@ -437,7 +455,7 @@ dialog::backdrop{transition:background .17s}@starting-style{dialog[open]::backdr
     <p><b>Sources</b><a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en">AHA arrest algorithm, 2025</a>, <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf?sc_lang=en">AHA bradycardia algorithm, 2025</a>, <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support">AHA Part 9</a>, <a href="https://guidelines.redcross.org/wp-content/uploads/2025/12/ALS-Code-Cards-ADULT-CARDIAC-ARREST-FINAL-PRINT.pdf">Red Cross card, 2025</a></p></details>
   <p class="note" id="ver"></p></dialog>
 
-<dialog id="dTip" aria-labelledby="dTipH"><header><h2 id="dTipH">How it works</h2><button id="tipOk">Got it</button></header><ul class="tips"></ul></dialog>
+<dialog id="dTip" aria-labelledby="dTipH"><header><h2 id="dTipH">How it works</h2><button id="tipOk">Got it</button></header><ul class="tips"></ul><button id="tipPrac">First time? Try practice</button></dialog>
 
 <script>
 {
@@ -445,9 +463,9 @@ const $=i=>document.getElementById(i), all=(q,r=document)=>[...r.querySelectorAl
 const KEY='acls-code-timer-v1', SPEED=6, MIN=6e4, SEC=1e3;
 /* always alphabetical, including drugs added in Settings */
 const abc=a=>a.sort((x,y)=>x.localeCompare(y,'en',{sensitivity:'base',numeric:true}));
-const DEF=abc(['Atropine 1 mg','Calcium chloride 1 g','Calcium gluconate 1 g','Dextrose 50% 25 g','Lipid emulsion 20%','Magnesium sulfate 2 g','Naloxone 0.4 mg','Sodium bicarbonate 50 mEq','Tenecteplase']);
+const DEF=abc(['Atropine 1 mg','Calcium chloride 1 g','Calcium gluconate 1 g','Dextrose 50% 25 g','Magnesium sulfate 2 g','Naloxone 0.4 mg','Sodium bicarbonate 50 mEq','Tenecteplase']);
 /* a drug line is a name, with the usual dose at the end if there is one: "Dextrose 50% 25 g" */
-const UNIT={'Sodium bicarbonate':'mEq','Naloxone':'mg','Tenecteplase':'mg','Lipid emulsion 20%':'mL'},STEP={g:1,mg:1,mcg:50,mEq:50,mL:50,units:1};
+const UNIT={'Sodium bicarbonate':'mEq','Naloxone':'mg','Tenecteplase':'mg'},STEP={g:1,mg:1,mcg:50,mEq:50,mL:50,units:1};
 const parseDrug=v=>{const m=/^(.*\S)\s+(\d*\.?\d+)\s*(g|mg|mcg|meq|ml|units?)$/i.exec(String(v).trim());if(!m||!(+m[2]>0))return{n:String(v).trim(),q:null,u:null};
   return{n:m[1],q:+m[2],u:{g:'g',mg:'mg',mcg:'mcg',meq:'mEq',ml:'mL',unit:'units',units:'units'}[m[3].toLowerCase()]}};
 const doseText=x=>x.q?`${+(+x.q).toFixed(3)} ${x.u}`:'',drugText=x=>x.q?`${x.n} ${doseText(x)}`:x.n;
@@ -461,7 +479,7 @@ const tnkEvent=r=>({k:'other',v:`Tenecteplase ${r[1]} mg`,kgs:r[2]});
 const otherEvent=x=>({k:'other',v:drugText(x)});
 const OLD=new Set(['rhythm','shock','cpr','cause']);
 const AA={amio:{name:'Amiodarone',lo:3*MIN,hi:5*MIN},lido:{name:'Lidocaine',lo:5*MIN,hi:10*MIN}};
-let S={ev:[],seq:1,cid:null,past:false,wt:'',practice:null,set:{sound:'tone',epi:180,look:'glow',list2:1,list3:1,list4:1,list5:1,others:DEF.slice()}};
+let S={ev:[],seq:1,cid:null,past:false,wt:'',practice:null,set:{sound:'tone',epi:180,look:'glow',list2:1,list3:1,list4:1,list5:1,list6:1,others:DEF.slice()}};
 let editing=null,lastTick=0,toastTimer=0,rowSig='';
 
 /* ---------- time ---------- */
@@ -486,6 +504,7 @@ const newList=k=>{if(k?.set&&!k.set.list2){if(Array.isArray(k.set.others))k.set.
   if(k?.set&&!k.set.list3){if(Array.isArray(k.set.others))k.set.others=[...new Set(k.set.others.map(v=>USUAL[v]?`${v} ${USUAL[v]}`:v))];k.set.list3=1}
   if(k?.set&&!k.set.list4){const add={'Sodium bicarbonate':'50 mEq',Naloxone:'0.4 mg'};if(Array.isArray(k.set.others))k.set.others=[...new Set(k.set.others.map(v=>add[v]?`${v} ${add[v]}`:v))];k.set.list4=1}
   if(k?.set&&!k.set.list5){const o=k.set.others;if(Array.isArray(o)&&!o.some(v=>/^atropine\b/i.test(v))){const i=o.findIndex(v=>/^naloxone\b/i.test(v));o.splice(i<0?o.length:i,0,'Atropine 1 mg')}k.set.list5=1}
+  if(k?.set&&!k.set.list6){if(Array.isArray(k.set.others))k.set.others=k.set.others.filter(v=>!/^lipid emulsion\b/i.test(v));k.set.list6=1}
   if(Array.isArray(k?.set?.others))abc(k.set.others);if(k?.set?.sound==='voice')k.set.sound='tone';return k};
 const load=()=>{try{return newList(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
 /* past codes: newest first, 30 at most. Each keeps its own id, so editing or resuming one replaces it */
@@ -567,7 +586,7 @@ function setLook(k){
   k=LOOK[k]?k:'glow';
   const href=`https://fonts.googleapis.com/css2?family=${FONT[k]}&display=swap`;
   if(!all('link').some(x=>x.href===href)){const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}
-  const c=document.documentElement.classList;[...c].filter(x=>x.startsWith('L-')).forEach(x=>c.remove(x));c.add(...LOOK[k].split(' '));
+  const c=document.documentElement.classList;[...c].filter(x=>x.startsWith('L-')).forEach(x=>c.remove(x));c.add(...LOOK[k].split(' '));document.querySelector('meta[name=color-scheme]')?.setAttribute('content',k==='vial'||k==='cake'?'only light':'only dark');
   all('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===k));
   refit();edge();
 }
@@ -583,7 +602,7 @@ function drawVessel(e){
 }
 
 /* the one-line status uses short names so the time always fits; the log and summary keep the full ones */
-const SHORT={'Sodium bicarbonate':'Bicarb','Magnesium sulfate':'Magnesium','Lipid emulsion 20%':'Lipid'};
+const SHORT={'Sodium bicarbonate':'Bicarb','Magnesium sulfate':'Magnesium'};
 const shortDrug=v=>{const x=parseDrug(v);return drugText({...x,n:SHORT[x.n]||x.n})};
 
 /* the clock is as large as its space allows, in whatever font and on whatever phone, and is never cut off */
@@ -608,8 +627,11 @@ function fitStart(){
   const t=document.querySelector('#start .band');if(t.clientWidth)fitPx(t,t.clientWidth*.9,t.clientHeight*.62,26);
 }
 function fitRow(){
-  const key=['aaH','aaS','undo','end','sndT'].map(i=>$(i).textContent.length).join()+$('aa').className+$('aaGo').textContent+$('snd').hidden+S.set.look;if(key===rowKey)return;rowKey=key;
-  const w=$('aaH').parentNode.clientWidth;fitTo($('aaH'),w);fitTo($('aaS'),w);['undo','logBtn','end'].forEach(i=>fitTo($(i),$(i).clientWidth-8));if(!$('snd').hidden)fitTo($('sndT'),innerWidth-104);
+  const key=['aaH','aaS','end','sndT'].map(i=>$(i).textContent.length).join()+$('undo').textContent+$('liGo').textContent+$('total').textContent.length+$('wtBtn').textContent+$('aa').className+$('aaGo').textContent+$('snd').hidden+S.set.look;if(key===rowKey)return;rowKey=key;
+  const w=$('aaH').parentNode.clientWidth;fitTo($('aaH'),w);fitTo($('aaS'),w);['undo','logBtn','end'].forEach(i=>fitTo($(i),$(i).clientWidth-8));
+  /* an hour into a practice code on a small phone, the clock at the top gives way before the buttons do */
+  fitTo($('total'),$('total').parentNode.clientWidth-wide($('wtBtn'))-46-48-14);
+  const two=[$('amGo'),$('liGo')];two.forEach(x=>fitTo(x,x.clientWidth-48));const z=Math.min(...two.map(x=>parseFloat(getComputedStyle(x).fontSize)));if(two.some(x=>x.style.fontSize))two.forEach(x=>x.style.fontSize=z+'px');if(!$('snd').hidden)fitTo($('sndT'),innerWidth-104);
 }
 const refit=()=>{fitKey=rowKey='';fitStart()};
 addEventListener('resize',refit);if(window.ResizeObserver)new ResizeObserver(()=>{fitKey=rowKey=''}).observe($('epi'));
@@ -624,7 +646,7 @@ function edge(){const L=S.set.look,run=!$('run').hidden,key=[L,run,$('sum').hidd
 /* ---------- drug status. Every clock in the app means the same thing: time since the last dose ---------- */
 function epiStatus(d,t){
   const last=d.epi.at(-1)?.t;
-  if(last==null){const late=t-d.ep>=3*MIN;return{s:late?'due':'wait',l:'Epinephrine',big:'No dose yet',word:1,h:late?`${Math.floor((t-d.ep)/MIN)} minutes in`:'',m:(t-d.ep)/MIN}}
+  if(last==null){const late=t-d.ep>=3*MIN;return{s:late?'due':'wait',l:'Epinephrine',big:'No dose yet',word:1,h:late?`No epi for ${Math.floor((t-d.ep)/MIN)} min`:'',m:(t-d.ep)/MIN}}
   const n=d.epiPrior+d.epi.length,el=t-last,due=S.set.epi*SEC,o={l:`Since epi dose ${n}`,n,big:fmt(el),m:el/MIN};
   /* counted from the whole seconds on the clock, so the two always add up */
   const left=fmt(due-Math.floor(el/SEC)*SEC);
@@ -637,19 +659,19 @@ const ofDrug=(d,k)=>d.aa.filter(x=>x.drug===k),sum=(a,k)=>a.reduce((n,x)=>n+(x[k
 const LCAP=100,LTOT=300;
 /* what was actually given: mg when the weight was known (older logs hold only mg/kg and weight) */
 const lidoMg=x=>x.lm??(x.wt?Math.round(x.wt*x.kg):null),lidoKg=(x,w)=>x.fix?x.lm/(w||LCAP):x.cap&&x.lm&&x.wt?x.lm/x.wt:x.kg||0,allMg=a=>a.every(x=>x.t!=null&&lidoMg(x));
-const lidoSize=(k,w)=>({k,mg:w?Math.min(LCAP,Math.round(w*k)):null,cap:!!w&&w*k>LCAP});
+const near5=(k,w)=>5*Math.round(w*k/5-(k===.75?1e-6:-1e-6)),lidoSize=(k,w)=>({k,mg:w?Math.min(LCAP,near5(k,w)):null,cap:!!w&&w*k>LCAP});
 const lidoPick=(k,w)=>w?lidoSize(k,w):{k,mg:LCAP*k,cap:false,fix:1},lidoFirst=w=>lidoPick(1,w);
 /* first dose 100 mg, or 1 mg/kg with a weight, then 50 mg, or 0.5 to 0.75 mg/kg with a weight: each at most 100 mg, and at most 300 mg and 3 mg/kg in all.
-   mg/kg is added up as ordered, so rounding to whole mg never blocks a dose; capped doses count as what was given.
+   mg/kg is added up as ordered, and what was really given may pass 3 mg/kg by 5% at most from rounding; capped doses count as what was given.
    A dose logged without a weight has no known mg. It is worked out if a weight is entered later, and otherwise counted as the full 100 mg. */
 const lidoDoses=d=>{const l=ofDrug(d,'lido'),w=weight(),had=l.reduce((n,x)=>n+lidoKg(x,w),0);
   const left=LTOT-l.reduce((n,x)=>n+(lidoMg(x)??(!w?LCAP:x.t==null?w*x.kg:Math.min(LCAP,w*x.kg))),0);
-  const o=(l.length?(w?[.5,.75]:[.5]).map(k=>lidoPick(k,w)):[lidoFirst(w)]).map(x=>x.mg>left&&x.mg-left<=2?{...x,mg:Math.floor(left)}:x)
-    .filter(x=>had+(x.cap?x.mg/w:x.k)<=3.0001&&(x.mg??LCAP)<=left);
+  const o=(l.length?(w?[.5,.75]:[.5]).map(k=>lidoPick(k,w)):[lidoFirst(w)]).map(x=>x.mg>left&&x.mg-left<=2?{...x,mg:5*Math.floor(left/5)}:x)
+    .filter(x=>had+(x.cap?x.mg/w:x.k)<=3.0001&&(x.mg??LCAP)<=left&&(!w||LTOT-left+x.mg<=3.15*w+1e-6));
   return o.filter((x,i)=>!x.mg||o.findIndex(y=>y.mg===x.mg)===i)};
 /* a typed drug is matched to the drugs the app times, so "epi 1", "1 mg epi" and "epi 1mg IV" all restart the epi clock.
    Infusions, push-dose, IM and anything else unclear stay in Other drugs, and the app says that the clock did not restart */
-const ALIAS=[[/^(sod(ium)? )?bicarb(onate)?$/,'Sodium bicarbonate'],[/^mag(nesium)?( sulfate)?$/,'Magnesium sulfate'],[/^narcan$/,'Naloxone'],[/^d50w?$/,'Dextrose 50%'],[/^tnk(ase)?$/,'Tenecteplase'],[/^cacl2?$/,'Calcium chloride'],[/^ca(lcium)? gluc$/,'Calcium gluconate'],[/^intralipid$/,'Lipid emulsion 20%']];
+const ALIAS=[[/^(sod(ium)? )?bicarb(onate)?$/,'Sodium bicarbonate'],[/^mag(nesium)?( sulfate)?$/,'Magnesium sulfate'],[/^narcan$/,'Naloxone'],[/^d50w?$/,'Dextrose 50%'],[/^tnk(ase)?$/,'Tenecteplase'],[/^cacl2?$/,'Calcium chloride'],[/^ca(lcium)? gluc$/,'Calcium gluconate']];
 const TIMED=[[/\b(epi|epinephrine|adrenaline)\b/i,'Epi'],[/\b(amio|amiodarone)\b/i,'Amiodarone'],[/\b(lido|lidocaine)\b/i,'Lidocaine']],UNCLEAR=/\b(drip|gtt|infusion|hr|hour|im|sq|subq|neb|racemic)\b|push[ -]?dose|\/|\bx ?\d|\d ?x\b/i;
 function typedEvent(v){
   const raw=v.replace(/\s+/g,' ').trim();if(UNCLEAR.test(raw))return otherEvent({n:raw});
@@ -773,32 +795,42 @@ function draw(){
   drawVessel(e);edge();
   set('aaH',a.h);set('aaS',a.s);$('aaS').hidden=!a.s;$('aa').className=a.hot?'open':'';$('aaGo').hidden=!a.btn;$('aaH').parentNode.hidden=!a.drug;$('aa2').classList.toggle('off',!!a.drug);
   if(a.btn){set('aaGo',a.btn);$('aaGo').ariaLabel=a.btn==='Repeat'?'Choose lidocaine repeat dose':`${AA[a.drug].name} ${a.btn} given`}else if(!a.drug){const mg=lidoFirst(weight()).mg;set('liGo',`Lidocaine\n${mg} mg`);$('liGo').ariaLabel=`Lidocaine ${mg} mg given`}
-  const o=d.other.at(-1);if(o){const[a,b]=$('otS').children;same(a,shortDrug(o.v));same(b,`, ${fmt(t-o.t)} ago`)}$('otS').hidden=!o;
+  const o=d.other.at(-1),[oa,ob]=$('otS').children,swap=a.drug==='amio'&&lidoDoses(d).length?'Includes lidocaine':a.drug==='lido'&&ofDrug(d,'amio').length<2?'Includes amiodarone':'';same(oa,o?shortDrug(o.v):swap);same(ob,o?`, ${fmt(t-o.t)} ago`:'');$('otS').hidden=!o&&!swap;
   set('undo',undoName());fitRow();return d;
 }
-/* sheets. The epi clock moves into whichever sheet is on top, a message shows above it, and a sheet nobody touches for a minute closes itself */
+/* sheets. The epi clock moves into whichever sheet is on top, a message shows above it, and a sheet nobody touches for a minute closes itself,
+   unless a dose is waiting in it to be logged */
 const sheets=[],sheet=()=>sheets.filter(x=>x.open).at(-1),shutAll=()=>[...sheets].reverse().forEach(x=>x.close());
 let touched=Date.now();
+const waiting=()=>['dDose','dTnk','dAA'].some(i=>$(i).open)||($('dOther').open&&!!$('oText').value.trim());
 ['pointerdown','keydown','input','scroll'].forEach(k=>addEventListener(k,()=>{touched=Date.now()},{capture:true,passive:true}));
-all('dialog').forEach(x=>{const o=x.showModal.bind(x);x.showModal=()=>{o();touched=Date.now();sheets.push(x);if(!$('run').hidden)draw()};x.addEventListener('close',()=>{const i=sheets.lastIndexOf(x);if(i>=0)sheets.splice(i,1);place();if(!$('run').hidden)draw();else mini()})});
-const place=()=>{const o=sheet()||document.body,t=$('toast');if(t.parentNode!==o)o.append(t)};
+all('dialog').forEach(x=>{const o=x.showModal.bind(x);x.showModal=()=>{o();touched=Date.now();sheets.push(x);if(!$('run').hidden)draw();else mini()};x.addEventListener('close',()=>{const i=sheets.lastIndexOf(x);if(i>=0)sheets.splice(i,1);place();if(!$('run').hidden)draw();else mini()})});
+/* in a sheet and on the summary the message takes a line of its own, so it never covers a button or the epi clock */
+const place=()=>{const t=$('toast'),h=sheet()?.querySelector('header'),act=$('sum').hidden?null:document.querySelector('#sum .act');
+  if(h){if(h.nextElementSibling!==t)h.after(t)}else if(act){if(act.firstElementChild!==t)act.prepend(t)}else if(t.parentNode!==document.body)document.body.append(t)};
 function mini(e){
-  const x=sheet(),m=$('mini');if(!x||!e||$('run').hidden){m.hidden=true;if(m.parentNode!==document.body)document.body.append(m);return}
+  const x=sheet(),m=$('mini');if(!x||!e||$('run').hidden){m.hidden=true;delete m.dataset.k;const t=x?.querySelector('header h2');if(t)t.style.cssText='';if(m.parentNode!==document.body)document.body.append(m);return}
   const h=x.querySelector('header'),b=h?.querySelector('[data-x]');if(!h)return;if(m.parentNode!==h)h.insertBefore(m,b);
   m.hidden=false;m.dataset.s=e.s;set('mini',e.word?'No epi yet':e.s==='late'?`Overdue ${e.big}`:e.s==='due'?`Epi due ${e.big}`:`Epi ${e.big}`);
   /* the title gives up a little size to stay on one line beside the clock; a long one wraps */
   const t=h.querySelector('h2'),key=t.textContent+m.textContent.replace(/\d/g,'0')+S.set.look+innerWidth;if(rowKey&&m.dataset.k===key)return;m.dataset.k=key;t.style.cssText='white-space:nowrap';if(wide(t)*.62<=t.clientWidth)fitTo(t,t.clientWidth);else t.style.cssText='font-size:16px;overflow-wrap:anywhere';
 }
 $('mini').onclick=shutAll;
+/* a dose that was typed but never logged is not dropped in silence, however the sheet was closed */
+$('dOther').addEventListener('close',()=>{const v=$('oText').value.trim();$('oText').value='';if(v)toast(`Not logged: ${v}`,false,8000)});
+$('dDose').addEventListener('close',()=>{const q=num($('dsQ').value),u=$('dsU').value;if(dose&&!dose.sent&&q&&(q!==dose.q0||u!==dose.u0))toast(dose.id?'Change not saved':`Not logged: ${drugText({n:dose.n,q,u})}`,false,8000)});
+$('dAdd').addEventListener('close',()=>{if(!addOk&&($('addX').value.trim()||$('addT').value))toast('Dose not added',false,6000)});
 const visible=()=>S.ev.filter(e=>!OLD.has(e.k)),newest=()=>visible().reduce((a,b)=>!a||b.id>a.id?b:a,null);
 function undoName(){
   const e=newest();if(!e||e.k==='start'||e.join)return'Start over';
-  return({epi:'Undo epi',aa:e.mg?'Undo amio':'Undo lido'}[e.k]||'Undo last');
+  if(e.k!=='other')return({epi:'Undo epi',aa:e.mg?'Undo amio':'Undo lido',resume:'Undo resume'}[e.k]||'Undo last');
+  const n=parseDrug(e.v).n,x={'Sodium bicarbonate':'bicarb','Magnesium sulfate':'mag','Calcium chloride':'calcium','Calcium gluconate':'calcium','Dextrose 50%':'dextrose'}[n]||(/^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n);
+  return x.length<14?`Undo ${x}`:'Undo last drug';
 }
 const label=(e,c)=>({start:'Code started',prior:`Before I joined: ${plural((e.epis||0)+(c.est||0),'epi dose')}${e.aa?', '+{amio1:'amiodarone 300 mg',amio2:'amiodarone 300 and 150 mg',lido1:'lidocaine ×1'}[e.aa]:''}`,
   epi:`Epinephrine 1 mg, dose ${c.epi}${e.est?' (estimated time)':''}`,
   aa:e.mg?`Amiodarone ${e.mg} mg`:`Lidocaine ${e.fix?e.lm+' mg':lidoMg(e)?lidoMg(e)+' mg ('+(e.cap?'100 mg cap':e.kg+' mg/kg')+', '+e.wt+' kg)':e.kg+' mg/kg'}`,
-  other:e.v+(e.kgs?`, ${e.kgs[0].toLowerCase()+e.kgs.slice(1)}`:''),rosc:'Timers stopped (ROSC)',rearrest:'Timers resumed',resume:'Timers resumed',end:e.auto?'Never stopped, closed at last entry':`Timers stopped${e.v?': '+e.v:''}`})[e.k]||e.k;
+  other:e.v+(e.kgs?`, ${e.kgs[0].toLowerCase()+e.kgs.slice(1)}`:''),rosc:'ROSC',rearrest:'Resumed',resume:'Resumed',end:e.auto?'Never ended, closed at last entry':(S.practice?'Ended':'End / ROSC')+(e.v?': '+e.v:'')})[e.k]||e.k;
 function rows(d){
   let epi=d.ev.find(e=>e.k==='prior')?.epis||0;const est=d.ev.filter(e=>e.est).length;
   return d.ev.map(e=>{if(e.k==='epi')epi++;return{e,at:clock(e.t),el:d.start!=null?(e.t<d.start?'-':'')+fmt(Math.abs(e.t-d.start)):'',tx:label(e,{epi,est})+(d.end!=null&&e.t>d.end?' (after the code)':e.man?' (added later)':'')}});
@@ -810,7 +842,7 @@ function given(d){
   const out=[],n=d.epiPrior+d.epi.length,iv=d.epi.slice(1).map((e,i)=>[d.epi[i].t,e.t]).filter(([a,b])=>!d.gaps.some(([x])=>x>=a&&x<=b)&&(d.end==null||b<=d.end)).map(([a,b])=>b-a);
   if(n){
     const at=[d.epiPrior?`${plural(d.epiPrior,'dose')} before you joined`:'',d.epi.map(e=>(e.est?'about ':'')+hm(e.t)).join(', ')].filter(Boolean).join(', ');
-    const more=[d.epiPrior||d.epi[0]?.est?'':`first at ${fmt(d.epi[0].t-d.start)}`,iv.length?`average ${fmt(iv.reduce((a,b)=>a+b)/iv.length)} apart`:''].filter(Boolean).join(', ');
+    const more=[d.epiPrior||d.epi[0]?.est?'':`first dose ${fmt(d.epi[0].t-d.start)} after the start`,iv.length?`average ${fmt(iv.reduce((a,b)=>a+b)/iv.length)} apart`:''].filter(Boolean).join(', ');
     out.push({d:'epi',name:'Epinephrine',total:`${n} mg`,at,more:more&&more[0].toUpperCase()+more.slice(1)});
   }
   [...new Set(d.aa.map(x=>x.drug))].forEach(k=>{
@@ -825,7 +857,7 @@ function given(d){
 function drawLog(d){
   const sig=JSON.stringify(S.ev);if(sig===rowSig)return;rowSig=sig;
   if(d.end!=null){
-    set('sumH',S.practice?'Practice summary':'Code summary');set('sumT',fmt(d.live));set('sumW',`${day(d.start)}, ${span(d)}${S.ev.some(e=>e.k==='end'&&e.auto)?'. Never stopped, so this ends at the last entry':''}`);$('resume').hidden=now()-d.end>6*HOUR;$('delPast').hidden=!S.past;
+    set('sumH',S.practice?'Total practice time':'Total code time');set('sumT',fmt(d.live));set('sumW',`${day(d.start)}, ${span(d)}${S.ev.some(e=>e.k==='end'&&e.auto)?'. Never ended, so this stops at the last entry':''}`);$('resume').hidden=now()-d.end>6*HOUR;set('resume',S.practice?'Resume':'Resume code');$('delPast').hidden=!S.past;
     const g=given(d);
     $('given').replaceChildren(...(g.length?g:[{name:'No medications logged',total:'',at:''}]).map(x=>{const li=document.createElement('li');li.className='d-'+(x.d||'o');
       [['b',x.name],['strong',x.total],['small',x.at],['small',x.more]].forEach(([k,v])=>{if(v){const c=document.createElement(k);c.className='num';c.textContent=v;li.append(c)}});return li}));
@@ -843,7 +875,7 @@ function tick(){
   }
   lastTick=t;
   if($('run').hidden)return;
-  if(sheets.length&&Date.now()-touched>MIN)shutAll();
+  if(sheets.length&&!waiting()&&Date.now()-touched>MIN)shutAll();
   if(S.set.sound!=='off'&&!audible()&&!document.hidden&&Date.now()-acTry>3000)wakeAudio();
 }
 
@@ -873,7 +905,7 @@ function offerLate(e){
   const d=derive(),st=x.k==='start',key=x=>x.k+(x.drug||(x.k==='other'?parseDrug(x.v).n:'')),floor=Math.max(d.gaps.length?d.ep:0,...d.ev.filter(y=>y!==x&&key(y)===key(x)).map(y=>y.t));
   const nm=st?'Started':x.k==='epi'?'Epi':x.k==='aa'?AA[x.drug].name:parseDrug(x.v).n;
   toast(late.n?`${nm}${st?'':','} ${late.n} min ago`:st?'Code started':`${nm} logged`,false,8000);
-  if(late.n<(st?60:10)&&late.t-(late.n+1)*MIN>=floor){set('toastL','−1 min');$('toastL').ariaLabel=`Change to ${late.n+1} min ago`;$('toastL').hidden=false}
+  if(late.n<(st?60:10)&&late.t-(late.n+1)*MIN>=floor){set('toastL',`${late.n+1} min ago?`);$('toastL').ariaLabel=`Change to ${late.n+1} min ago`;$('toastL').hidden=false}
 }
 $('toastL').onclick=()=>{
   const x=S.ev.find(y=>y.id===late?.id);if(!x)return;const was=now()-x.t,due=S.set.epi*SEC,st=startOf();
@@ -882,11 +914,11 @@ $('toastL').onclick=()=>{
 };
 /* messages take turns: a note waits for the one that is showing */
 const notes=[],note=(txt,ms)=>{if($('toast').hidden)toast(txt,false,ms);else notes.push([txt,ms])};
-function toast(txt,undo,ms=5000){set('toastT',txt);$('toastL').hidden=$('toastR').hidden=true;$('toastU').hidden=!undo;place();$('toast').hidden=false;$('snd').hidden=true;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true;const n=notes.shift();if(n)toast(n[0],false,n[1])},ms)}
+function toast(txt,undo,ms=5000){undoEnd=false;set('toastT',txt);$('toastL').hidden=$('toastR').hidden=true;$('toastU').hidden=!undo;place();$('toast').hidden=false;$('snd').hidden=true;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').hidden=true;const n=notes.shift();if(n)toast(n[0],false,n[1])},ms)}
 /* nothing is gone for good at one tap: a removed entry can be put back with its own time */
-let gone=null;
-function removeEntry(e){const tx=rows(derive()).find(x=>x.e.id===e.id).tx;S.ev=S.ev.filter(x=>x!==e);tapKey='';save();tick();gone=e;toast('Removed: '+tx,false,20000);$('toastR').hidden=false}
-$('toastR').onclick=()=>{const e=gone;gone=null;if(!e||!S.ev.length)return;S.ev.push(e);save();tick();toast('Put back: '+rows(derive()).find(x=>x.e.id===e.id).tx,false)};
+let back=null;const restore=(tx,go)=>{toast(tx,false,20000);back=go;$('toastR').hidden=false};
+function removeEntry(e){const tx=rows(derive()).find(x=>x.e.id===e.id).tx;S.ev=S.ev.filter(x=>x!==e);tapKey='';save();tick();restore('Removed: '+tx,()=>{if(!S.ev.length)return;S.ev.push(e);save();tick();toast('Put back: '+rows(derive()).find(x=>x.e.id===e.id).tx,false)})}
+$('toastR').onclick=()=>{const go=back;back=null;$('toast').hidden=true;go?.()};
 let undoAt=0;
 function undo(){
   /* a double tap removes one entry, never two, and never runs on into erasing the code */
@@ -898,10 +930,10 @@ function undo(){
 }
 function begin(prac){
   wakeAudio();
-  tapAt=undoAt=0;told=false;S.ev=[];S.seq=1;S.cid=Date.now();S.past=false;S.wt='';$('wt').value='';S.practice=prac?{v0:Date.now(),r0:Date.now()}:null;rowSig='';lastTick=now()-1;notes.length=0;gone=null;if($('dTip').open)$('dTip').close();S.set.seen=1;keepAwake();hello();scrollTo(0,0);
+  tapAt=undoAt=0;told=false;S.ev=[];S.seq=1;S.cid=Date.now();S.past=false;S.wt='';$('wt').value='';S.practice=prac?{v0:Date.now(),r0:Date.now()}:null;rowSig='';lastTick=now()-1;notes.length=0;back=null;if($('dTip').open)$('dTip').close();S.set.seen=1;keepAwake();hello();scrollTo(0,0);
   if(!prac)setTimeout(()=>{if(saveBad)note("This phone isn't saving. Keep the app open",12000)},700);
 }
-function reset(){S.ev=[];S.seq=1;S.cid=null;S.past=false;S.practice=null;S.wt='';$('wt').value='';rowSig='';lastTick=0;$('toast').hidden=true;notes.length=0;gone=null;letSleep();
+function reset(){S.ev=[];S.seq=1;S.cid=null;S.past=false;S.practice=null;S.wt='';$('wt').value='';rowSig='';lastTick=0;$('toast').hidden=true;notes.length=0;back=null;letSleep();
   /* silent lasts for one code: the next one always starts with sound */
   const keep=load();if(keep?.set)S.set={...S.set,...keep.set};S.set.sound='tone';hasPast=loadH().length>0;drawChips();save();draw();scrollTo(0,0)}
 function text(){
@@ -962,8 +994,8 @@ function drawChips(){
   if(cur==='lido'&&am<2){const mg=am?150:300,go=()=>log({k:'aa',drug:'amio',mg});o.push(['Amiodarone',`${mg} mg`,go,go])}
   o.sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base',numeric:true}));
   $('oList').replaceChildren(...o.map(([n,q,go,edit])=>{const w=document.createElement('div'),a=document.createElement('button'),b=document.createElement('button');
-    a.className='nm';a.textContent=n;b.className='ds'+(q?'':' no');b.textContent=q||'Dose';b.ariaLabel=q?`${n}, ${q}. Change dose`:`${n}, enter a dose`;
-    a.onclick=()=>{$('dOther').close();go()};b.onclick=()=>{$('dOther').close();edit()};w.append(a,b);return w}));
+    a.className='nm';a.textContent=n;b.className='ds'+(!q?' no':/^[\d.]+ /.test(q)?' ed':'');b.textContent=q||'Dose';b.ariaLabel=q?`${n}, ${q}. Change dose`:`${n}, enter a dose`;
+    const pick=f=>()=>{$('oText').value='';$('dOther').close();f()};a.onclick=pick(go);b.onclick=pick(edit);w.append(a,b);return w}));
 }
 function openTnk(){
   const w=weight(),mine=tnkRow(w),had=derive().other.filter(e=>isTnk(parseDrug(e.v).n)).at(-1);
@@ -983,66 +1015,72 @@ function drawDose(){fitDose();const x={q:num($('dsQ').value),u:$('dsU').value},b
   set('dsGo',(dose.id?(x.q?`Save ${doseText(x)}`:'Save without a dose'):x.q?`Log ${doseText(x)}`:'Log without a dose')+(over&&x.q?' anyway':''));$('dsN').hidden=!big&&!over;
   if(over)set('dsN',x.q?`That makes ${all} mg. The maximum is ${cap.max} mg.`:`${all} mg given. That is the maximum.`);else if(big)set('dsN',`That is ${+(x.q/dose.q).toFixed(1)} times the usual ${doseText(dose)}.`)}
 function openDose(x,id){
-  const usual=S.set.others.map(parseDrug).find(y=>y.n===x.n&&y.q);dose={n:x.n,q:usual?.q||null,u:usual?.u||null,id:id||0,step:usual&&usual.u===x.u?usual.q/2:STEP[x.u]||1};
+  const usual=S.set.others.map(parseDrug).find(y=>y.n===x.n&&y.q);dose={n:x.n,q:usual?.q||null,u:usual?.u||null,id:id||0,q0:x.q||null,u0:x.u||'mg',step:usual&&usual.u===x.u?usual.q/2:STEP[x.u]||1};
   set('dsH',x.n);$('dsQ').value=x.q?String(x.q):'';$('dsU').value=x.u||'mg';$('dDose').showModal();drawDose();if(!x.q)$('dsQ').focus();
 }
 $('dsQ').oninput=drawDose;$('dsU').onchange=()=>{dose.step=STEP[$('dsU').value]||1;drawDose()};$('dsQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dsGo').click()}};
 [['dsM',-1],['dsP',1]].forEach(([i,g])=>$(i).onclick=()=>{const q=Math.max(0,(num($('dsQ').value)||0)+g*dose.step);$('dsQ').value=q?String(+q.toFixed(3)):'';drawDose()});
-$('dsGo').onclick=()=>{const x={n:dose.n,q:num($('dsQ').value),u:$('dsU').value},e=dose.id&&S.ev.find(y=>y.id===dose.id);$('dDose').close();
+$('dsGo').onclick=()=>{const x={n:dose.n,q:num($('dsQ').value),u:$('dsU').value},e=dose.id&&S.ev.find(y=>y.id===dose.id);dose.sent=1;$('dDose').close();
   if(e){e.v=drugText(x);delete e.kgs;save();tick();drawEdit()}else log(otherEvent(x))};
 $('otGo').onclick=()=>{$('oText').value='';drawChips();$('dOther').showModal()};
-$('oGo').onclick=()=>{const v=$('oText').value.trim();if(!v){$('oText').focus();return}$('dOther').close();const e=typedEvent(v);log(e);
+$('oGo').onclick=()=>{const v=$('oText').value.trim();if(!v){$('oText').focus();return}$('oText').value='';$('dOther').close();const e=typedEvent(v);log(e);
   /* a warning, such as a maximum dose, is never covered */
   if(e.k==='other'&&$('toastU').hidden){const c=TIMED.find(x=>x[0].test(v));toast(c?`Logged. ${c[1]} clock not restarted`:`${e.v} logged`,true,c?20000:8000)}};
 
 $('undo').onclick=undo;
-$('resume').onclick=()=>{
+const resume=()=>{
   /* stopped for under 2 minutes: treat it as a slip and remove the stop, so the epi clock and overdue alarm carry on */
   wakeAudio();keepAwake();const e=S.ev.filter(x=>x.k==='end').sort((a,b)=>b.t-a.t)[0];
   S.past=false;if(e&&(e.auto||now()-e.t<2*MIN)){S.ev=S.ev.filter(x=>x!==e);tapKey='';save();tick()}else log({k:'resume'});
+  toast(S.practice?'Practice resumed':'Code resumed',false,4000);
 };
-$('toastU').onclick=()=>{$('toast').hidden=true;undo()};
+$('resume').onclick=resume;$('toastU').onclick=()=>{const e=undoEnd;$('toast').hidden=true;undoEnd=false;e?resume():undo()};
 $('logBtn').onclick=$('logBtn2').onclick=()=>{$('toast').hidden=true;$('dLog').showModal()};
-$('end').onclick=()=>{log({k:'end'});letSleep();scrollTo(0,0)};
+let undoEnd=false;$('end').onclick=()=>{log({k:'end'});letSleep();scrollTo(0,0);notes.length=0;if(!running()){toast(S.practice?'Practice ended':'Code ended',true,15000);undoEnd=true}};
 $('fresh').onclick=()=>archive()?reset():ask('Not saved',"This browser can't keep past codes. Copy the summary first, or it will be erased.",'Erase',reset);$('copy2').onclick=copy;
 function ask(h,p,yes,go){set('askH',h);set('askP',p);set('askYes',yes);$('askYes').onclick=()=>{$('dAsk').close();go()};$('dAsk').showModal()}
 $('delPast').onclick=()=>ask('Delete this code?',"This can't be undone.",'Delete',()=>{$('dLog').close();saveH(loadH().filter(x=>x.id!==S.cid));reset()});
 
-/* install: the steps for this phone, or for both kinds when it can't tell */
-const SITE='https://jrmeadows1.github.io/acls-timer/';
+/* install: the steps for this phone, or both sets under their own headings on a computer */
+const SITE='https://jrmeadows1.github.io/acls-timer/',PRE=[];
 function drawInst(){
   const ios=IOS,and=/Android/.test(navigator.userAgent);
-  const A='Android: in Chrome, tap ⋮, then <b>Add to Home screen</b>, then <b>Install</b>.',I='iPhone: in Safari, tap Share, then <b>Add to Home Screen</b>.',cap=x=>x[0].toUpperCase()+x.slice(1),one=x=>cap(x.slice(x.indexOf(': ')+2));
-  $('instS').innerHTML=[...(ios?[one(I)]:and?[one(A)]:[A,I]),'Open the timer from its new icon once while you still have signal.'].map(x=>`<li>${x}</li>`).join('');
+  /* Safari's Share button has moved twice: beside the address behind three dots (iOS 26), then behind three lines (iOS 27) */
+  const A=['In Chrome, tap ⋮, then <b>Add to Home screen</b>, then <b>Install</b>.'],I=['In Safari, tap the three lines or three dots beside the web address, then <b>Share</b>. Some iPhones show Share at the bottom of the screen instead.','Tap <b>View More</b> if you see it, then <b>Add to Home Screen</b>, then <b>Add</b>.'];
+  const last='Open the timer from its new icon once while you still have signal.',ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  $('instS').innerHTML=ios||and?ol([...PRE,...(ios?I:A),last]):`<p>On your phone, open <b>${SITE.slice(8,-1)}</b>, then follow the steps for your phone.</p><h3>Android</h3>${ol([...A,last])}<h3>iPhone</h3>${ol([...I,last])}`;
 }
 $('instBtn').onclick=()=>{drawInst();$('dInst').showModal()};
 /* one-tap install where the browser offers it (Android), steps everywhere else, and nothing once it is installed */
 {
-  let ask=null;const inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  const show=()=>{$('instBtn').hidden=inApp();$('instGo').hidden=!ask;$('instS').hidden=!!ask};
+  let ask=null;const PHONE=IOS||/Android/.test(navigator.userAgent),inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const show=()=>{$('instBtn').hidden=inApp();$('instGo').hidden=!ask;$('instS').hidden=!!ask&&PHONE;$('instGo').textContent=PHONE?'Install':'Install on this computer'};
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show()});
-  addEventListener('appinstalled',()=>{ask=null;show();$('dInst').close();toast('Installed. Open it from your home screen',false,12000)});
+  addEventListener('appinstalled',()=>{ask=null;noTip=true;show();$('dInst').close();toast('Installed. Open it from your home screen',false,12000)});
   $('instGo').onclick=async()=>{const e=ask;if(!e)return;e.prompt();try{await e.userChoice}catch{}ask=null;show()};
   show();if(!inApp()&&new URLSearchParams(location.search).has('install')){history.replaceState(null,'',location.pathname);drawInst();if(!load()?.ev?.length)$('dInst').showModal()}
 }
 $('instC').onclick=async()=>{$('dInst').close();try{await navigator.clipboard.writeText(SITE);toast('Link copied',false)}catch{toast(SITE.slice(8),false,15000)}};
 
 /* past codes open on the same summary page, so times, missed doses and copying all work there */
-$('pastBtn').onclick=()=>{
-  $('toast').hidden=true;
-  $('past').replaceChildren(...loadH().map(x=>{
+function drawPast(){
+  const h=loadH();hasPast=h.length>0;$('pastAll').hidden=h.length<2;if(!hasPast)$('dPast').close();draw();
+  $('past').replaceChildren(...h.map(x=>{
     const keep=S.ev;S.ev=x.ev;const d=derive(),g=given(d);S.ev=keep;
-    const li=document.createElement('li'),b=document.createElement('button');
+    const li=document.createElement('li'),b=document.createElement('button'),z=document.createElement('button'),nm=`${day(d.start)}, ${hm(d.start)}`;b.className='op';z.className='rm';z.ariaLabel=`Delete ${nm}`;z.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.500 7V4.500h5V7M6 7l1 13h10l1-13M10 11v5.500M14 11v5.500"/></svg>';
+    z.onclick=()=>{saveH(loadH().filter(y=>y.id!==x.id));drawPast();restore(`Deleted: ${nm}`,()=>{saveH([...loadH(),x].sort((a,b)=>b.id-a.id).slice(0,30));drawPast();toast('Put back',false)})};
     [['span',`${day(d.start)}, ${hm(d.start)}`],['span',fmt(d.live)],['small',g.map(y=>`${y.name} ${y.total}`).join(', ')]].forEach(([k,v])=>{const c=document.createElement(k);c.className='num';c.textContent=v;b.append(c)});
     b.onclick=()=>{$('dPast').close();Object.assign(S,{ev:x.ev,seq:x.seq||Math.max(...x.ev.map(e=>e.id))+1,wt:x.wt||'',cid:x.id,past:true});$('wt').value=S.wt;rowSig='';save();draw();scrollTo(0,0)};
-    li.append(b);return li}));
-  $('dPast').showModal();
-};
+    li.append(b,z);return li}));
+}
+$('pastBtn').onclick=()=>{$('toast').hidden=true;drawPast();$('dPast').showModal()};
+$('pastAll').onclick=()=>ask('Delete all past codes?',"This can't be undone.",'Delete all',()=>{saveH([]);drawPast()});
 
 /* missed dose, added on the summary page */
+let addOk=false;
 $('addBtn').onclick=()=>{
   const d=derive(),w=weight(),o=[['epi','Epinephrine 1 mg'],['a300','Amiodarone 300 mg'],['a150','Amiodarone 150 mg'],...[1,.5,.75].map(k=>['l'+k,w?`Lidocaine ${k} mg/kg (${lidoSize(k,w).mg} mg)`:`Lidocaine ${LCAP*k} mg`]),...S.set.others.map((v,i)=>['o'+i,parseDrug(v).n]),['x','Something else']];
-  $('addD').replaceChildren(...o.map(([v,t])=>new Option(t,v)));$('addXL').hidden=$('addQL').hidden=$('addK').hidden=true;$('addX').value='';$('addT').value='';$('addE').hidden=true;$('dAdd').showModal();
+  $('addD').replaceChildren(...o.map(([v,t])=>new Option(t,v)));$('addXL').hidden=$('addQL').hidden=$('addK').hidden=true;$('addX').value='';$('addT').value='';$('addE').hidden=true;addOk=false;$('dAdd').showModal();
 };
 $('addD').onchange=e=>{const v=e.target.value,o=v[0]==='o';$('addXL').hidden=v!=='x';$('addQL').hidden=!o;$('addK').hidden=true;if(o){const x=parseDrug(S.set.others[+v.slice(1)]),tnk=isTnk(x.n)&&!x.q;$('addK').hidden=!tnk;$('addQ').value=x.q||(tnk&&tnkRow(weight())?.[1])||'';$('addU').value=x.u||UNIT[x.n]||'mg'}};
 $('addGo').onclick=()=>{
@@ -1053,7 +1091,7 @@ $('addGo').onclick=()=>{
   const at=m&&[0,1].map(n=>{const c=new Date(d.start);c.setDate(c.getDate()+n);c.setHours(+m[1],+m[2],0,0);return+c}).find(c=>c>=d.start-d.start%MIN&&c<=hi);
   if(!at)return bad(`Enter a time from ${hm(d.start)} to ${hm(hi)}.`);
   const e=v==='epi'?{k:'epi'}:v[0]==='a'?{k:'aa',drug:'amio',mg:+v.slice(1)}:v[0]==='l'?lidoEvent(lidoPick(+v.slice(1),weight())):v==='x'?typedEvent(x):otherEvent({n:parseDrug(S.set.others[+v.slice(1)]).n,q:num($('addQ').value),u:$('addU').value});
-  S.ev.push({id:S.seq++,t:Math.max(at,d.start),...e,man:1});save();tick();$('dAdd').close();
+  S.ev.push({id:S.seq++,t:Math.max(at,d.start),...e,man:1});save();tick();addOk=true;$('dAdd').close();
 };
 $('addNow').onclick=()=>{$('addT').value=hm(now());$('addE').hidden=true};
 $('copy').onclick=async()=>{$('dLog').close();await copy()};
@@ -1089,21 +1127,21 @@ $('joinGo').onclick=()=>{document.activeElement?.blur?.();$('dJoin').close();beg
 all('.looks button').forEach(b=>b.onclick=()=>{S.set.look=b.dataset.l;setLook(S.set.look);saveSet()});
 
 /* settings */
-const NOTE=$('sNote').textContent;
+const NOTE=$('sNote').textContent.replace('auto-lock',IOS?'Auto-Lock':/Android/.test(navigator.userAgent)?'Screen timeout':'Auto-Lock or Screen timeout');
 const openSet=()=>{set('sNote',NOTE);$('sSound').value=S.set.sound;$('sEpi').value=String(S.set.epi);$('sOther').value=S.set.others.join('\n');was=S.set.others.slice();drawList();$('dSet').showModal()};
 let was=[];const drawList=()=>{const a=S.set.others.join('\n');$('sUndo').hidden=a===was.join('\n');$('sReset').hidden=a===DEF.join('\n');$('sList').hidden=$('sUndo').hidden&&$('sReset').hidden};
 const setList=a=>{S.set.others=a.slice();$('sOther').value=a.join('\n');drawChips();saveSet();drawList()};
 $('sUndo').onclick=()=>setList(was);$('sReset').onclick=()=>setList(DEF);
-$('setBtn').onclick=$('setBtn0').onclick=openSet;
+$('setBtn').onclick=$('setBtn0').onclick=$('setBtn2').onclick=openSet;
 $('sSound').onchange=e=>{S.set.sound=e.target.value;saveSet();set('sNote',S.set.sound==='off'?'Silent for this code only. The next one starts with sound.':NOTE)};$('sEpi').onchange=e=>{S.set.epi=+e.target.value;saveSet()};
 $('sOther').oninput=e=>{S.set.others=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);abc(S.set.others);drawChips();saveSet();drawList()};
 const saveSet=()=>{if(S.practice){const k=load()||{ev:[],seq:1,aa:'amio',wt:'',practice:null};k.set=S.set;try{localStorage.setItem(KEY,JSON.stringify(k))}catch{}}else save();sndLabel()};
 $('sTest').onclick=()=>{wakeAudio();setTimeout(()=>{if(S.set.sound==='off')set('sNote','Alerts are set to silent. Choose One beep to hear them.');else{beepAt=0;sound('Test');if(!ac||ac.state!=='running')set('sNote','This device blocked the sound. Turn off silent mode and try again.')}},150)};
 $('snd').onclick=()=>{wakeAudio();S.set.sound='tone';saveSet();hello()};
 ['pointerdown','pointerup','click'].forEach(k=>addEventListener(k,wake,true));
-/* when a sheet opens or closes under a double tap, the second tap must not press whatever is now beneath it */
+/* when a sheet or a page opens or closes under a double tap, the second tap must not press whatever is now beneath it */
 let tapWas={t:-1e4,x:0,y:0,sheet:''};
-document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const sheet=e.target.closest('dialog')?.id||'',w=tapWas,ghost=!e.target.closest('[data-x]')&&sheet!==w.sheet&&e.timeStamp-w.t<450&&Math.hypot(e.clientX-w.x,e.clientY-w.y)<30;
+document.addEventListener('click',e=>{if(!e.isTrusted||!e.clientX)return;const sheet=e.target.closest('dialog,#start,#run,#sum')?.id||'',w=tapWas,ghost=!e.target.closest('[data-x]')&&sheet!==w.sheet&&e.timeStamp-w.t<450&&Math.hypot(e.clientX-w.x,e.clientY-w.y)<30;
   tapWas={t:e.timeStamp,x:e.clientX,y:e.clientY,sheet};if(ghost){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.ev.length){tidy();if(!S.ev.length)return;tick();wake()}});
 
@@ -1114,9 +1152,11 @@ $('save').hidden=$('save2').hidden=false;
 $('save').onclick=$('save2').onclick=()=>{const D=new Date(derive().start),p=n=>String(n).padStart(2,'0'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download=`code-med-summary-${D.getFullYear()}-${p(D.getMonth()+1)}-${p(D.getDate())}-${p(D.getHours())}${p(D.getMinutes())}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 
 /* version and the short guide. The guide opens by itself only on a phone that has never used the app, and Start still works behind it */
-set('ver','Version 1.0, December 29, 2026');
+set('ver','Version 1.1, December 29, 2026');
 all('.tips').forEach(x=>x.innerHTML=["<b>Start</b> gives one beep. If you don't hear it, turn up the volume.","Tap each drug as it's given. The clock counts from the last epi.",'A beep and amber mean epi is due. Red means overdue.','Keep the app open. Alerts stop if the phone locks.'].map(t=>`<li>${t}</li>`).join(''));
-$('tipOk').onclick=()=>{$('dTip').close();S.set.seen=1;save()};
+$('tipOk').onclick=()=>{$('dTip').close();S.set.seen=1;save()};$('tipPrac').onclick=()=>$('pracBtn').click();
+let noTip=false;const guide=()=>{if(noTip||S.set.seen||S.ev.length||hasPast||sheet()||$('dTip').open)return;$('dTip').show();document.activeElement?.blur?.()};
+$('dInst').addEventListener('close',guide);
 
 /* a back-swipe must not close the app in the middle of a code. The first one closes an open sheet or gives a warning, and a second one leaves */
 let armed=false;const alone=window.top===window;try{armed=alone&&history.state?.code===1}catch{}
@@ -1135,7 +1175,7 @@ function boot(h,dk,dh){
   const k=[h&&newList(h),load(),x].filter(k=>k&&Array.isArray(k.ev)).sort((a,b)=>(b.at||0)-(a.at||0))[0],fresh=!k&&!S.ev.length;
   if(k&&!S.ev.length){S={...S,...k,set:{...S.set,...(k.set||{})}};if(!Array.isArray(S.set.others))S.set.others=DEF.slice()}
   hasPast=loadH().length>0;setLook(S.set.look);tidy(true);drawChips();$('wt').value=S.wt||'';lastTick=S.ev.length?now():0;tick();setInterval(tick,200);
-  wake();arm();if(fresh&&!hasPast&&!sheet()){$('dTip').show();document.activeElement?.blur?.()}
+  wake();arm();if(fresh)guide()
 }
 setLook(load()?.set?.look);
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>S)}catch{}

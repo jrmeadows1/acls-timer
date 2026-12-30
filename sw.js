@@ -1,5 +1,5 @@
 // Keeps the whole timer on the phone. It always opens from the saved copy first, so no signal is needed.
-const CACHE = 'acls-timer-3db6742201', FONTS = 'acls-timer-fonts';
+const CACHE = 'acls-timer-26b44aa925', FONTS = 'acls-timer-fonts';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('acls-timer-') && n !== CACHE && n !== FONTS).map(n => caches.delete(n)))).then(() => self.clients.claim())));
